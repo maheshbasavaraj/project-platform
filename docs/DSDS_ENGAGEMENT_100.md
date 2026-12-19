@@ -2,7 +2,7 @@
 
 Scope: only the loop that matters — **see the structure → act on it → decide → see the cost → remember it → come back**. No social features, no class codes, no leaderboards, no shop, no new units beyond what feeds the loop. Plain HTML/CSS/JS, no build step, no framework.
 
-## v2 changes (10 items replaced with sharper versions)
+## v2 changes (11 items replaced with sharper versions)
 
 ★ = new or reworked in v2. Everything else is unchanged from v1.
 
