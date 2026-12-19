@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import mimetypes
 import sys
 import time
 import urllib.error
@@ -30,6 +31,12 @@ from platform_app.security import (
     SecurityMiddleware,
 )
 from platform_app.store import store
+
+# Self-hosted fonts (item 12): Windows' mimetypes registry does not always know
+# woff2, and StaticFiles would then serve it as application/octet-stream.
+mimetypes.add_type("font/woff2", ".woff2")
+mimetypes.add_type("font/woff2", ".woff")
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 
 ROOT = Path(__file__).resolve().parents[1]
 DSDS_PACKAGE = ROOT / "dsds"

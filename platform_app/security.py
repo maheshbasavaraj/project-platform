@@ -44,8 +44,8 @@ CSP_POLICY = "; ".join(
         # (item 90 will move the hub script to a file and drop 'unsafe-inline').
         # cdn.jsdelivr.net is the FastAPI Swagger UI bundle used by /docs.
         "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
-        "font-src 'self' data: https://fonts.gstatic.com",
+        "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+        "font-src 'self' data:",
         "img-src 'self' data: https://fastapi.tiangolo.com",
         "media-src 'self' data:",
         "connect-src 'self'",
