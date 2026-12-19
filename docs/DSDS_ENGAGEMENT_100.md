@@ -1,156 +1,167 @@
-# DSDS — 100 ways to make it less boring
+# DSDS — 100 core-mechanic improvements (simple)
 
-Diagnosis: DSDS today is a **reading-and-clicking form**. The student reads a wall of text, picks A–D, reads a paragraph, repeats eight times. The Mario skin is on the surface; nothing about the data structure is *tangible*, there is no game loop, no character, no consequence, no streak, no sound, no motion, and the 6 cases are text-only. That is why it feels boring compared to Kahoot (live tension), Duolingo (streak/leagues), Brilliant (interactive problems + streak charges), LeetCode (daily challenge + contest), Khan (mastery + energy points), ClassDojo (avatar + points), Prodigy (adaptive game world).
+Scope: only the loop that matters — **see the structure → act on it → decide → see the cost → remember it → come back**. No social features, no class codes, no leaderboards, no shop, no new units beyond what feeds the loop. Plain HTML/CSS/JS, no build step, no framework.
 
-Benchmark map:
+## A. Core loop — one decision per screen (1–10)
+1. Single screen per decision: story on the left, options on the right; no scrolling on a laptop.
+2. Drop the "briefing" click: the first decision is visible on load; the story sits in the prompt.
+3. Rewrite each stage's story to ≤ 2 sentences.
+4. Cap every option at ≤ 25 words.
+5. Top stepper "Decision 3 of 8" with clickable dots to revisit answered steps.
+6. Bottom progress bar for the whole case.
+7. Enter always means "next"; focus lands on the first option automatically.
+8. Show a quiet "Saved ✓" after each answer (server session already exists).
+9. Home shows a Continue card: "Class Marks List — step 3 of 8".
+10. "~4 min" label on every case card and step.
 
-| App | What hooks students | DSDS analogue (item numbers) |
+## B. Show the structure — the thing that makes it not boring (11–20)
+11. A visualizer panel in every decision showing the current structure (array slots, stack tray, queue line, hash buckets, heap tree, linked nodes).
+12. State comes from the stage: e.g. array renders the 6 marks with index labels 0–5.
+13. Highlight the part the operation touches (index, top, front, head, bucket).
+14. Pointer chips: top / front / rear / head / tail / size, updated per stage.
+15. After answering, animate the operation for the chosen option (shift boxes, rewire arrows, sift up/down).
+16. Feedback shows a 3-frame strip: before → operation → after.
+17. Panel header shows the operation and N ("insert at index 1 · n = 6").
+18. Expand toggle for the panel on small screens.
+19. Pure SVG/DOM rendering, no canvas library, works offline.
+20. Step-through controls ◀ ▶ to scrub the after-answer animation.
+
+## C. Let the student operate the structure (21–30)
+21. "Try it" step before the options: do the operation yourself once.
+22. Array: drag a value into a slot; the rest shift.
+23. Array: click the first index that has to move on insert-middle.
+24. Stack: push/pop buttons on the panel.
+25. Queue: enqueue/dequeue buttons showing front/rear.
+26. Hash map: type a key → watch the bucket index appear.
+27. Heap: click the two nodes that should swap in sift-up.
+28. Linked list: click the pointer that must be rewired.
+29. Undo/redo inside the sandbox.
+30. Sandbox tab: same panel, free operations, no score.
+
+## D. Cost is the lesson — make it visible (31–40)
+31. Live operation counter beside each option after answering (shifts, comparisons).
+32. Cost badge on each option: O(1), O(n), O(log n).
+33. Scale slider N = 10 → 1 000 → 1 000 000, bars resize live.
+34. "What it means for 10 000 students" line under the counter.
+35. Compare chosen option vs best option on two mini panels side by side.
+36. Complexity sheet builds itself from the student's answered decisions.
+37. Sparkline of touch-count across the 8 decisions of the case.
+38. Rough memory column (bytes per element) next to the counter.
+39. Worst-case note when the chosen structure degrades (hash collisions, full array).
+40. End-of-case line: "your choices moved ~1.4 M items; the best path moves 6".
+
+## E. Feedback — short, specific, immediate (41–50)
+41. Inline result under the clicked option: ✓/✗ + one sentence; no modal.
+42. Always show "Best answer: C — …" with its reason (already built).
+43. "Why the others are weaker" one line per wrong option, collapsed.
+44. Name the trap when the student falls into it (from `traps` in the case).
+45. Star score 0–5 per decision plus a plain sentence.
+46. Neutral wording: "not yet" / "costly here", never "wrong".
+47. Two lines by default; "more" expands the full rationale.
+48. Tie the rule to the story ("marks had to shift because an array is contiguous").
+49. "Remember this" one-liner saved to a Notes list.
+50. Recap card: 8 decisions, your pattern, 2 rules to remember.
+
+## F. Progress and continuity (51–60)
+51. Home leads with one big Start/Continue button for the next unfinished case.
+52. Unlock the next unit at ≥ 60% or all decisions answered.
+53. Case card shows best score and attempts.
+54. Unit mastery dots: 6 units, ✓ / ◐ / ○.
+55. Report ends with one CTA: "Next unit: Stacks →".
+56. Track bar on home: "3 of 6 worlds done".
+57. "Reset this case" only (never wipe everything).
+58. Last 5 attempts per case listed on the card.
+59. Hub DSDS block resumes the last case.
+60. Deep link with a step: `/dsds/play/ds_arrays?step=4`.
+
+## G. Review and replay (61–70)
+61. Report puts "Replay the N you scored < 3" as the first button.
+62. Missed decisions return after 1 / 3 / 7 days (spaced queue).
+63. Review list across cases with a count badge on the home card.
+64. Replay shuffles option order.
+65. Replay runs only the missed decisions.
+66. Optional "say it in your own words" box after a miss (unscored).
+67. Compare current attempt vs previous attempt per decision.
+68. Daily drill: 5 decisions from completed units.
+69. Second-pass mode: no hints, one shot.
+70. Export missed decisions as JSON/Markdown.
+
+## H. Light motivation only (71–80)
+71. Daily streak (a case or a drill counts).
+72. One streak freeze, earned by a perfect case.
+73. XP: 5/3/1 per Best/Good/Partial decision.
+74. One rank per unit (six ranks total).
+75. Ten badges only: first case, first perfect, no-hint, 25/50/100 decisions, all worlds, 3-day streak, replay-all-missed, sandbox explorer, scale-slider user.
+76. Soft click/chime/thud with a persisted mute toggle.
+77. Confetti only on a perfect case.
+78. Mascot with 3 reactions (Best / Partial / Trap).
+79. Progress ring on the home card.
+80. "Track complete" banner after all 6 units.
+
+## I. Speed, phone, access (81–90)
+81. Local-first answers with background sync to `/api/cases/{id}/session`.
+82. Phone layout: options sticky at the bottom, panel above, 44px targets.
+83. A–D / Enter / H / R shortcuts with a visible legend (mostly built).
+84. aria-live on the result and on each visualizer step ("moved 4 items").
+85. Screen-reader text version of the current structure state.
+86. Reduced motion: jump straight to the final frame.
+87. Focus moves to Continue after grading.
+88. Self-hosted fonts, inline critical CSS, no external requests.
+89. If the API fails mid-case: keep working locally, retry badge on home.
+90. Typography floor: 16px body, 1.6 line-height, AA contrast.
+
+## J. Content that feeds the mechanics (91–100)
+91. Add `structure` + `stage → visualizer state` fields to the case model.
+92. Every decision declares: operation, n, expected cost, touched indices.
+93. Second case per unit (6 → 12) so replay has variety.
+94. Unit 7 Trees/BST (insert, search, in-order).
+95. Unit 8 Tries (autocomplete).
+96. Unit 9 Graphs (BFS vs DFS on friend suggestions).
+97. Unit 0 Big-O warm-up (cost intuition before structures).
+98. Capstone case: LRU cache = hash map + doubly linked list.
+99. Kannada strings for prompts and feedback (same mechanics).
+100. Teacher lesson plan per unit built around the sandbox.
+
+## Suggested build order
+
+1. **Week 1 (the real jump):** 11, 12, 13, 15, 31, 32, 41, 43, 1, 2 — a structure you can see, a cost you can see, feedback that is short.
+2. **Week 2:** 21, 22, 14, 20, 33, 50, 62, 63.
+3. **Week 3:** 3–5, 51–55, 71–74, 91, 92, 93.
+
+---
+
+# Repos that can be used
+
+## Your own repos (already in the workspace)
+
+| Repo | URL | What DSDS can take from it |
 |---|---|---|
-| Kahoot / Quizizz | timer, music, live podium | live class mode 64, sound 82, countdown 25 |
-| Duolingo | streak, league, hearts, XP | 11–16 |
-| Brilliant | 3 problems/day streak, streak charge, visual interactive problems | 1–10, 12 |
-| LeetCode | daily challenge, contests, streak repair | 14, 44, 48 |
-| Khan Academy | mastery levels, energy points, badges | 13, 52 |
-| ClassDojo | avatar + points | 23, 57 |
-| Prodigy | adaptive game world | 17, 53 |
-| Anki | spaced repetition of misses | 41, 43 |
+| `project-platform` | https://github.com/maheshbasavaraj/project-platform | Hub, shared CSS tokens, platform API, security middleware, CI, `tests/test_hub_world.py` patterns |
+| `dsds` | https://github.com/maheshbasavaraj/dsds | DSDS itself — `dsds/cases/*.py` (6 cases), `dsds/web/` (app, serialize, store, static), `dsds/tests/` |
+| `game_MCP` | https://github.com/maheshbasavaraj/game_MCP | MCP tools + Ollama generation — can generate extra practice cases or a "sandbox game" from a DSDS case prompt |
+| `SWE_QUIZ` | https://github.com/maheshbasavaraj/SWE_QUIZ | The 35-scenario / 151-question bank and its rating+justification schema — reusable shape for DSDS explanations |
 
----
+## Open-source repos worth pulling from
 
-## A. Make the data structures tangible — interactive visualizers (1–10)
+| Repo | License | Stars | Use for DSDS |
+|---|---|---|---|
+| https://github.com/vkaravir/JSAV | JS algovisualisation library behind OpenDSA — check licence | — | **Best fit for items 11–20.** Vanilla JS, no build step, has Array/Stack/Queue/List/Tree/Graph structures, animations, and proficiency exercises where the student clicks the structure |
+| https://github.com/OpenDSA/OpenDSA | Open courseware | — | Reference for the "proficiency exercise" pattern (student manipulates the structure, auto-graded) — mirrors DSDS's decision→operate loop |
+| https://github.com/algorithm-visualizer/tracers.js | MIT | ~79 | Lightweight tracer API (`Array1DTracer`, `Array2DTracer`, `GraphTracer`) if you want a command-log style visualizer |
+| https://github.com/algorithm-visualizer/algorithm-visualizer | MIT | ~49.7k | Whole reference app (React, too heavy to embed) — source of ideas for the panel layout |
+| https://github.com/trekhleb/javascript-algorithms | MIT | — | Content: per-structure READMEs, operation tables (access/search/insert/delete), code for code tabs and `expected_cost` fields |
+| https://github.com/VedAnt-1004/algovision | MIT | — | Generator-based step engine with O(1) back/forward snapshots — copy the idea for item 20 (step-through controls) |
+| https://github.com/subhm2004/Data_Structure_Visualizer | MIT | — | 18 small visualizers (array, list, stack, queue, heap, hashmap, trie, BST) — reference for per-structure layouts |
+| https://github.com/Mohit211205/DSA-Visualizer | — | 0 | 57 visualizers with quiz mode + complexity calculator — reference for the cost panel (items 31–36) |
+| https://github.com/CubeStar1/dsa-visualizer | — | — | React/Next reference for tree and heap drawings |
+| https://github.com/JayPant/DS-Visualizer | — | 0 | D3-based array/list/tree drawings — reference only |
+| https://github.com/catdad/canvas-confetti | ISC | ~12.9k | Item 77 confetti — one file, vendorable, or skip and keep CSS pixels |
+| https://github.com/kamranahmedse/driver.js | MIT | ~25.6k | Onboarding tour / spotlight for the first run (5 KB, no deps) |
+| https://github.com/open-spaced-repetition/ts-fsrs | MIT | ~922 | Item 62 spaced review queue — FSRS scheduler; for DSDS either bundle it or port the ~60-line SM-2-lite version into `dsds/web/store.py` |
 
-1. **Array visualizer** — clickable slots with index labels; "get by roll", "append", "insert middle" animate the shift and count movements.
-2. **Linked-list visualizer** — nodes + pointer arrows; inserting in the middle rewires arrows in three steps.
-3. **Stack visualizer** — push/pop trays with top pointer; undo history plays back.
-4. **Queue visualizer** — enqueue/dequeue with front/rear pointers and a printer line animation.
-5. **Hash-map visualizer** — type a key, watch the hash land in a bucket, see collision chaining.
-6. **Heap visualizer** — binary tree with sift-up/sift-down animation as items are inserted/removed.
-7. **Predict-then-play** — after the student answers, run the operation on *their* chosen structure and show the real cost (e.g. 40 boxes shifting for insert-middle).
-8. **Operation cost meter** — live counter of comparisons/shifts/pointers touched for the chosen operation.
-9. **Side-by-side duel** — same operation on two candidate structures at once, animated in parallel.
-10. **Build-your-own sandbox** — drag elements into a structure and press operation buttons freely (no score).
-
-## B. Game loop — streaks, XP, levels (11–20)
-
-11. **Daily streak** — consecutive days with any case or drill; calendar strip on the home screen.
-12. **Streak freeze / repair** — 1 free "day off" earned by a perfect case (Duolingo/Brilliant model).
-13. **XP + levels** — Best=10xp, Good=6, Partial=2, hint=−3; ranks: Array Apprentice → Stack Scout → Queue Captain → Hash Hunter → Heap Master.
-14. **Daily challenge** — one decision picked from all units each day; completing it keeps the streak.
-15. **Weekly XP goal** — editable target with a ring; completing it gives a badge.
-16. **Lives / mulligans** — 1 "rewind one stage" per case (not punitive, but creates stakes).
-17. **World map** — 6 units as pixel worlds joined by a path, with checkpoints and a final flag (fits the existing Mario theme).
-18. **Unlock progression** — next world opens after the previous is passed at ≥60%; locked worlds show a lock and a hint.
-19. **Combo multiplier** — 3 Best answers in a row → "on fire" ×2 XP; resets on a trap.
-20. **Boss fight** — final case stage with a 3-decision rapid round and a win/lose summary.
-
-## C. Narrative and character (21–30)
-
-21. **Client dialogue** — cases begin with a short exchange (client asks, you reply), skippable.
-22. **Case cover art** — one pixel-art scene per case (classroom, photo strip, undo stack, printer, ID cards, hospital heap).
-23. **Mascot reactions** — a small pixel character reacts to Best / Partial / Trap with 3–4 poses.
-24. **Real-world consequence screen** — after a poor choice: "with 10,000 students, every insert shifts ~5,000 marks → 1.2 s per save".
-25. **Deadline narration** — "the app launches tomorrow", shown as a simple day counter inside the case.
-26. **Named traps** — the classic wrong pick gets a stamp ("THE EVERYDAY LIST TRAP") with a one-line explanation.
-27. **Character voices** — short persona names per unit (Ms. Rao's marks, the photo studio, the undo sprite…).
-28. **Story replay** — after the case, a 30-second recap comic of the correct path.
-29. **Choice consequences shown as a picture** — e.g. a 10-frame filmstrip of an O(n) insert.
-30. **"What the senior engineer would say"** — one-line mentor quote at the end of every stage.
-
-## D. Feedback and learning depth (31–40)
-
-31. **Why-wrong for every option** — reveal the specific weakness of each wrong pick, not just the chosen one.
-32. **Your-model vs reality table** — after the case, a two-column recap of what the student believed vs what the cost really is.
-33. **Living complexity sheet** — a growing table of the operations seen so far and their costs, filled by the student's own choices.
-34. **Best-path animated recap** — replay the stages with the optimal choice and its one-line reason.
-35. **Scale simulator** — slider N = 10 → 100 → 10k → 1M showing the operation count update live.
-36. **Three-tier hints** — nudge → operation clue → teaching note; costs XP, unlocks after 15s stuck.
-37. **Real production reference** — "Python list over-allocates; Java ArrayList grows 1.5×; Redis uses quicklists" per case.
-38. **Misconception panel** — after grading, show the known misconceptions this case targets.
-39. **Reflection notes** — the reflection question with a saved text box, revisited at the end of the unit.
-40. **Follow-up interview question** — one open question per case ("why can't a linked list do binary search?") with a model answer toggle.
-
-## E. Practice, replay, spaced repetition (41–50)
-
-41. **SM-2-lite review queue** — missed decisions return on day 1, 3, 7, 16; "Review" tab shows the count.
-42. **Shuffled replay** — option order is shuffled on replay so answers are not memorised.
-43. **Daily drill** — 5 random decisions from completed units, 60 seconds.
-44. **Speed mode** — optional timer per decision, XP bonus for fast correct picks.
-45. **Blind mode** — scores hidden until the end, for students who focus on the score.
-46. **Free sandbox** — no scoring, all visualizers unlocked, operation buttons live.
-47. **Mixed exam** — 10 decisions across units, one report card, no feedback until the end.
-48. **Comeback challenge** — after a 3-day break, a 2-minute warm-up offers a streak repair.
-49. **Weak-area suggestion** — "You lost points on insert-cost twice → replay Unit 1, stage 2".
-50. **Achievement wall** — 20 badges, locked ones as silhouettes, hover shows the requirement.
-
-## F. Progress, mastery, rewards (51–60)
-
-51. **Mastery dashboard** — per category (array, list, stack, queue, map, heap) a mastery bar derived from best scores.
-52. **Skill radar** — six-axis chart of category mastery.
-53. **Mario-style progress path** — units as worlds with a walking avatar; current unit highlighted.
-54. **Per-case best score** — card shows a ring/badge and "Best 21/30".
-55. **Session history** — list of past runs with date, score, and a "replay" link.
-56. **Printable certificate** — "Completed the DS track" with the student's name and date.
-57. **Shareable result card** — export a PNG card (score, radar, streak) for the class group.
-58. **Estimated time left** — "~12 min to finish the track" on the home card.
-59. **XP shop / unlocks** — spend XP on visualizer skins or a mascot hat (no real money, no advantage).
-60. **Class average comparison** — opt-in, anonymous: "you 82% vs class 67%".
-
-## G. Social and classroom (61–70)
-
-61. **Class code** — teacher creates a 6-char code; students join; teacher sees aggregate completion only.
-62. **Live mode** — teacher projects a decision with a countdown, students answer on phones (Kahoot pattern).
-63. **Async duel** — challenge a classmate on the same case; compare picks side by side.
-64. **Team battle** — two teams, one shared case, points per Best answer.
-65. **Anonymous peer reasoning** — after answering, see one classmate's explanation for the best pick.
-66. **Nickname leaderboard** — weekly XP, opt-in, nickname only, resets Monday.
-67. **Share-a-case link** — deep link to a case + a seeded order so two people get the same sequence.
-68. **Assignments** — teacher assigns a unit with a due date; student home shows "Assigned · due Fri".
-69. **Discussion prompt** — one question per case posted to the class board.
-70. **Weekly class recap** — teacher view: completion, toughest decisions, most common trap.
-
-## H. Onboarding and friction removal (71–80)
-
-71. **60-second tutorial** — "tap slot 2 of the array"; one gesture, immediate feedback.
-72. **Placement quiz** — 4 quick questions; skips already-known units, starts the student at the right world.
-73. **Goal picker** — "interview prep / course / curiosity" tunes the copy and the order of units.
-74. **Rewrite the walls of text** — every narrative ≤ 2 sentences, story hidden behind "Read the story".
-75. **Time labels** — "~4 min" on each case card and each stage.
-76. **Resume chip** — "You stopped at stage 2 · Continue" on the home screen.
-77. **Keyboard legend** — A–D, Enter, H (hint), R (restart) shown in a help popover.
-78. **One-handed mobile layout** — options at the bottom, big targets, sticky "Continue".
-79. **Random case button** — "Surprise me" on the home screen.
-80. **Skip intro on replays** — returning students go straight to the first decision.
-
-## I. Motion, sound, polish, accessibility (81–90)
-
-81. **Animated transitions** — structure operations animate (250 ms) with a reduced-motion switch.
-82. **Sound design** — soft click, success chime, trap thud; mute toggle persisted.
-83. **Typewriter narrative** — optional, 20 ms/char, click to skip.
-84. **Score ring animation** — counts up, with coin/XP fly-in.
-85. **Confetti / particles** — perfect case and streak milestone only (rare = meaningful).
-86. **Stage doors** — a short slide transition between stages like level doors.
-87. **Loading skeleton** — with a data-structure fact while cases load.
-88. **Subtle screen shake** — on a trap pick, 120 ms, disabled under reduced motion.
-89. **Full screen-reader narration** — the visualizer describes step-by-step via aria-live ("moved 4 items, cost 4").
-90. **High-contrast and font-size toggle** — accessibility panel in the top bar.
-
-## J. Content depth and new units (91–100)
-
-91. **More cases per unit** — 6 → 12 cases (two per unit) so replay has variety.
-92. **New Unit 7: Trees / BST** — insert, search, in-order traversal case.
-93. **New Unit 8: Tries** — autocomplete case.
-94. **New Unit 9: Graphs** — BFS vs DFS on a friend suggestion case.
-95. **New Unit 0: Warm-up** — Big-O intuition quiz (O(1), O(n), O(log n)) before Unit 1.
-96. **Complexity lab** — pick N, see exact operation counts for each candidate structure.
-97. **Code tabs** — Python / JS / pseudo-code side by side for each operation.
-98. **Localization** — Kannada / Hindi UI strings for local classrooms.
-99. **Teacher lesson plan** — a 45-minute plan per unit, discussion questions included.
-100. **"Real system" case library** — Redis list/quicklist, LRU cache (hashmap + linked list), OS ready queue, scheduler heap.
-
----
-
-## Suggested order
-
-- **Week 1 (quarter of the impact, small effort):** 1, 2, 7, 14, 11, 23, 31, 41, 74, 82.
-- **Week 2:** 3–6, 8, 13, 17, 33, 35, 42, 51, 86, 89.
-- **Week 3:** 12, 15, 16, 61, 72, 91–95.
+### Recommended picks (smallest set, biggest effect)
+1. **JSAV** for the visualizer core (11–20) — or a 150-line custom SVG panel per structure if you want zero new code style.
+2. **trekhleb/javascript-algorithms** for the operation/cost tables behind `expected_cost` and code tabs (92, 97).
+3. **canvas-confetti** (77) and **driver.js** (first-run) — both one-file, optional.
+4. **ts-fsrs / SM-2-lite** for the spaced review queue (62–63).
+5. **OpenDSA** as the pedagogy reference for "operate the structure to prove proficiency" (items 21–30).
