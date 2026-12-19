@@ -1,15 +1,46 @@
 services:
   learning-platform:
     build: .
+    image: learning-platform:local
+    restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
+      # Runtime -----------------------------------------------------------
       PORT: 8080
+      PLATFORM_ENV: production
+      PLATFORM_DATA_DIR: /app/data
+      # Auth + rate limiting (see DEPLOY.md "Environment variables") -----
+      # PLATFORM_API_KEYS: ""            # comma-separated keys; non-empty enables auth
+      # PLATFORM_AUTH_ENABLED: "false"   # set "true" to require keys on MCP/generate
+      PLATFORM_RATE_LIMIT_ENABLED: "true"
+      PLATFORM_RATE_LIMIT_CAPACITY: "60"
+      # PLATFORM_CORS_ORIGINS: ""        # comma-separated origins; empty = same-origin only
+      # Game Forge (Ollama runs on the host, not in this container) ------
+      # OLLAMA_URL: "http://host.docker.internal:11434"
+      # OLLAMA_MODEL: "gemma4:12b"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - platform_data:/app/data
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health')"]
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=4).read()",
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
+      start_period: 15s
+    networks:
+      - learning-platform
+
+volumes:
+  # SQLite database + saved Game Forge games live here; survives rebuilds.
+  platform_data:
 
 networks:
   default:

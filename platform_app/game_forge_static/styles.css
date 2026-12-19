@@ -321,3 +321,97 @@ footer a{color:#ffe04a}
 footer{border-top-color:rgba(12,31,71,.35)!important}
 footer a{color:#7a1200!important}
 .back{text-decoration:underline}
+
+/* ============================================================
+   FORGE CONTROLS — jobs, models, preview, setup, manage games
+   ============================================================ */
+select{
+  width:100%;padding:11px 13px;border-radius:10px;border:3px solid #d8c9a8;background:#fff;
+  color:#1a1208;font:inherit;font-size:14px;font-weight:600;outline:none;cursor:pointer}
+select:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,0,.25)}
+select:disabled{opacity:.6;cursor:not-allowed}
+.model-field{min-width:0}
+input[type=search]{
+  width:100%;padding:11px 13px;border-radius:10px;border:3px solid #d8c9a8;background:#fff;
+  color:#1a1208;font:inherit;font-size:14px;font-weight:600;outline:none}
+input[type=search]:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,0,.25)}
+
+.ollama-badge{
+  font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:.03em;line-height:1.6;
+  padding:8px 12px;border-radius:999px;border:2px solid #d8c9a8;background:#fff;color:#5a4a33;
+  white-space:nowrap}
+.ollama-badge[data-state="online"]{border-color:#2f8a26;color:#1f5f19;background:#e9fbe4}
+.ollama-badge[data-state="offline"]{border-color:#b04a00;color:#8a1400;background:#ffe9e4}
+
+/* generation job progress */
+.job-panel{margin-top:20px;padding:16px;border-radius:12px;background:#fff;border:3px solid #d8c9a8;
+  box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.job-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:14px;font-weight:700;color:#3c2f1c}
+.job-head b{font-family:"JetBrains Mono",monospace;font-size:13px;color:#b04a00}
+.job-track{height:14px;margin-top:10px;border-radius:999px;background:#efe6d0;border:2px solid #d8c9a8;overflow:hidden}
+.job-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe04a,#f0b400);
+  transition:width .35s ease}
+.job-panel[data-status="done"] .job-track i{background:linear-gradient(90deg,#8be07a,#2f8a26)}
+.job-panel[data-status="error"] .job-track i,
+.job-panel[data-status="cancelled"] .job-track i{background:linear-gradient(90deg,#ffb59c,#e52521)}
+.job-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.job-actions .button[hidden]{display:none}
+.job-actions a.button{text-decoration:none}
+
+/* prompt preview / edit */
+.preview-panel{margin-top:20px;padding:16px;border-radius:12px;background:#fff;border:3px solid #d8c9a8;
+  box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pv-label{font-family:"Press Start 2P",monospace;font-size:9px;color:#5a4a33;letter-spacing:.03em}
+.pv-label b{font-family:"JetBrains Mono",monospace;font-size:11px;color:#1b3d9c;margin-left:6px}
+.pv-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pv-actions .button{padding:9px 12px;font-size:9px}
+#promptEdit{
+  width:100%;margin-top:12px;padding:12px;border-radius:10px;border:2px solid #d8c9a8;background:#fbf8ee;
+  color:#3a2f1c;font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;line-height:1.55;
+  resize:vertical;min-height:170px;outline:none}
+#promptEdit:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,0,.25)}
+.pv-hint{margin:8px 0 0;font-size:12px;color:#6b5a3e;font-weight:600}
+
+/* no-Ollama setup card */
+.setup-card{margin-top:22px;padding:22px;border-radius:12px;background:#fffaf0;border:3px solid #b04a00;
+  box-shadow:0 7px 0 rgba(0,0,0,.2)}
+.setup-card[hidden]{display:none}
+.setup-card h2{margin:0 0 8px;font-family:"Press Start 2P",monospace;font-size:13px;font-weight:400;
+  line-height:1.5;color:#8a1400}
+.setup-card p{margin:0 0 12px;font-size:14px;font-weight:600;color:#3c2f1c}
+.setup-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.setup-steps li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.setup-steps li span{min-width:62px;font-family:"Press Start 2P",monospace;font-size:9px;color:#5a4a33}
+.setup-steps code{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#1b3d9c;
+  background:#eaf1ff;border:2px solid #b9cdf5;border-radius:6px;padding:6px 10px;user-select:all}
+.setup-steps .button{padding:8px 11px;font-size:9px}
+.setup-alt{margin:0 0 6px}
+.setup-alt a{color:#7a1200;font-weight:700}
+#setupSamples h3{margin:16px 0 8px;font-family:"Press Start 2P",monospace;font-size:9px;
+  letter-spacing:.03em;color:#5a4a33;font-weight:400}
+.sample-list{display:flex;flex-wrap:wrap;gap:8px}
+.sample-chip{text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;
+  color:#1b3d9c;background:#eaf1ff;border:2px solid #b9cdf5;border-radius:999px;padding:7px 12px;
+  transition:.18s var(--ease)}
+.sample-chip:hover{background:#dbe8ff;border-color:#7fa7e8}
+
+/* saved-games toolbar + deletable cards */
+.games-toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.games-toolbar #gameSearch{flex:1 1 240px;max-width:420px}
+.sort-label{flex-direction:row;align-items:center;gap:8px;font-size:12px;color:#3c2f1c;white-space:nowrap}
+.sort-label select{width:auto;padding:9px 11px;font-size:13px}
+.card-link{display:block;text-decoration:none;color:inherit;position:relative;z-index:1}
+.card-link h2{color:var(--ink)}
+.card-del{
+  position:relative;z-index:1;margin-top:14px;cursor:pointer;font:inherit;
+  font-family:"Press Start 2P",monospace;font-size:8px;color:#8a1400;
+  background:#fff;border:2px solid #d8c9a8;border-radius:8px;padding:8px 10px;
+  box-shadow:0 3px 0 rgba(0,0,0,.12);transition:.18s var(--ease)}
+.card-del:hover{border-color:#e52521;background:#ffe9e4}
+.card-del:disabled{opacity:.55;cursor:progress}
+.load-more{display:block;margin:22px auto 0}
+.load-more[hidden]{display:none}
+/* .button sets display:inline-flex, so hidden needs an explicit rule */
+.button[hidden],.pv-actions .button[hidden]{display:none}

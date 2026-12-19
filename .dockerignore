@@ -1,0 +1,29 @@
+# Build context hygiene: never ship VCS data, virtualenvs, local data,
+# secrets, caches or UI backups in the container image.
+.git
+.gitignore
+.venv
+venv
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+_backup_ui
+docs/
+tests/
+dsds/tests/
+*.md
+!README.md
+node_modules/
+.DS_Store
+Thumbs.db

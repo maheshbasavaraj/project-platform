@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest + contract verification
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: dsds
+      PLATFORM_ENV: test
+      # Keep tests away from the repo checkout so artifacts never pollute git.
+      PLATFORM_DATA_DIR: ${{ github.workspace }}/.ci-data
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pytest httpx ruff
+
+      - name: Run pytest
+        run: python -m pytest -q tests dsds/tests
+
+      - name: Run platform contract verification
+        run: python scripts/verify_platform.py
+
+  lint:
+    name: ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ruff
+        run: python -m pip install ruff
+
+      - name: ruff check
+        run: ruff check .
+
+  javascript:
+    name: JS syntax check (node --check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: node --check on shipped browser code
+        run: |
+          set -euo pipefail
+          files=(
+            "dsds/dsds/web/static/app.js"
+            "platform_app/game_forge_static/app.js"
+            "platform_app/swe_quiz_static/app.js"
+          )
+          for f in "${files[@]}"; do
+            if [ -f "$f" ]; then
+              node --check "$f"
+              echo "OK $f"
+            else
+              echo "MISSING $f"
+              exit 1
+            fi
+          done
+
+  e2e:
+    name: Playwright smoke (optional)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    continue-on-error: true
+    env:
+      PYTHONPATH: dsds
+      PLATFORM_DATA_DIR: ${{ github.workspace }}/.ci-data
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install app + Playwright
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Start server
+        run: |
+          python -m uvicorn platform_app.app:app --host 127.0.0.1 --port 8080 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8080/api/health >/dev/null && break
+            sleep 1
+          done
+
+      - name: Run e2e smoke
+        run: python scripts/e2e_smoke.py --base-url http://127.0.0.1:8080

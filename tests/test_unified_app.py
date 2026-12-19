@@ -6,7 +6,6 @@ from fastapi.testclient import TestClient
 
 from platform_app.app import app
 
-
 client = TestClient(app)
 
 

@@ -35,7 +35,7 @@
     <section class="forge-panel">
       <div class="fp-head">
         <h2>Forge a game</h2>
-        <span class="fp-hint">All fields feed the MCP prompt</span>
+        <span id="ollamaBadge" class="ollama-badge" data-state="checking">checking Ollama…</span>
       </div>
       <form id="forge-form">
         <label>Topic
@@ -48,6 +48,11 @@
           <input name="session_minutes" type="number" min="3" max="60" value="7">
           <span class="range-wrap"><input name="minutes_range" type="range" min="3" max="60" value="7" id="mins"></span>
         </label>
+        <label class="model-field">Ollama model
+          <select name="model" id="modelPicker" aria-label="Ollama model for this request">
+            <option value="">Loading models…</option>
+          </select>
+        </label>
         <label class="check">
           <input name="checklist" type="checkbox" checked>
           <span>Run MCP review checklist</span>
@@ -57,7 +62,41 @@
           <button class="button light" id="preview" type="button">Preview MCP prompt</button>
         </div>
       </form>
+
+      <div id="jobPanel" class="job-panel" hidden role="status" aria-live="polite">
+        <div class="job-head"><span id="jobStep">Queued</span><b id="jobPct">0%</b></div>
+        <div class="job-track"><i id="jobBar"></i></div>
+        <div class="job-actions">
+          <button type="button" class="button light" id="cancelJob" hidden>Cancel generation</button>
+          <a class="button" id="jobPlay" hidden target="_blank" rel="noopener">Play game ↗</a>
+        </div>
+      </div>
+
+      <div id="previewPanel" class="preview-panel" hidden>
+        <div class="preview-head">
+          <span class="pv-label">Prompt preview <b id="promptChars">0 chars</b></span>
+          <span class="pv-actions">
+            <button type="button" class="button light" id="copyPrompt">Copy prompt</button>
+            <button type="button" class="button light" id="resetPrompt" hidden>Reset edits</button>
+          </span>
+        </div>
+        <textarea id="promptEdit" spellcheck="false" rows="9" aria-label="Editable generation prompt"></textarea>
+        <p class="pv-hint">Edit freely — “Generate game” sends this text as the system prompt.</p>
+      </div>
+
       <pre id="result" class="result" hidden></pre>
+    </section>
+
+    <section id="setupCard" class="setup-card" hidden aria-live="polite">
+      <h2>Ollama isn’t running — forge offline</h2>
+      <p>Generating needs local <b>Ollama</b>. Install it, start it and pull the model; saved games still play below.</p>
+      <ol class="setup-steps">
+        <li><span>Install</span><code id="setupInstall">winget install Ollama.Ollama</code><button type="button" class="button light copy-cmd" data-copy="#setupInstall">Copy</button></li>
+        <li><span>Start</span><code id="setupServe">ollama serve</code><button type="button" class="button light copy-cmd" data-copy="#setupServe">Copy</button></li>
+        <li><span>Pull</span><code id="setupPull">ollama pull gemma4:12b</code><button type="button" class="button light copy-cmd" data-copy="#setupPull">Copy</button></li>
+      </ol>
+      <p class="setup-alt">Other platforms: <a id="setupDownload" href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a></p>
+      <div id="setupSamples"></div>
     </section>
 
     <section class="mcp-strip">
@@ -74,7 +113,18 @@
     </section>
 
     <h2 class="section-title"><span>Saved games</span><b id="gameCount"></b></h2>
-    <section id="games" class="grid"><p class="loading">Loading games…</p></section>
+    <div class="games-toolbar">
+      <input id="gameSearch" type="search" placeholder="Search games or topics…" aria-label="Search saved games">
+      <label class="sort-label">Sort
+        <select id="gameSort" aria-label="Sort saved games">
+          <option value="newest">Newest first</option>
+          <option value="name">Name A–Z</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </label>
+    </div>
+    <section id="games" class="grid" aria-live="polite"><p class="loading">Loading games…</p></section>
+    <button id="loadMore" class="button light load-more" type="button" hidden>Load more games</button>
   </main>
 
   <footer>Game Forge · <a href="/">Back to Learning Platform</a></footer>

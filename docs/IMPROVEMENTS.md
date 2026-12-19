@@ -18,16 +18,16 @@ Rules for agents:
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 1 | Persist hub progress | Coins, score and visited worlds persist in `localStorage` and are restored on load; HUD shows restored values. | P1 | S | ☐ |
-| 2 | Remember hero position | Last X position restored (clamped to viewport); "Continue" feel instead of restarting at x=40. | P2 | S | ☐ |
-| 3 | World completion badges | A block the student has opened gets a ✓ / star badge that persists. | P1 | S | ☐ |
-| 4 | Sound toggle | Mute button in HUD; preference persisted; all `beep()` calls respect it. | P1 | S | ☐ |
-| 5 | Reduced motion in JS | When `prefers-reduced-motion: reduce`, skip cloud drift / walk bob / smooth-scroll; listener reacts to change. | P1 | S | ☐ |
-| 6 | Gamepad support | Gamepad API: stick/d-pad moves, A = Enter; works alongside keyboard. | P2 | M | ☐ |
-| 7 | Jump mechanic | Space/Up jumps with gravity + coyote time; landing dust; coins reachable mid-air. | P2 | M | ☐ |
-| 8 | Live HUD stats | World/HUD stats come from `/api/modules`, `/swe-quiz/api/scenarios`, `/dsds/api/cases` instead of hard-coded numbers; graceful fallback if fetch fails. | P1 | M | ☐ |
-| 9 | All-coins reward | Collecting every coin on the level triggers a one-time celebration (confetti / "COURSE CLEAR") that persists as collected. | P2 | S | ☐ |
-| 10 | Skip-gameplay link | Keyboard/screen-reader path: visible "Skip to worlds" link + focusable blocks so the level can be used without walking. | P0 | S | ☐ |
+| 1 | Persist hub progress | Coins, score and visited worlds persist in `localStorage` and are restored on load; HUD shows restored values. | P1 | S | ☑ |
+| 2 | Remember hero position | Last X position restored (clamped to viewport); "Continue" feel instead of restarting at x=40. | P2 | S | ☑ |
+| 3 | World completion badges | A block the student has opened gets a ✓ / star badge that persists. | P1 | S | ☑ |
+| 4 | Sound toggle | Mute button in HUD; preference persisted; all `beep()` calls respect it. | P1 | S | ☑ |
+| 5 | Reduced motion in JS | When `prefers-reduced-motion: reduce`, skip cloud drift / walk bob / smooth-scroll; listener reacts to change. | P1 | S | ☑ |
+| 6 | Gamepad support | Gamepad API: stick/d-pad moves, A = Enter; works alongside keyboard. | P2 | M | ☑ |
+| 7 | Jump mechanic | Space/Up jumps with gravity + coyote time; landing dust; coins reachable mid-air. | P2 | M | ☑ |
+| 8 | Live HUD stats | World/HUD stats come from `/api/modules`, `/swe-quiz/api/scenarios`, `/dsds/api/cases` instead of hard-coded numbers; graceful fallback if fetch fails. | P1 | M | ☑ |
+| 9 | All-coins reward | Collecting every coin on the level triggers a one-time celebration (confetti / "COURSE CLEAR") that persists as collected. | P2 | S | ☑ |
+| 10 | Skip-gameplay link | Keyboard/screen-reader path: visible "Skip to worlds" link + focusable blocks so the level can be used without walking. | P0 | S | ☑ |
 
 ## B. Shared visual system & UX (11–20) · owner: shared/wave 2
 
@@ -63,46 +63,46 @@ Rules for agents:
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 31 | Async generation job | `POST /api/generate` returns a job id immediately; `GET /api/jobs/{id}` reports queued/running/done/error. UI polls with progress, cancel button works. | P0 | L | ☐ |
-| 32 | Single Ollama config | Forge reads `settings.ollama_url` / `settings.ollama_model` from `platform_app.config`; `OLLAMA_*` env overrides still win via settings. | P1 | S | ☐ |
-| 33 | Model visibility | `/api/ollama/status` lists installed models + reachability; UI shows a badge and lets you choose the model per request. | P1 | M | ☐ |
-| 34 | Generated HTML safety | Reject > 512 KB output; strip `<script src="http…">`; games served inside sandboxed iframe (`sandbox="allow-scripts"`) via `/game-forge/play/{file}` wrapper. | P0 | M | ☐ |
-| 35 | Manage saved games | Search box, newest/name sort, and a Delete button wired to existing `DELETE /api/games/{id}` with confirm. | P1 | M | ☐ |
-| 36 | Pagination | `/api/games` supports `limit`/`offset` and returns `total`; UI pages or lazy-loads past 24. | P2 | S | ☐ |
-| 37 | One registry of truth | Saved-games list comes from the SQLite registry (not `glob`), reconciled on startup; MCP `list_games` and store agree. | P1 | M | ☐ |
-| 38 | Prompt preview UX | Copy-to-clipboard button, char count, and an "edit before sending" textarea in the preview panel. | P2 | S | ☐ |
-| 39 | Works without Ollama | When Ollama is down, show a setup card with the exact install/pull commands and offer the bundled sample games. | P1 | S | ☐ |
-| 40 | Forge tests | Tests for generation flow (mocked), path traversal on `/games/{filename}`, delete flow, checklist flag, 503 when Ollama missing. | P0 | M | ☐ |
+| 31 | Async generation job | `POST /api/generate` returns a job id immediately; `GET /api/jobs/{id}` reports queued/running/done/error. UI polls with progress, cancel button works. | P0 | L | ☑ |
+| 32 | Single Ollama config | Forge reads `settings.ollama_url` / `settings.ollama_model` from `platform_app.config`; `OLLAMA_*` env overrides still win via settings. | P1 | S | ☑ |
+| 33 | Model visibility | `/api/ollama/status` lists installed models + reachability; UI shows a badge and lets you choose the model per request. | P1 | M | ☑ |
+| 34 | Generated HTML safety | Reject > 512 KB output; strip `<script src="http…">`; games served inside sandboxed iframe (`sandbox="allow-scripts"`) via `/game-forge/play/{file}` wrapper. | P0 | M | ☑ |
+| 35 | Manage saved games | Search box, newest/name sort, and a Delete button wired to existing `DELETE /api/games/{id}` with confirm. | P1 | M | ☑ |
+| 36 | Pagination | `/api/games` supports `limit`/`offset` and returns `total`; UI pages or lazy-loads past 24. | P2 | S | ☑ |
+| 37 | One registry of truth | Saved-games list comes from the SQLite registry (not `glob`), reconciled on startup; MCP `list_games` and store agree. | P1 | M | ☑ |
+| 38 | Prompt preview UX | Copy-to-clipboard button, char count, and an "edit before sending" textarea in the preview panel. | P2 | S | ☑ |
+| 39 | Works without Ollama | When Ollama is down, show a setup card with the exact install/pull commands and offer the bundled sample games. | P1 | S | ☑ |
+| 40 | Forge tests | Tests for generation flow (mocked), path traversal on `/games/{filename}`, delete flow, checklist flag, 503 when Ollama missing. | P0 | M | ☑ |
 
 ## E. SWE Quiz (41–50) · owner: quiz agent · files: `platform_app/swe_quiz.py`, `platform_app/swe_quiz_static/**`, `SWE_QUIZ/scenarios_simpler_plus_extras.json` (additive only)
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 41 | Resume in-progress answers | Selections per scenario persist in `localStorage`; returning to a scenario restores radios and shows "resume" hint. | P1 | S | ☐ |
-| 42 | Result summary screen | After submit: per-decision rating chip, score, %, and a "Review" list; persists across reload via submission id. | P1 | M | ☐ |
-| 43 | Reveal the best answer | Feedback shows the top-rated option + its justification ("Best answer: …") when the user's pick wasn't Best. | P0 | S | ☐ |
-| 44 | Retry wrong ones | "Practice missed decisions" mode that replays only decisions rated Poor/Acceptable. | P2 | M | ☐ |
-| 45 | Search + sort | Search box over 35 scenarios, sort by difficulty/title/decisions; filter state shareable via URL query. | P1 | M | ☐ |
-| 46 | Server-side validation | Reject/ignore unknown question ids, cap `selections` size (≤ 200 keys, ≤ 128 chars each), 422 on malformed body. | P0 | S | ☐ |
-| 47 | Progress tracker | Completed scenarios + best score per scenario stored (local + optional server endpoint `/api/progress`), shown as a ring/badge on cards. | P1 | M | ☐ |
-| 48 | Export results | Download the result as Markdown (and print via stylesheet) with scenario, answers, ratings, justifications. | P2 | S | ☐ |
-| 49 | Keyboard play | A–D keys select option, Enter submits when all answered; focus ring on options; `aria-live` on outcome. | P1 | S | ☐ |
-| 50 | Content audit script | `scripts/audit_quiz.py` reports missing justifications, duplicate option ids, rating/score mismatches, empty prompts; exits non-zero on failure. | P1 | S | ☐ |
+| 41 | Resume in-progress answers | Selections per scenario persist in `localStorage`; returning to a scenario restores radios and shows "resume" hint. | P1 | S | ☑ |
+| 42 | Result summary screen | After submit: per-decision rating chip, score, %, and a "Review" list; persists across reload via submission id. | P1 | M | ☑ |
+| 43 | Reveal the best answer | Feedback shows the top-rated option + its justification ("Best answer: …") when the user's pick wasn't Best. | P0 | S | ☑ |
+| 44 | Retry wrong ones | "Practice missed decisions" mode that replays only decisions rated Poor/Acceptable. | P2 | M | ☑ |
+| 45 | Search + sort | Search box over 35 scenarios, sort by difficulty/title/decisions; filter state shareable via URL query. | P1 | M | ☑ |
+| 46 | Server-side validation | Reject/ignore unknown question ids, cap `selections` size (≤ 200 keys, ≤ 128 chars each), 422 on malformed body. | P0 | S | ☑ |
+| 47 | Progress tracker | Completed scenarios + best score per scenario stored (local + optional server endpoint `/api/progress`), shown as a ring/badge on cards. | P1 | M | ☑ |
+| 48 | Export results | Download the result as Markdown (and print via stylesheet) with scenario, answers, ratings, justifications. | P2 | S | ☑ |
+| 49 | Keyboard play | A–D keys select option, Enter submits when all answered; focus ring on options; `aria-live` on outcome. | P1 | S | ☑ |
+| 50 | Content audit script | `scripts/audit_quiz.py` reports missing justifications, duplicate option ids, rating/score mismatches, empty prompts; exits non-zero on failure. | P1 | S | ☑ |
 
 ## F. DSDS (51–60) · owner: dsds agent · files: `dsds/**` (code + `dsds/tests/**`)
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 51 | Server-side session save | `POST /api/cases/{id}/session` stores the graded session in SQLite; `GET` returns it; survives browser change. | P1 | M | ☐ |
-| 52 | Exact resume | Reload lands on the same stage/decision with previous answers restored (local first, server as backup). | P1 | S | ☐ |
-| 53 | Best-answer explanation | After each answer, show the highest-scoring option's rationale, not only the chosen one. | P0 | S | ☐ |
-| 54 | Export / import progress | Download progress JSON and re-import it on another machine; validated against known case ids. | P2 | S | ☐ |
-| 55 | Review-missed mode | End screen offers "Replay the N decisions you scored < 3"; only those stages run. | P2 | M | ☐ |
-| 56 | Keyboard shortcuts | A–D select, Enter confirms/continues, focus moves into the option list on every stage change. | P1 | S | ☐ |
-| 57 | Copy fix | Progress label must match real counts (`0/8 decisions` vs actual decisions/stages) — derive from data, never hard-code. | P1 | S | ☐ |
-| 58 | Case filter / next-case link | End of a case links to the next unit; track page highlights the current unit from URL/localStorage. | P2 | S | ☐ |
-| 59 | DSDS tests | Tests for answer validation (bad decision id, bad choice key), session endpoint, 404s, resume payload shape. | P0 | M | ☐ |
-| 60 | API docs & schema | Module OpenAPI has summaries/tags; `dsds` health reports version + case count. | P2 | S | ☐ |
+| 51 | Server-side session save | `POST /api/cases/{id}/session` stores the graded session in SQLite; `GET` returns it; survives browser change. | P1 | M | ☑ |
+| 52 | Exact resume | Reload lands on the same stage/decision with previous answers restored (local first, server as backup). | P1 | S | ☑ |
+| 53 | Best-answer explanation | After each answer, show the highest-scoring option's rationale, not only the chosen one. | P0 | S | ☑ |
+| 54 | Export / import progress | Download progress JSON and re-import it on another machine; validated against known case ids. | P2 | S | ☑ |
+| 55 | Review-missed mode | End screen offers "Replay the N decisions you scored < 3"; only those stages run. | P2 | M | ☑ |
+| 56 | Keyboard shortcuts | A–D select, Enter confirms/continues, focus moves into the option list on every stage change. | P1 | S | ☑ |
+| 57 | Copy fix | Progress label must match real counts (`0/8 decisions` vs actual decisions/stages) — derive from data, never hard-code. | P1 | S | ☑ |
+| 58 | Case filter / next-case link | End of a case links to the next unit; track page highlights the current unit from URL/localStorage. | P2 | S | ☑ |
+| 59 | DSDS tests | Tests for answer validation (bad decision id, bad choice key), session endpoint, 404s, resume payload shape. | P0 | M | ☑ |
+| 60 | API docs & schema | Module OpenAPI has summaries/tags; `dsds` health reports version + case count. | P2 | S | ☑ |
 
 ## G. Learning design & content (61–70) · owner: content/wave 2
 
@@ -123,54 +123,65 @@ Rules for agents:
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 71 | `pytest` works out of the box | `pyproject.toml` sets `pythonpath = ["dsds"]`; bare `pytest` collects 0 errors (currently 5 collection errors). | P0 | S | ☐ |
+| 71 | `pytest` works out of the box | `pyproject.toml` sets `pythonpath = ["dsds"]`; bare `pytest` collects 0 errors (currently 5 collection errors). | P0 | S | ☑ |
 | 72 | API docs polish | OpenAPI tags, summaries, response models for every route; `/docs` readable per module. | P1 | M | ☐ |
-| 73 | Idempotent submit option | `POST …/submit` accepts `Idempotency-Key`; retry returns the first submission id, no duplicate rows. | P2 | M | ☐ |
-| 74 | Compression + cache headers | GZip middleware for text/*; `Cache-Control: public, max-age=3600` for static, `no-cache` for HTML. | P1 | S | ☐ |
+| 73 | Idempotent submit option | `POST …/submit` accepts `Idempotency-Key`; retry returns the first submission id, no duplicate rows. | P2 | M | ☑ |
+| 74 | Compression + cache headers | GZip middleware for text/*; `Cache-Control: public, max-age=3600` for static, `no-cache` for HTML. | P1 | S | ☑ |
 | 75 | Pagination + caps | List endpoints accept `limit`/`offset` with sane max; oversized payloads → 413. | P2 | S | ☐ |
-| 76 | Aggregate health | `/api/health` includes each module's status + version; `/api/ready` checks DB and (optionally) Ollama reachability with short timeout. | P1 | S | ☐ |
-| 77 | Error-shape hardening | Fix `get_submission` KeyError when a scenario id vanished (404 instead of 500); add `X-Request-Id` to every response and log it. | P0 | S | ☐ |
-| 78 | Store migrations + indexes | `PRAGMA user_version` migration runner; indexes on `swe_quiz_submissions(scenario_id, created_at)` and `game_forge_games(created_at)`. | P1 | S | ☐ |
-| 79 | Rate-limiter memory | Buckets expire after 10 min idle and are swept; dict capped; `Retry-After` derived from bucket state. | P1 | S | ☐ |
-| 80 | Config testability | `Settings` can be constructed from a dict/env mapping for tests without touching global state; document every env var in `DEPLOY.md`. | P2 | S | ☐ |
+| 76 | Aggregate health | `/api/health` includes each module's status + version; `/api/ready` checks DB and (optionally) Ollama reachability with short timeout. | P1 | S | ☑ |
+| 77 | Error-shape hardening | Fix `get_submission` KeyError when a scenario id vanished (404 instead of 500); add `X-Request-Id` to every response and log it. | P0 | S | ☑ |
+| 78 | Store migrations + indexes | `PRAGMA user_version` migration runner; indexes on `swe_quiz_submissions(scenario_id, created_at)` and `game_forge_games(created_at)`. | P1 | S | ☑ |
+| 79 | Rate-limiter memory | Buckets expire after 10 min idle and are swept; dict capped; `Retry-After` derived from bucket state. | P1 | S | ☑ |
+| 80 | Config testability | `Settings` can be constructed from a dict/env mapping for tests without touching global state; document every env var in `DEPLOY.md`. | P2 | S | ☑ |
 
 ## I. Security & privacy (81–90) · owner: core agent
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 81 | Security headers | Middleware sets `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`, and a CSP that allows self + inline styles only where needed. | P0 | M | ☐ |
-| 82 | Sandbox generated games | Generated games are untrusted same-origin code: serve `/game-forge/play/{file}` wrapper page embedding `<iframe sandbox="allow-scripts allow-same-origin?">` (no same-origin → no platform API access). | P0 | M | ☐ |
-| 83 | Constant-time key check | Use `hmac.compare_digest`; hash stored keys; never log key material. | P1 | S | ☐ |
-| 84 | Real client IP | Honour `X-Forwarded-For` only from trusted proxy config; fall back to socket IP. | P1 | S | ☐ |
-| 85 | Auth-failure throttling | Failed auth attempts rate-limited separately (e.g. 10/min) and counted. | P1 | S | ☐ |
-| 86 | Image hygiene | `.dockerignore` excludes `.git`, `.venv`, `data/`, `.env*`, `__pycache__`, `_backup_ui`; verify no secrets in image. | P0 | S | ☐ |
-| 87 | Request size limits | Body-size cap middleware (e.g. 1 MB default, 2 MB generate); 413 JSON error. | P1 | S | ☐ |
+| 81 | Security headers | Middleware sets `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`, and a CSP that allows self + inline styles only where needed. | P0 | M | ☑ |
+| 82 | Sandbox generated games | Generated games are untrusted same-origin code: serve `/game-forge/play/{file}` wrapper page embedding `<iframe sandbox="allow-scripts allow-same-origin?">` (no same-origin → no platform API access). | P0 | M | ☑ |
+| 83 | Constant-time key check | Use `hmac.compare_digest`; hash stored keys; never log key material. | P1 | S | ☑ |
+| 84 | Real client IP | Honour `X-Forwarded-For` only from trusted proxy config; fall back to socket IP. | P1 | S | ☑ |
+| 85 | Auth-failure throttling | Failed auth attempts rate-limited separately (e.g. 10/min) and counted. | P1 | S | ☑ |
+| 86 | Image hygiene | `.dockerignore` excludes `.git`, `.venv`, `data/`, `.env*`, `__pycache__`, `_backup_ui`; verify no secrets in image. | P0 | S | ☑ |
+| 87 | Request size limits | Body-size cap middleware (e.g. 1 MB default, 2 MB generate); 413 JSON error. | P1 | S | ☑ |
 | 88 | Dependency audit | Pin versions in `requirements.txt`; add `pip-audit` job in CI. | P1 | S | ☐ |
-| 89 | Trim readiness leak | `/api/ready` stops advertising `auth_enabled`/`rate_limit_enabled` publicly (move behind debug or drop). | P1 | S | ☐ |
+| 89 | Trim readiness leak | `/api/ready` stops advertising `auth_enabled`/`rate_limit_enabled` publicly (move behind debug or drop). | P1 | S | ☑ |
 | 90 | CSP for inline script | Hub inline script gets a nonce or is moved to `hub.js` so CSP can drop `unsafe-inline` for scripts. | P1 | M | ☐ |
 
 ## J. Ops, testing, CI, docs (91–100) · owner: ops agent · files: `.github/**`, `Dockerfile`, `requirements.txt`, `scripts/**`, `README.md`, `DEPLOY.md`, `docs/**` (not IIMPROVEMENTS.md), `tests/test_ops_*.py`
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 91 | GitHub Actions CI | `.github/workflows/ci.yml`: pytest (with dsds path) + `ruff check` + JS syntax check on push/PR. | P0 | M | ☐ |
-| 92 | Ruff config + fixes | `pyproject.toml` `[tool.ruff]` (line length 120, E/F/I/B); clean the reported issues. | P1 | S | ☐ |
+| 91 | GitHub Actions CI | `.github/workflows/ci.yml`: pytest (with dsds path) + `ruff check` + JS syntax check on push/PR. | P0 | M | ☑ |
+| 92 | Ruff config + fixes | `pyproject.toml` `[tool.ruff]` (line length 120, E/F/I/B); clean the reported issues. | P1 | S | ☑ |
 | 93 | E2E smoke | Playwright script: hub keyboard walk + Enter → module loads; quiz selects and submits; DSDS starts a case. Runs in CI (headless). | P1 | L | ☐ |
-| 94 | Hardened Dockerfile | Non-root user, `--no-cache-dir`, healthcheck on `/api/health`, pinned base digest, small layer order. | P1 | S | ☐ |
-| 95 | Compose healthcheck | `docker-compose.yml` healthcheck + documented env vars + volume for `data/`. | P1 | S | ☐ |
-| 96 | README refresh | Quickstart, architecture diagram, screenshots of the Mario hub, module table, troubleshooting. | P1 | M | ☐ |
+| 94 | Hardened Dockerfile | Non-root user, `--no-cache-dir`, healthcheck on `/api/health`, pinned base digest, small layer order. | P1 | S | ☑ |
+| 95 | Compose healthcheck | `docker-compose.yml` healthcheck + documented env vars + volume for `data/`. | P1 | S | ☑ |
+| 96 | README refresh | Quickstart, architecture diagram, screenshots of the Mario hub, module table, troubleshooting. | P1 | M | ☑ |
 | 97 | AGENTS.md | Repo conventions, file map, how to run tests/server, ownership rules for the swarm. | P1 | S | ☐ |
-| 98 | Extended verify script | `scripts/verify_platform.py` checks routes, headers, a11y basics (aria-live, focus styles present), API shapes; `make check` target. | P1 | M | ☐ |
+| 98 | Extended verify script | `scripts/verify_platform.py` checks routes, headers, a11y basics (aria-live, focus styles present), API shapes; `make check` target. | P1 | M | ☑ |
 | 99 | Structured logs | Optional JSON log format + request id correlation; no PII. | P2 | S | ☐ |
 | 100 | Stats endpoint | `/api/stats` (submissions count, games count, cases count, errors) for a lightweight teacher dashboard/health page. | P2 | S | ☐ |
 
 ---
 
+## Status after wave 1 (62 done, 38 open)
+
+- **Done & verified:** 1–10, 31–50, 51–60, 71, 73, 74, 76–87, 89, 91, 92, 94–96, 98. Suite: **165 passed** with bare `pytest` (no `PYTHONPATH` needed), ruff clean, `verify_platform.py` passes. Live on :8080 (restarted after wave 1).
+- **Partial, left open:**
+  - `72` — core routes documented; module OpenAPI polish still open.
+  - `75` — `limit/offset` added to `store.list_games()`, not exposed on HTTP list routes yet.
+  - `93` — `scripts/e2e_smoke.py` written + optional CI job, but Playwright browsers not installed → never executed.
+  - `97` — `AGENTS.md` write was blocked by the protected-file rule; conventions live in README instead.
+- **Not started:** 88 (pin requirements + pip-audit), 90 (CSP nonce / move hub inline script to hub.js), 99 (JSON logs), 100 (`/api/stats`).
+- **Wave 2 (next):** shared visual/UX 11–20, accessibility 21–30, learning design 61–70, then the leftovers above.
+
 ## Wave plan
 
-- **Wave 1 (now)** — parallel agents: hub (1–10), forge (31–40), quiz (41–50), dsds (51–60), core-backend (71–90), ops (91–100).
-- **Wave 2** — shared visual/UX (11–20), accessibility cross-cut (21–30), learning content (61–70).
-- **Wave 3** — anything left from wave 1 that hit the time cap, then P2 polish.
+- **Wave 1 (landed)** — hub (1–10), forge (31–40 + 82), quiz (41–50), dsds (51–60), core-backend (71–90), ops (91–100).
+- **Wave 2** — shared visual/UX (11–20), accessibility cross-cut (21–30), learning content (61–70), leftovers 72/75/88/90/93/99/100.
+- **Wave 3** — P2 polish + DSDS engagement ideas in `docs/DSDS_ENGAGEMENT_100.md`.
 
 ## Verification commands
 

@@ -1,110 +1,179 @@
 # Learning Platform
 
-One FastAPI application and one browser origin for three educational modules:
+One FastAPI application, one browser origin, three learn-by-doing modules — wrapped in a
+Mario-style level select called **Super Learning World**.
 
-1. **Game Forge** — learn by playing short browser games.
-2. **Data Structure Design Studio** — learn data structures by choosing under constraints.
-3. **SWE Quiz** — learn software architecture by making design choices.
+| World | Module | What the student does | URL |
+|---|---|---|---|
+| 1-1 | **Game Forge** | Writes a prompt, local Ollama generates a small browser game, saves it through MCP | `/game-forge/` |
+| 1-2 | **Data Structure Design Studio (DSDS)** | Works through 6 cases, choosing data structures under real constraints and getting scored | `/dsds/` |
+| 1-3 | **SWE Quiz** | Answers 151 architecture decisions across 35 scenarios and gets rated + explained | `/swe-quiz/` |
 
-## Run locally with Docker
+Everything is served from the same process and origin: no build step, no npm, no separate
+frontends. See [DEPLOY.md](DEPLOY.md) for hosting and every environment variable, and the
+[Project layout](#project-layout) plus [Verification](#verification) sections below for
+repository conventions.
+
+## Screenshots
+
+The hub is a playable level: walk with `←`/`→`, jump with `Space`, press `Enter` on a block
+(or tap it) to enter a world.
+
+![Super Learning World hub — Mario-style level select](docs/screenshots/hub.png)
+
+| Game Forge | Data Structure Design Studio |
+|---|---|
+| ![Game Forge](docs/screenshots/game-forge.png) | ![DSDS](docs/screenshots/dsds.png) |
+
+![SWE Quiz](docs/screenshots/swe-quiz.png)
+
+Regenerate them any time with the Playwright smoke script:
+
+```bash
+python scripts/e2e_smoke.py --screenshots-dir docs/screenshots
+```
+
+## Quickstart
+
+### Docker (recommended for classrooms)
 
 Prerequisite: Docker Desktop.
 
-The three source repositories should be inside this platform folder:
-
-```text
-project-platform/game_MCP
-project-platform/dsds
-project-platform/SWE_QUIZ
-```
-
-Start one FastAPI process:
-
 ```bash
-cd project-platform
 docker compose up --build
 ```
 
-Open the single student origin:
+Open <http://localhost:8080>. State (SQLite database + saved games) lives in the
+`platform_data` volume, so rebuilds keep your data. Stop with `docker compose down`.
 
-```text
-http://localhost:8080
-```
+### Local Python
 
-All modules are now paths on that same origin:
-
-| Module | URL |
-|---|---|
-| Platform home | http://localhost:8080/ |
-| Game Forge | http://localhost:8080/game-forge/ |
-| DSDS | http://localhost:8080/dsds/ |
-| SWE Quiz | http://localhost:8080/swe-quiz/ |
-| Unified health | http://localhost:8080/api/health |
-
-To stop everything:
+Python 3.11 or 3.12.
 
 ```bash
-docker compose down
+python -m venv .venv
+.venv/Scripts/activate            # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+PYTHONPATH=dsds uvicorn platform_app.app:app --host 127.0.0.1 --port 8080
 ```
 
-## Run without Docker
+Open <http://127.0.0.1:8080>. `PYTHONPATH=dsds` is required: the DSDS module is a nested
+package under `dsds/`.
 
-Use one Python environment and one FastAPI process:
+### Classroom LAN
 
-```bash
-cd project-platform
-python -m pip install -r requirements.txt
-PYTHONPATH=dsds uvicorn platform_app.app:app --host 0.0.0.0 --port 8080
-```
-
-Then open `http://localhost:8080`.
-
-## Classroom LAN
-
-Run the platform on the teacher PC using `--host 0.0.0.0` / Docker port publishing. Find the teacher PC's private IP (for example `192.168.1.42`). Students on the same Wi-Fi open:
-
-```text
-http://192.168.1.42:8080
-```
-
-Allow Docker/Python/Node through Windows Firewall on a **Private** network.
-
-## Cloud deployment
-
-Deploy the platform as one Python web service using the root `Dockerfile`, or use the equivalent FastAPI start command:
-
-```bash
-uvicorn platform_app.app:app --host 0.0.0.0 --port $PORT
-```
-
-The three modules are mounted inside that one service. See `DEPLOY.md`.
+Bind to `0.0.0.0` (the compose file already does) and let students open
+`http://<teacher-pc-lan-ip>:8080` on the same Wi-Fi. Allow port 8080 through the firewall
+on a **Private** network.
 
 ## Architecture
 
 ```text
-Student browser
-      │
-      ▼
-Learning Platform :8080  (one FastAPI / ASGI application)
-      ├── /game-forge  (FastAPI + browser games)
-      ├── /dsds        (FastAPI + static student UI)
-      └── /swe-quiz    (FastAPI + static student UI + JSON scenarios)
+                     student browser (one origin)
+                                 │
+                                 ▼
+        ┌────────────────────────────────────────────────┐
+        │  FastAPI: platform_app/app.py  (:8080)         │
+        │  SecurityMiddleware (API keys, rate limits)    │
+        │  request logging + unified JSON error handlers │
+        ├────────────────────────────────────────────────┤
+        │  /              hub UI        platform_app/static/
+        │  /game-forge    module API    platform_app/game_forge.py
+        │  /dsds          module API    dsds/dsds/web/app.py
+        │  /swe-quiz      module API    platform_app/swe_quiz.py
+        ├────────────────────────────────────────────────┤
+        │  /api/health  /api/ready  /api/modules  /docs  │
+        └────────────────────────────────────────────────┘
+                  │                        │
+                  ▼                        ▼
+        SQLite (platform_app/store.py)   Ollama (Game Forge only)
+        data/platform.db                 OLLAMA_URL / OLLAMA_MODEL
 ```
 
-SWE Quiz's student runtime has been migrated from Express/Prisma/Next to FastAPI and a static browser client. Its original TypeScript/Prisma source remains in the repository as historical/reference material, but it is not part of the unified runtime.
+- **Shared core** — `platform_app/config.py` (all env vars), `security.py` (auth + rate
+  limiting), `store.py` (SQLite, parameterised SQL), `observability.py` (logging + error
+  shape).
+- **Frontends** — plain HTML/CSS/JS with no build step; pixel theme (sky `#5c94fc`, cream
+  panels, `Press Start 2P` headings, yellow Q-block buttons).
+- **Persistence** — SWE Quiz submissions and the Game Forge game registry live in SQLite;
+  the MCP server is mounted at `/game-forge/mcp/` inside the same app.
 
-The three modules share the same FastAPI process, origin, route conventions, JSON API style, and deployment unit.
+## Project layout
+
+```text
+platform_app/         unified app, shared core, hub + forge + quiz static assets
+dsds/                 DSDS package (web app + static UI + tests)
+tests/                platform-level pytest suite
+scripts/              verify_platform.py, verify_persistence.py, e2e_smoke.py, check.sh
+docs/                 IMPROVEMENTS.md, SWARM_PROMPT.md, screenshots/
+.github/workflows/    CI: pytest, ruff, node --check, optional Playwright smoke
+Dockerfile            hardened image (non-root, healthcheck, pinned digest)
+docker-compose.yml    one service, healthcheck, named data volume
+ruff.toml             lint config (line length 120, E/F/I/B)
+Makefile              make test | lint | verify | check | e2e | serve
+```
 
 ## Verification
 
 ```bash
-python scripts/verify_platform.py
+# 1. Unit + integration tests
+PYTHONPATH=dsds .venv/Scripts/python.exe -m pytest -q tests dsds/tests
+
+# 2. Extended contract check: files, compose, routes, API shapes, headers, a11y basics
+PYTHONPATH=dsds .venv/Scripts/python.exe scripts/verify_platform.py
+
+# 3. Lint
+ruff check .
+
+# 4. All of the above (bash scripts/check.sh works without GNU make)
+make check
+bash scripts/check.sh
+
+# 5. Headless browser smoke (needs: pip install playwright && python -m playwright install chromium)
+python scripts/e2e_smoke.py --base-url http://127.0.0.1:8080
 ```
 
-This checks the hub, compose shape, repository files, and service routes where dependencies are available.
+`verify_platform.py` exits non-zero on any required failure. Security headers (item 81)
+and per-module accessibility hooks are reported as warnings until their owning agents land
+them; add `--strict` to make warnings fatal, which is what a release gate should run.
 
-## Repositories
+CI (`.github/workflows/ci.yml`) runs pytest with `PYTHONPATH=dsds`, the verification
+script, `ruff check .`, `node --check` on every shipped `app.js`, and an optional Playwright
+smoke job on pull requests.
 
-- https://github.com/maheshbasavaraj/game_MCP
-- https://github.com/maheshbasavaraj/dsds
-- https://github.com/maheshbasavaraj/SWE_QUIZ
+## Configuration
+
+All configuration is environment-driven with safe local defaults (`platform_app/config.py`).
+The frequently used ones:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `8080` | Listen port (Docker / compose) |
+| `PLATFORM_ENV` | `development` | Environment label in logs |
+| `PLATFORM_DATA_DIR` | `./data` | Directory for SQLite DB and saved games (`/app/data` in Docker) |
+| `PLATFORM_DB_PATH` | `<data_dir>/platform.db` | Override the SQLite file |
+| `PLATFORM_RATE_LIMIT_ENABLED` | `true` | Per-IP token bucket |
+| `PLATFORM_API_KEYS` | empty | Comma-separated keys; non-empty turns auth on |
+| `OLLAMA_URL` / `OLLAMA_MODEL` | `http://127.0.0.1:11434` / `gemma4:12b` | Game Forge generation |
+
+Full table, including auth, CORS, rate limits and public-deployment hardening, is in
+[DEPLOY.md](DEPLOY.md#environment-variables).
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `ModuleNotFoundError: dsds` | `PYTHONPATH` not set | Run with `PYTHONPATH=dsds` (or use `make serve`) |
+| `/dsds/` or `/swe-quiz/` blank page | A JS error from a partial edit | `node --check` on the module's `app.js`; check browser console |
+| Game Forge "Generate" fails / 503 | Ollama not running or model not pulled | `ollama pull gemma4:12b`; check `OLLAMA_URL` from inside Docker (`http://host.docker.internal:11434`) |
+| Port 8080 already in use | A dev server is already running | Use it, or start with `--port 8081`; do not kill someone else's server |
+| `429 Too many requests` | Rate limiter (60 req burst, 1/s refill) | Wait a few seconds, or set `PLATFORM_RATE_LIMIT_ENABLED=false` locally |
+| `401 Missing or invalid API key` | Auth enabled but no key sent | Send `X-API-Key` / `Authorization: Bearer`; see DEPLOY.md |
+| Healthcheck failing in Docker | App slow to boot or crash-looping | `docker compose logs learning-platform`; the check allows 15s start period |
+| Edits not visible on a running server | Uvicorn started without `--reload` | Restart your own server |
+
+## Related documentation
+
+- [DEPLOY.md](DEPLOY.md) — Docker, environment variables, volumes, public hosting.
+- [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) — the 100-item backlog.
+- [docs/SWARM_PROMPT.md](docs/SWARM_PROMPT.md) — the operating prompt for the agent swarm.

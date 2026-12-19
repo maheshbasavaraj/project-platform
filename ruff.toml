@@ -1,0 +1,27 @@
+# Ruff configuration for the Learning Platform (item 92).
+# Usage: `ruff check .` (or `python -m ruff check .`).
+target-version = "py311"
+line-length = 120
+
+extend-exclude = [
+    ".venv",
+    "venv",
+    "dsds",            # nested repository with its own tooling
+    "game_MCP",        # nested repository
+    "SWE_QUIZ",        # legacy TypeScript reference sources
+    "data",
+    "node_modules",
+    "*_backup_ui*",    # frozen design snapshots, not shipped
+    ".pytest_cache",
+    ".ruff_cache",
+]
+
+[lint]
+select = ["E", "F", "I", "B"]
+
+[lint.per-file-ignores]
+# Verify scripts adjust sys.path before importing the app.
+"scripts/*.py" = ["E402"]
+# Forge tests import the shared `forge` pytest fixture from test_forge_helpers;
+# naming it as a test argument is the fixture protocol, not a redefinition.
+"tests/test_forge_*.py" = ["F811"]

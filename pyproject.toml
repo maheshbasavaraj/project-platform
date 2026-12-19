@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+# `dsds` is a sibling package that the platform mounts; make bare `pytest`
+# (without PYTHONPATH=dsds) resolve it, matching the documented test command.
+pythonpath = ["dsds", "."]
+testpaths = ["tests", "dsds/tests"]
+addopts = "-ra"
