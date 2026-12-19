@@ -110,6 +110,125 @@ function route() {
 const nav = url => { history.pushState({}, '', url); render(); };
 window.addEventListener('popstate', render);
 
+/* ---------------- a11y + loading helpers (items 14, 20, 27, 29) ---------------- */
+const prefersReducedMotion = () =>
+  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Route change -> focus lands on the new h1 instead of being dropped on <body>. */
+function focusMainHeading() {
+  const move = () => {
+    const h1 = app.querySelector('h1');
+    if (!h1) return;
+    if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+    h1.focus({ preventScroll: true });
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+  };
+  if (typeof requestAnimationFrame === 'function' && document.visibilityState !== 'hidden') requestAnimationFrame(move);
+  else move();
+}
+
+const skeletonCards = (n = 6) => Array.from({ length: n }, (_, i) => `
+  <div class="card sk-card" aria-hidden="true" style="animation-delay:${i * 40}ms">
+    <span class="sk sk-line sk-meta"></span>
+    <span class="sk sk-line sk-title"></span>
+    <span class="sk sk-line"></span>
+    <span class="sk sk-line sk-short"></span>
+    <span class="sk sk-pill"></span>
+  </div>`).join('');
+
+/* Scenario list while it is in flight: placeholder cards, never blank space. */
+function listSkeleton() {
+  app.innerHTML = `
+    <section class="hero">
+      <p class="kicker">LEARN BY DESIGNING</p>
+      <h1>Make the call. Understand the trade&#8209;off.</h1>
+      <p class="muted">Choose frontend, backend, data, infrastructure, and pattern decisions for realistic software projects.</p>
+    </section>
+    <p class="sr-only" role="status" aria-live="polite" id="listStatus">Loading scenarios…</p>
+    <div class="discover" aria-hidden="true">
+      <span class="sk sk-input"></span>
+      <span class="sk sk-input sk-input-sm"></span>
+    </div>
+    <div class="toolbar" aria-hidden="true">
+      <span class="sk sk-pill sk-pill-sm"></span>
+      <span class="sk sk-pill sk-pill-sm"></span>
+      <span class="sk sk-pill sk-pill-sm"></span>
+    </div>
+    <div class="grid" id="scenario-grid" aria-busy="true" aria-hidden="true">${skeletonCards(6)}</div>`;
+}
+
+/* Detail / quiz / result while their fetch is in flight. */
+function detailSkeleton(label = 'Loading scenario…') {
+  app.innerHTML = `
+    <a class="back" href="${root}/">← All scenarios</a>
+    <p class="sr-only" role="status" aria-live="polite" id="detailStatus">${esc(label)}</p>
+    <div class="detail-skeleton" aria-hidden="true">
+      <section class="hero detail-head">
+        <span class="sk sk-line sk-meta"></span>
+        <span class="sk sk-line sk-title-lg"></span>
+        <span class="sk sk-line"></span>
+      </section>
+      <div class="description">
+        <section><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span></section>
+        <section><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span></section>
+        <section><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span></section>
+        <section><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span></section>
+      </div>
+    </div>`;
+}
+
+function bindRetry(retry) {
+  const btn = document.querySelector('#retryBtn');
+  if (!btn) return;
+  btn.onclick = () => {
+    btn.disabled = true;
+    btn.textContent = 'Retrying…';
+    retry();
+  };
+}
+
+/* Every failed fetch ends here: a sentence, an alert, and a working Retry. */
+function errorState({ title, lead, message, retry }) {
+  app.innerHTML = `
+    <section class="hero detail-head">
+      <p class="kicker">SOMETHING WENT WRONG</p>
+      <h1>${esc(title)}</h1>
+      <p class="muted">${esc(lead)}</p>
+    </section>
+    <div class="state state-error" role="alert">
+      <h2>We could not load this page</h2>
+      <p>${esc(message || 'The quiz service did not respond.')}</p>
+      <div class="actions">
+        <button class="button" type="button" id="retryBtn">Retry</button>
+        <a class="button light" href="${root}/">All scenarios</a>
+      </div>
+    </div>`;
+  bindRetry(retry);
+  focusMainHeading();
+}
+
+/* Scenario list fetched fine but the library is empty. */
+function emptyList(retry) {
+  app.innerHTML = `
+    <section class="hero">
+      <p class="kicker">LEARN BY DESIGNING</p>
+      <h1>Make the call. Understand the trade&#8209;off.</h1>
+      <p class="muted">Choose frontend, backend, data, infrastructure, and pattern decisions for realistic software projects.</p>
+    </section>
+    <div class="state state-empty" role="status">
+      <h2>No scenarios yet</h2>
+      <p>The quiz library is empty right now. Retry in a moment, or head back to the hub.</p>
+      <div class="actions">
+        <button class="button" type="button" id="retryBtn">Retry</button>
+        <a class="button light" href="/">Back to hub</a>
+      </div>
+    </div>`;
+  bindRetry(retry);
+  focusMainHeading();
+}
+
 /* only the active quiz screen listens for A–D / Enter */
 let keyHandler = null;
 function bindKeys(handler) {
@@ -120,8 +239,10 @@ function bindKeys(handler) {
 
 /* ---------------- list: search, sort, difficulty filter, progress ---------------- */
 function list() {
+  listSkeleton();
   get('/scenarios').then(({ scenarios }) => {
     const list_ = scenarios || [];
+    if (!list_.length) { emptyList(list); return; }
     const levels = levelsOf(list_);
     const totalQs = list_.reduce((a, s) => a + (s.question_count || 0), 0);
 
@@ -159,7 +280,7 @@ function list() {
         ${levels.map(([lv, n]) =>
           `<button class="filter" data-level="${esc(lv)}">${esc(titleise(lv))} <b>${n}</b></button>`).join('')}
       </div>
-      <p class="resultline" id="resultLine"></p>
+      <p class="resultline" id="resultLine" role="status" aria-live="polite"></p>
 
       <div id="scenario-grid" class="grid"></div>`;
 
@@ -205,7 +326,18 @@ function list() {
           ${progressBadge(s.id)}
           <span class="button light">View requirements →</span>
         </a>`).join('')
-        || `<p class="muted">No scenarios match “${esc(state.q.trim())}”. Try a different search or difficulty.</p>`;
+        || `<div class="state state-empty" role="status">
+              <h2>No scenarios match “${esc(state.q.trim() || 'these filters')}”</h2>
+              <p>Try a different search or difficulty.</p>
+              <button class="button light" type="button" data-clear-filters>Clear search &amp; filters</button>
+            </div>`;
+
+      const clearBtn = grid.querySelector('[data-clear-filters]');
+      if (clearBtn) clearBtn.onclick = () => {
+        state.q = ''; state.level = 'all'; state.sort = 'default';
+        search.value = ''; sort.value = 'default';
+        syncUrl(); draw(); search.focus();
+      };
     };
 
     search.oninput = () => { state.q = search.value; syncUrl(); draw(); };
@@ -215,7 +347,13 @@ function list() {
     });
 
     draw();
-  }).catch(e => app.innerHTML = `<p class="poor">${esc(e.message)}</p>`);
+    focusMainHeading();
+  }).catch(e => errorState({
+    title: 'We couldn’t load the scenarios',
+    lead: 'The scenario list did not come back from the quiz service. Check your connection and try again.',
+    message: e.message,
+    retry: list,
+  }));
 }
 
 /* ---------------- detail ---------------- */
@@ -223,6 +361,7 @@ const obj = o => Object.entries(o || {})
   .map(([k, v]) => `<b>${esc(titleise(k))}:</b> ${esc(v)}`).join('<br>');
 
 function detail(id) {
+  detailSkeleton('Loading scenario…');
   get(`/scenarios/${id}`).then(s => {
     const d = s.description || {};
     const answered = Object.keys(getDraft(id)).length;
@@ -252,7 +391,13 @@ function detail(id) {
         <a class="button" href="${root}/scenarios/${esc(id)}/quiz">${answered ? 'Resume quiz' : 'Start quiz'} →</a>
         <a class="button light" href="${root}/">Back</a>
       </div>`;
-  }).catch(e => app.innerHTML = `<p class="poor">${esc(e.message)}</p>`);
+    focusMainHeading();
+  }).catch(e => errorState({
+    title: 'We couldn’t load this scenario',
+    lead: 'The scenario requirements did not come back from the quiz service. Check your connection and try again.',
+    message: e.message,
+    retry: () => detail(id),
+  }));
 }
 
 /* ---------------- quiz (shared by a fresh run and practice) ---------------- */
@@ -284,7 +429,8 @@ function renderQuiz(scenario, opts) {
         <section class="question" data-index="${i}" style="animation-delay:${i * 55}ms">
           <span class="qnum">DECISION ${String(i + 1).padStart(2, '0')} / ${String(questions.length).padStart(2, '0')}</span>
           <h3 id="prompt-${esc(q.id)}">${esc(q.prompt)}</h3>
-          <div class="options" role="radiogroup" aria-labelledby="prompt-${esc(q.id)}">
+          <p class="sr-only" id="keyhint-${esc(q.id)}">Pick one option with the letter keys or the arrow keys.</p>
+          <div class="options" role="radiogroup" aria-labelledby="prompt-${esc(q.id)}" aria-describedby="keyhint-${esc(q.id)}">
             ${q.options.map((o, oi) => `
               <label class="option">
                 <input type="radio" name="${esc(q.id)}" value="${esc(o.id)}" data-key="${String.fromCharCode(65 + oi)}">
@@ -361,7 +507,7 @@ function renderQuiz(scenario, opts) {
   const markActive = () => sections.forEach((el, i) => el.classList.toggle('active-q', i === active));
   const focusQuestion = i => {
     const input = sections[i]?.querySelector('input[type=radio]');
-    if (input) { input.focus({ preventScroll: false }); input.closest('.question').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if (input) { input.focus({ preventScroll: false }); input.closest('.question').scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }
   };
   markActive();
 
@@ -434,20 +580,28 @@ function renderQuiz(scenario, opts) {
   };
 
   refresh();
+  focusMainHeading();
 }
 
 function quiz(id) {
+  detailSkeleton('Loading quiz…');
   get(`/scenarios/${id}`).then(s => {
     renderQuiz(s, {
       key: id,
       backHref: `${root}/scenarios/${id}`,
       backLabel: s.title,
     });
-  }).catch(e => app.innerHTML = `<p class="poor">${esc(e.message)}</p>`);
+  }).catch(e => errorState({
+    title: 'We couldn’t load this quiz',
+    lead: 'The quiz questions did not come back from the quiz service. Check your connection and try again.',
+    message: e.message,
+    retry: () => quiz(id),
+  }));
 }
 
 /* ---------------- practice missed decisions (item 44) ---------------- */
 function practice(submissionId) {
+  detailSkeleton('Loading practice set…');
   get(`/submissions/${submissionId}`).then(({ submission, scenario }) => {
     const fb = submission.feedback || {};
     const missed = new Set(
@@ -463,6 +617,7 @@ function practice(submissionId) {
           <h1>Nothing to retry</h1>
           <p class="muted">Every decision in this run was rated Good or Best. Try another scenario.</p>
         </section>`;
+      focusMainHeading();
       return;
     }
     renderQuiz(scenario, {
@@ -471,7 +626,12 @@ function practice(submissionId) {
       backHref: `${root}/result/${submissionId}`,
       backLabel: 'Back to result',
     });
-  }).catch(e => app.innerHTML = `<p class="poor">${esc(e.message)}</p>`);
+  }).catch(e => errorState({
+    title: 'We couldn’t load this practice set',
+    lead: 'The submission did not come back from the quiz service. Check your connection and try again.',
+    message: e.message,
+    retry: () => practice(submissionId),
+  }));
 }
 
 /* ---------------- result (items 42, 43, 48) ---------------- */
@@ -509,6 +669,7 @@ function downloadText(filename, text) {
 }
 
 function result(id) {
+  detailSkeleton('Loading result…');
   get(`/submissions/${id}`).then(({ submission, scenario }) => {
     const fb = submission.feedback || {};
     const qById = new Map((scenario.questions || []).map(q => [q.id, q]));
@@ -553,15 +714,15 @@ function result(id) {
         <div class="review-head"><h2>Review</h2><span class="muted">${total} decisions</span></div>
         <div id="review-list" class="result-wrap">
           ${entries.map(({ v, prompt }, i) => `
-            <div class="feedback" style="animation-delay:${i * 60}ms">
+            <div class="feedback" id="fb-${i}" role="group" aria-labelledby="fbq-${i}" aria-describedby="fby-${i}" style="animation-delay:${i * 60}ms">
               <strong>
-                <span class="muted">${String(i + 1).padStart(2, '0')}</span>
-                <span>${esc(prompt)}</span>
+                <span class="muted" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+                <span id="fbq-${i}">${esc(prompt)}</span>
                 <span class="rating ${ratingClass(v.rating)}">${esc(v.rating)}</span>
                 ${v.score !== undefined && v.best_score !== undefined ? `<span class="muted">${v.score}/${v.best_score} pts</span>` : ''}
               </strong>
               <p><b>You chose:</b> ${esc(v.selected_option_label)}</p>
-              <p><b>Why:</b> ${esc(v.justification)}</p>
+              <p id="fby-${i}"><b>Why:</b> ${esc(v.justification)}</p>
               ${v.best_option_label && v.rating !== 'Best' ? `
                 <p class="best-answer"><b>Best answer: ${esc(v.best_option_label)}</b><br>${esc(v.best_justification || '')}</p>` : ''}
             </div>`).join('')}
@@ -578,7 +739,13 @@ function result(id) {
       downloadText(`swe-quiz-${scenario.id}-${submission.id.slice(0, 8)}.md`, resultMarkdown(summary));
     };
     document.querySelector('#printBtn').onclick = () => window.print();
-  }).catch(e => app.innerHTML = `<p class="poor">${esc(e.message)}</p>`);
+    focusMainHeading();
+  }).catch(e => errorState({
+    title: 'We couldn’t load this result',
+    lead: 'The submission did not come back from the quiz service. Check your connection and try again.',
+    message: e.message,
+    retry: () => result(id),
+  }));
 }
 
 /* ---------------- router ---------------- */
@@ -594,7 +761,8 @@ function render() {
 
 document.addEventListener('click', e => {
   const a = e.target.closest('a');
-  if (a && a.href.startsWith(location.origin + root) && !a.target) {
+  // in-page anchors (the skip link) must scroll/focus, not re-route
+  if (a && !a.hash && !a.classList.contains('skip-link') && a.href.startsWith(location.origin + root) && !a.target) {
     e.preventDefault();
     nav(new URL(a.href).pathname);
   }

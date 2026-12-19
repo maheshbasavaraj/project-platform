@@ -40,7 +40,7 @@ header nav a[data-accent="orange"]:hover{color:#fcd34d;border-color:rgba(251,191
 
 /* ---------- hero ---------- */
 .hero{padding:70px 0 40px;max-width:760px}
-.kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--accent-2);
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent-2);
   display:flex;align-items:center;gap:9px;margin:0}
 .kicker .live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);
   animation:blink 2.4s var(--ease) infinite}
@@ -51,7 +51,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#c4b5fd,#7dd3fc 60%,#3
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin:20px 0 0;color:var(--muted);font-size:16.5px;line-height:1.65;max-width:62ch}
 .tool-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-.tool-chip{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#c4b5fd;padding:7px 12px;border-radius:999px;
+.tool-chip{font-family:'JetBrains Mono',monospace;font-size:12px;color:#c4b5fd;padding:7px 12px;border-radius:999px;
   background:rgba(124,58,237,.14);border:1px solid rgba(167,139,250,.34);
   animation:pop .4s var(--ease) backwards}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
@@ -62,7 +62,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#c4b5fd,#7dd3fc 60%,#3
 .fp-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;
   padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
 .fp-head h2{margin:0;font-size:19px;letter-spacing:-.01em}
-.fp-hint{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.fp-hint{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
 #forge-form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 label{display:flex;flex-direction:column;gap:8px;font-size:12.5px;font-weight:600;color:#b9c4dc;
   letter-spacing:.02em}
@@ -96,7 +96,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 /* ---------- mcp strip ---------- */
 .mcp-strip{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
   margin-top:22px;padding:20px;border-radius:var(--r);background:rgba(11,16,32,.7);border:1px solid var(--line)}
-.mcp-strip h3{margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;
+.mcp-strip h3{margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;
   text-transform:uppercase;color:var(--muted);font-weight:500}
 .mcp-strip code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#c4b5fd;
   background:rgba(124,58,237,.13);border:1px solid rgba(167,139,250,.28);border-radius:7px;padding:4px 9px}
@@ -120,10 +120,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .card h2{margin:8px 0 6px;font-size:17px;letter-spacing:-.01em;position:relative;
   word-break:break-word;text-transform:capitalize}
 .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;position:relative}
-.card b{position:relative;font-size:11.5px;font-weight:600;color:#c4b5fd;
+.card b{position:relative;font-size:12px;font-weight:600;color:#c4b5fd;
   font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
 .card .bytes{position:relative;display:inline-block;margin-top:12px;font-family:'JetBrains Mono',monospace;
-  font-size:11px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);
+  font-size:12px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);
   border-radius:6px;padding:3px 8px}
 .card .sprites{position:absolute;right:14px;top:14px;display:flex;gap:5px}
 .card .sprites i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.8;
@@ -178,7 +178,7 @@ header nav a[data-accent="blue"]:hover{color:#2f7fd8;border-color:rgba(79,168,25
 header nav a[data-accent="orange"]:hover{color:#c8871a;border-color:rgba(246,183,60,.45)}
 
 .hero{padding:58px 0 30px}
-.kicker{color:#5b4bd6;font-size:11px;letter-spacing:.16em}
+.kicker{color:#5b4bd6;font-size:12px;letter-spacing:.16em}
 .kicker .live{background:var(--teal);box-shadow:0 0 0 4px rgba(31,191,159,.16)}
 h1{font-family:'Fredoka','Outfit',sans-serif;font-weight:600;font-size:clamp(34px,5.6vw,60px);
   letter-spacing:-.02em;color:var(--ink)}
@@ -254,23 +254,23 @@ header{
   box-shadow:0 3px 0 #a87000;font-size:13px;
 }
 header nav a{
-  font-family:"Press Start 2P",monospace;font-size:9px;color:#5a4a33;border-radius:8px;
+  font-family:"Press Start 2P",monospace;font-size:12px;color:#5a4a33;border-radius:8px;
   padding:9px 12px;border:2px solid transparent;
 }
 header nav a:hover{background:#ffe9a8;border-color:#c9a44a;color:#1a1208}
 
 h1{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.5;letter-spacing:0;
   font-size:clamp(20px,3.1vw,34px)!important;
-  color:#fff;text-shadow:3px 3px 0 #1b3d9c;}
-h1 em{background:none;-webkit-text-fill-color:#ffe04a;color:#ffe04a;text-shadow:3px 3px 0 #7a4a00}
-.kicker{font-family:"Press Start 2P",monospace;font-size:10px;color:#fff;letter-spacing:.04em;
+  color:#0c1f47;text-shadow:3px 3px 0 #fbd000;}
+h1 em{background:none;-webkit-text-fill-color:#560c00;color:#560c00;text-shadow:3px 3px 0 #fbd000}
+.kicker{font-family:"Press Start 2P",monospace;font-size:12px;color:#fff;letter-spacing:.04em;
   text-shadow:2px 2px 0 rgba(0,0,0,.35)}
 .kicker .live{background:#ffe04a;box-shadow:0 0 0 3px rgba(255,224,74,.35)}
 .lead,.hero .muted{color:#eaf4ff;font-weight:500;text-shadow:1px 1px 0 rgba(0,0,0,.25)}
 .muted{color:var(--muted)}
 
 .tool-chip,.fp-hint,.resultline,.toolbar-label,.section-title{
-  font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:.03em;
+  font-family:"Press Start 2P",monospace;font-size:12px;letter-spacing:.03em;
 }
 .forge-panel,.card,.description section,.question,.feedback,.mcp-strip,.score-card,.score-card{
   background:#fffaf0;border:3px solid #d8c9a8;box-shadow:0 7px 0 rgba(0,0,0,.2);border-radius:12px;
@@ -283,7 +283,7 @@ input[type=text],input[type=number],input:not([type]){
 input:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,0,.25)}
 label.check{background:#fff;border:3px solid #d8c9a8;border-radius:10px}
 .button,.actions .button,.card .button{
-  font-family:"Press Start 2P",monospace;font-size:10px;font-weight:400;color:#5a3200;
+  font-family:"Press Start 2P",monospace;font-size:12px;font-weight:400;color:#5a3200;
   background:linear-gradient(160deg,#ffe04a,#fbd000 55%,#eab800);
   border:3px solid #7a4a00;border-radius:10px;padding:12px 16px;
   box-shadow:0 5px 0 #a87000;text-shadow:none;
@@ -292,7 +292,7 @@ label.check{background:#fff;border:3px solid #d8c9a8;border-radius:10px}
 .button.light{background:#fff;color:#3c2f1c;border:3px solid #d8c9a8;box-shadow:0 5px 0 rgba(0,0,0,.12)}
 .button.light:hover{border-color:#c9a44a}
 .btn-spin{border-color:rgba(90,50,0,.25);border-top-color:#5a3200}
-.mcp-strip h3{font-family:"Press Start 2P",monospace;font-size:9px;color:#5a4a33}
+.mcp-strip h3{font-family:"Press Start 2P",monospace;font-size:12px;color:#5a4a33}
 .mcp-strip code{font-family:"JetBrains Mono",monospace;font-size:12px;color:#1b3d9c;
   background:#eaf1ff;border:2px solid #b9cdf5;border-radius:6px}
 .section-title{color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.3)}
@@ -315,11 +315,11 @@ footer a{color:#ffe04a}
   color:#0c1f47!important;text-shadow:0 1px 0 rgba(255,255,255,.35)!important;
 }
 .hero p strong,.hero .muted strong{color:#8a1400!important;text-shadow:none!important}
-.section-title b{color:#7a1200!important}
+.section-title b{color:#560c00!important}
 .section-title::after{background:rgba(12,31,71,.35)!important}
 .kicker .live{background:#ffe04a;box-shadow:0 0 0 3px rgba(12,31,71,.18)}
 footer{border-top-color:rgba(12,31,71,.35)!important}
-footer a{color:#7a1200!important}
+footer a{color:#560c00!important}
 .back{text-decoration:underline}
 
 /* ============================================================
@@ -337,7 +337,7 @@ input[type=search]{
 input[type=search]:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,0,.25)}
 
 .ollama-badge{
-  font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:.03em;line-height:1.6;
+  font-family:"Press Start 2P",monospace;font-size:12px;letter-spacing:.03em;line-height:1.6;
   padding:8px 12px;border-radius:999px;border:2px solid #d8c9a8;background:#fff;color:#5a4a33;
   white-space:nowrap}
 .ollama-badge[data-state="online"]{border-color:#2f8a26;color:#1f5f19;background:#e9fbe4}
@@ -363,10 +363,10 @@ input[type=search]:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,
 .preview-panel{margin-top:20px;padding:16px;border-radius:12px;background:#fff;border:3px solid #d8c9a8;
   box-shadow:0 5px 0 rgba(0,0,0,.12)}
 .preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.pv-label{font-family:"Press Start 2P",monospace;font-size:9px;color:#5a4a33;letter-spacing:.03em}
-.pv-label b{font-family:"JetBrains Mono",monospace;font-size:11px;color:#1b3d9c;margin-left:6px}
+.pv-label{font-family:"Press Start 2P",monospace;font-size:12px;color:#5a4a33;letter-spacing:.03em}
+.pv-label b{font-family:"JetBrains Mono",monospace;font-size:12px;color:#1b3d9c;margin-left:6px}
 .pv-actions{display:flex;gap:8px;flex-wrap:wrap}
-.pv-actions .button{padding:9px 12px;font-size:9px}
+.pv-actions .button{padding:9px 12px;font-size:12px}
 #promptEdit{
   width:100%;margin-top:12px;padding:12px;border-radius:10px;border:2px solid #d8c9a8;background:#fbf8ee;
   color:#3a2f1c;font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;line-height:1.55;
@@ -383,13 +383,13 @@ input[type=search]:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,
 .setup-card p{margin:0 0 12px;font-size:14px;font-weight:600;color:#3c2f1c}
 .setup-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
 .setup-steps li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.setup-steps li span{min-width:62px;font-family:"Press Start 2P",monospace;font-size:9px;color:#5a4a33}
+.setup-steps li span{min-width:62px;font-family:"Press Start 2P",monospace;font-size:12px;color:#5a4a33}
 .setup-steps code{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#1b3d9c;
   background:#eaf1ff;border:2px solid #b9cdf5;border-radius:6px;padding:6px 10px;user-select:all}
-.setup-steps .button{padding:8px 11px;font-size:9px}
+.setup-steps .button{padding:8px 11px;font-size:12px}
 .setup-alt{margin:0 0 6px}
 .setup-alt a{color:#7a1200;font-weight:700}
-#setupSamples h3{margin:16px 0 8px;font-family:"Press Start 2P",monospace;font-size:9px;
+#setupSamples h3{margin:16px 0 8px;font-family:"Press Start 2P",monospace;font-size:12px;
   letter-spacing:.03em;color:#5a4a33;font-weight:400}
 .sample-list{display:flex;flex-wrap:wrap;gap:8px}
 .sample-chip{text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;
@@ -400,13 +400,13 @@ input[type=search]:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,
 /* saved-games toolbar + deletable cards */
 .games-toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .games-toolbar #gameSearch{flex:1 1 240px;max-width:420px}
-.sort-label{flex-direction:row;align-items:center;gap:8px;font-size:12px;color:#3c2f1c;white-space:nowrap}
+.sort-label{flex-direction:row;align-items:center;gap:8px;font-size:12px;color:#0c1f47;white-space:nowrap}
 .sort-label select{width:auto;padding:9px 11px;font-size:13px}
 .card-link{display:block;text-decoration:none;color:inherit;position:relative;z-index:1}
 .card-link h2{color:var(--ink)}
 .card-del{
   position:relative;z-index:1;margin-top:14px;cursor:pointer;font:inherit;
-  font-family:"Press Start 2P",monospace;font-size:8px;color:#8a1400;
+  font-family:"Press Start 2P",monospace;font-size:12px;color:#8a1400;
   background:#fff;border:2px solid #d8c9a8;border-radius:8px;padding:8px 10px;
   box-shadow:0 3px 0 rgba(0,0,0,.12);transition:.18s var(--ease)}
 .card-del:hover{border-color:#e52521;background:#ffe9e4}
@@ -415,3 +415,81 @@ input[type=search]:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,
 .load-more[hidden]{display:none}
 /* .button sets display:inline-flex, so hidden needs an explicit rule */
 .button[hidden],.pv-actions .button[hidden]{display:none}
+
+/* ============================================================
+   ACCESSIBILITY + LOADING / EMPTY / ERROR STATES (items 14, 20, 21-30)
+   ============================================================ */
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* 24 — skip link: off-screen until it receives keyboard focus */
+.skip-link{position:absolute;left:14px;top:-96px;z-index:60;display:inline-flex;align-items:center;min-height:44px;
+  padding:10px 16px;border-radius:10px;border:3px solid #7a4a00;background:#fbd000;color:#5a3200;
+  font-family:"Press Start 2P",monospace;font-size:12px;text-decoration:none;box-shadow:0 4px 0 #a87000}
+.skip-link:focus,.skip-link:focus-visible{top:14px}
+
+/* 22 — visible focus ring: 3px ink ring, 2px offset, >=4.5:1 on cream, yellow and sky */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:3px solid #0c1f47;outline-offset:2px}
+/* #promptEdit declares outline:none with an id, so the ring needs matching specificity */
+#promptEdit:focus-visible{outline:3px solid #0c1f47;outline-offset:2px}
+.card-link:focus-visible{outline:3px solid #0c1f47;outline-offset:-4px;border-radius:8px}
+
+/* 26 — tap targets: every control at least 44px tall */
+.button,.button.light,input:not([type=checkbox]),select,textarea,.card-del,.sample-chip,
+header nav a,footer a,.setup-alt a,label.check,.brand{min-height:44px}
+header nav a,.sample-chip,footer a,.setup-alt a{display:inline-flex;align-items:center}
+.button{justify-content:center}
+.card-del{min-width:44px}
+
+/* 25 — placeholders stay readable */
+input::placeholder,textarea::placeholder{color:#6b5a3e;opacity:1}
+
+/* 30 — hero tool chips need their own contrast on the sky */
+.hero .tool-chip{color:#0c1f47;background:rgba(255,250,240,.88);border:2px solid rgba(12,31,71,.28)}
+
+/* 14 — loading skeletons */
+.skeleton,.sk{display:block;border-radius:8px;background:#efe6d0;
+  background-image:linear-gradient(90deg,#efe6d0 0%,#fbf5e6 45%,#efe6d0 90%);
+  background-size:220% 100%;animation:gf-shimmer 1.3s linear infinite}
+@keyframes gf-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.skeleton[hidden],.sk[hidden]{display:none}
+.sk-badge{display:inline-block;width:110px;height:12px;vertical-align:middle}
+.tool-row .tool-chip.sk-chip{width:104px;height:16px;margin:6px 0;padding:0;border:0;border-radius:999px;
+  box-shadow:none;background-color:#efe6d0;
+  background-image:linear-gradient(90deg,#efe6d0 0%,#fbf5e6 45%,#efe6d0 90%);background-size:220% 100%}
+.card-skeleton{pointer-events:none;display:flex;flex-direction:column;gap:12px;min-height:168px;
+  background:#fffaf0;border:3px solid #d8c9a8;box-shadow:0 7px 0 rgba(0,0,0,.12);animation:none}
+.card-skeleton .sk-tag{width:64px;height:14px}
+.card-skeleton .sk-title{width:72%;height:20px}
+.card-skeleton .sk-line{width:100%;height:12px}
+.card-skeleton .sk-line.short{width:52%}
+@media (prefers-reduced-motion:reduce){.skeleton,.sk{animation:none}}
+
+/* 20 — empty / error states for the games list */
+.grid .state-box{grid-column:1/-1}
+.state-box{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px;border-radius:12px;
+  background:#fffaf0;border:3px dashed #d8c9a8;color:#3c2f1c;box-shadow:0 7px 0 rgba(0,0,0,.12)}
+.state-box h3{margin:0;font-family:"Press Start 2P",monospace;font-size:12px;font-weight:400;line-height:1.6;color:#1a1208}
+.state-box p{margin:0;font-size:14px;line-height:1.55;font-weight:600;max-width:62ch}
+.state-box .state-emoji{font-size:24px;line-height:1}
+.state-box.state-error{border-style:solid;border-color:#b04a00;background:#fff3ec}
+.state-box.state-error h3{color:#8a1400}
+.state-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+
+/* ollama status pill: loading skeleton, error + retry; job error line */
+.fp-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ollama-badge{display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:normal;line-height:1.4}
+.ollama-badge[data-state="checking"]{min-width:132px}
+.ollama-badge[data-state="error"]{border-color:#7a4a00;color:#5a3200;background:#fff3cf}
+.button.mini{padding:8px 12px}
+.job-error{margin:10px 0 0;font-size:13px;font-weight:700;color:#8a1400}
+.job-error[hidden]{display:none}
+.job-actions .button[hidden]{display:none}
+
+/* tool retry chip */
+.tool-retry{cursor:pointer;font-family:"Press Start 2P",monospace;font-size:12px;color:#5a3200;
+  background:#fbd000;border:2px solid #7a4a00;box-shadow:none;padding:6px 12px;min-height:44px}
+@media (max-width:760px){
+  header nav a[data-accent],header nav a:last-child{display:none}
+}

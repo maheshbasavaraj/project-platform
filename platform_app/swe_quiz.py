@@ -7,8 +7,8 @@ import re
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
@@ -19,6 +19,23 @@ STATIC = ROOT / "platform_app" / "swe_quiz_static"
 #: Hard limits on what a single submission may carry (see IMPROVEMENTS #46).
 MAX_SELECTION_KEYS = 200
 MAX_SELECTION_CHARS = 128
+#: Default and maximum page size for list endpoints (see IMPROVEMENTS #75).
+MAX_PAGE_SIZE = 100
+#: Furthest ``offset`` a list request may ask for; stops deep-scan abuse.
+MAX_OFFSET = 10_000
+
+TAGS_METADATA = [
+    {"name": "meta", "description": "Module health and metadata."},
+    {
+        "name": "scenarios",
+        "description": "Browse scenario summaries and load one playable scenario (scores stripped).",
+    },
+    {
+        "name": "submissions",
+        "description": "Grade a submission and read a saved graded submission back.",
+    },
+    {"name": "frontend", "description": "The SWE Quiz single-page app shell and its client-side routes."},
+]
 
 
 def slugify_option(value: str, index: int) -> str:
@@ -79,7 +96,124 @@ def _load_scenarios() -> dict[str, dict[str, Any]]:
 SCENARIOS = _load_scenarios()
 from platform_app.store import store  # noqa: E402
 
-app = FastAPI(title="SWE Quiz", version="0.3.0")
+app = FastAPI(
+    title="SWE Quiz",
+    description=(
+        "Scored scenario quiz for software-engineering trade-offs. Each scenario carries "
+        "A–D design decisions rated 1–5; submissions are graded and stored in SQLite."
+    ),
+    version="0.3.0",
+    openapi_tags=TAGS_METADATA,
+)
+
+
+class HealthOut(BaseModel):
+    """``GET /api/health`` response."""
+
+    status: str
+    service: str
+
+
+class ScenarioSummaryOut(BaseModel):
+    """Compact scenario row used by the list screen."""
+
+    id: str
+    title: str
+    difficulty: str
+    summary: str
+    question_count: int
+
+
+class ScenarioListOut(BaseModel):
+    """Paged list of scenario summaries; ``total`` counts before slicing."""
+
+    scenarios: list[ScenarioSummaryOut]
+    total: int
+    limit: int
+    offset: int
+
+
+class ScenarioDescriptionOut(BaseModel):
+    """Background material for a scenario (no scores)."""
+
+    summary: str
+    key_priorities: list[str]
+    user_stories: list[str]
+    scale_and_performance: dict[str, Any]
+    security_and_compliance: dict[str, Any]
+
+
+class OptionOut(BaseModel):
+    """Playable option: id + label only (scores stay server-side)."""
+
+    id: str
+    label: str
+
+
+class QuestionOut(BaseModel):
+    """One decision prompt with its playable options."""
+
+    id: str
+    prompt: str
+    options: list[OptionOut]
+
+
+class ScenarioOut(BaseModel):
+    """Playable scenario: description plus questions, without grading data."""
+
+    id: str
+    title: str
+    difficulty: str
+    description: ScenarioDescriptionOut
+    questions: list[QuestionOut]
+
+
+class FeedbackEntryOut(BaseModel):
+    """Per-question grading outcome, including the best answer for review."""
+
+    question_id: str
+    selected_option_id: str | None
+    selected_option_label: str
+    rating: str
+    score: float
+    is_best: bool
+    justification: str
+    best_option_id: str | None = None
+    best_option_label: str | None = None
+    best_rating: str | None = None
+    best_score: float | None = None
+    best_justification: str | None = None
+
+
+class SubmissionResultOut(BaseModel):
+    """``POST /api/scenarios/{scenario_id}/submit`` response."""
+
+    submission_id: str
+    score: float
+    max_score: float
+    percent: int
+    feedback: dict[str, FeedbackEntryOut]
+
+
+class SubmissionOut(BaseModel):
+    """A stored graded submission, enriched with derived totals."""
+
+    id: str
+    scenario_id: str
+    score: float
+    selections: dict[str, str]
+    feedback: dict[str, Any]
+    created_at: float
+    max_score: float
+    percent: int
+    decisions: int
+
+
+class SubmissionDetailOut(BaseModel):
+    """Saved submission plus the scenario it was graded against."""
+
+    submission: SubmissionOut
+    scenario: ScenarioOut
 
 
 class SubmissionIn(BaseModel):
@@ -151,17 +285,56 @@ def _summary(scenario: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-@app.get("/api/health")
+@app.get(
+    "/api/health",
+    tags=["meta"],
+    summary="SWE Quiz health",
+    description="Liveness probe for the SWE Quiz module.",
+    response_model=HealthOut,
+)
 def health() -> dict[str, str]:
     return {"status": "ok", "service": "swe-quiz"}
 
 
-@app.get("/api/scenarios")
-def list_scenarios() -> dict[str, Any]:
-    return {"scenarios": [_summary(s) for s in SCENARIOS.values()]}
+@app.get(
+    "/api/scenarios",
+    tags=["scenarios"],
+    summary="List scenario summaries (paged)",
+    description=(
+        "Returns scenario summaries with `total`, `limit` and `offset` pagination metadata. "
+        "`limit` defaults to and may not exceed 100; a larger `limit` is rejected with 422. "
+        "The response keeps the `scenarios` key the existing frontend already reads."
+    ),
+    response_model=ScenarioListOut,
+)
+def list_scenarios(
+    limit: int = Query(
+        default=MAX_PAGE_SIZE,
+        ge=1,
+        le=MAX_PAGE_SIZE,
+        description="Page size (1–100, default 100).",
+    ),
+    offset: int = Query(
+        default=0,
+        ge=0,
+        le=MAX_OFFSET,
+        description="Number of scenarios to skip (0–10000, default 0).",
+    ),
+) -> dict[str, Any]:
+    rows = [_summary(scenario) for scenario in SCENARIOS.values()]
+    total = len(rows)
+    page = rows[offset : offset + limit]
+    return {"scenarios": page, "total": total, "limit": limit, "offset": offset}
 
 
-@app.get("/api/scenarios/{scenario_id}")
+@app.get(
+    "/api/scenarios/{scenario_id}",
+    tags=["scenarios"],
+    summary="Load one playable scenario",
+    description="Returns the scenario description and questions without any scores or grading data.",
+    response_model=ScenarioOut,
+    responses={404: {"description": "Scenario not found"}},
+)
 def get_scenario(scenario_id: str) -> dict[str, Any]:
     scenario = SCENARIOS.get(scenario_id)
     if scenario is None:
@@ -169,7 +342,18 @@ def get_scenario(scenario_id: str) -> dict[str, Any]:
     return _public_scenario(scenario)
 
 
-@app.post("/api/scenarios/{scenario_id}/submit")
+@app.post(
+    "/api/scenarios/{scenario_id}/submit",
+    tags=["submissions"],
+    summary="Grade a submission for a scenario",
+    description=(
+        "Grades the selected option per question and persists the submission. Unknown "
+        "question/option ids and extra payload keys are ignored; malformed bodies or "
+        "oversized selections are rejected with 422."
+    ),
+    response_model=SubmissionResultOut,
+    responses={404: {"description": "Scenario not found"}},
+)
 def submit_scenario(scenario_id: str, body: SubmissionIn) -> dict[str, Any]:
     """Grade a submission.
 
@@ -251,7 +435,14 @@ def _percent(score: float, max_score: float) -> int:
     return max(0, round(100 * score / max_score))
 
 
-@app.get("/api/submissions/{submission_id}")
+@app.get(
+    "/api/submissions/{submission_id}",
+    tags=["submissions"],
+    summary="Read a saved submission",
+    description="Returns the graded submission (with derived max_score/percent/decisions) and its scenario.",
+    response_model=SubmissionDetailOut,
+    responses={404: {"description": "Submission not found"}},
+)
 def get_submission(submission_id: str) -> dict[str, Any]:
     submission = store.get_submission(submission_id)
     if submission is None:
@@ -271,12 +462,24 @@ if STATIC.is_dir():
     app.mount("/static", StaticFiles(directory=str(STATIC)), name="swe-quiz-static")
 
 
-@app.get("/")
+@app.get(
+    "/",
+    tags=["frontend"],
+    summary="Serve the SWE Quiz single-page app",
+    response_class=HTMLResponse,
+)
 def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
 
-@app.get("/{full_path:path}")
+@app.get(
+    "/{full_path:path}",
+    tags=["frontend"],
+    summary="Serve the single-page app for client-side routes",
+    description="Unknown non-`api/`, non-`static/` paths fall through to the SPA shell; `api/*` stays 404.",
+    response_class=HTMLResponse,
+    responses={404: {"description": "Unknown API or static path"}},
+)
 def frontend_routes(full_path: str) -> FileResponse:
     if full_path.startswith("api/") or full_path.startswith("static/"):
         raise HTTPException(status_code=404, detail="Not found")

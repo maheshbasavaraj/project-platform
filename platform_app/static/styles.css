@@ -33,6 +33,11 @@ body{
 }
 a{color:inherit}
 
+/* #22 visible focus: one 3px ink ring for every control on the sky/ground */
+:where(a,button,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* inside the darkened HUD the ring is white (6:1 on the HUD gradient) */
+.hud :where(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+
 /* ---------------- HUD ---------------- */
 .hud{
   position:fixed;inset:0 0 auto 0;z-index:40;
@@ -42,7 +47,7 @@ a{color:inherit}
   color:#fff;
 }
 .hud-brand{
-  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;
   font-family:"Press Start 2P",monospace;font-size:12px;letter-spacing:.02em;
   text-shadow:2px 2px 0 rgba(0,0,0,.45);
 }
@@ -51,10 +56,10 @@ a{color:inherit}
   background:var(--q);color:#7a4a00;font-size:13px;
   border:2px solid #7a4a00;box-shadow:0 3px 0 #a87000;
 }
-.hud-stats{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hud-stats{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
 .hud-item{
   display:inline-flex;align-items:center;gap:7px;
-  font-family:"Press Start 2P",monospace;font-size:10px;letter-spacing:.02em;
+  font-family:"Press Start 2P",monospace;font-size:12px;letter-spacing:.02em;
   text-shadow:2px 2px 0 rgba(0,0,0,.45);
 }
 .hud-coin{
@@ -103,21 +108,24 @@ a{color:inherit}
   pointer-events:none;
 }
 .banner h1{
-  margin:0 0 12px;
+  display:table;
+  margin:0 auto 12px;padding:0 16px;border-radius:12px;
   font-family:"Press Start 2P",monospace;font-weight:400;
   font-size:clamp(17px,3.4vw,30px);line-height:1.5;color:#fff;
-  text-shadow:3px 3px 0 #1b3d9c, 6px 6px 0 rgba(0,0,0,.18);
+  background:rgba(12,31,71,.76);
+  box-shadow:0 0 0 3px rgba(255,255,255,.28), 0 6px 0 rgba(0,0,0,.2);
+  text-shadow:2px 2px 0 #081733;
   letter-spacing:.02em;
 }
 .banner p{
   margin:0;display:inline-block;padding:7px 16px;border-radius:999px;
   font-size:14.5px;font-weight:600;color:#fff;
-  background:rgba(18,48,110,.38);
+  background:rgba(18,48,110,.52);
   text-shadow:1px 1px 0 rgba(0,0,0,.4);
   backdrop-filter:blur(2px);
 }
 .banner kbd{
-  display:inline-block;font-family:"Press Start 2P",monospace;font-size:9px;
+  display:inline-block;font-family:"Press Start 2P",monospace;font-size:10px;
   padding:4px 6px;border-radius:4px;background:#fff;color:#1b3d9c;
   border:2px solid #1b3d9c;box-shadow:0 2px 0 rgba(0,0,0,.25);vertical-align:2px;
 }
@@ -181,7 +189,7 @@ a{color:inherit}
   position:absolute;bottom:182px;z-index:7;
   width:168px;margin-left:-84px;
   display:flex;flex-direction:column;align-items:center;gap:16px;
-  text-decoration:none;outline:none;
+  text-decoration:none;border-radius:12px;
 }
 .station:nth-of-type(1){left:17%}
 .station:nth-of-type(2){left:48%}
@@ -196,30 +204,37 @@ a{color:inherit}
 }
 .st-block i{
   font-style:normal;font-family:"Press Start 2P",monospace;font-size:10px;
-  color:rgba(255,255,255,.95);text-shadow:1px 1px 0 rgba(0,0,0,.4);
+  padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.56);
+  color:#fff;text-shadow:none;
 }
 .st-block b{font-size:26px;line-height:1;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
 
 .station:nth-of-type(1) .st-block{background:linear-gradient(160deg,var(--brick-hi),var(--brick) 55%,var(--brick-dk))}
 .station:nth-of-type(2) .st-block{background:linear-gradient(160deg,var(--pipe-hi),var(--pipe) 55%,var(--pipe-dk))}
 .station:nth-of-type(3) .st-block{background:linear-gradient(160deg,#ffe04a,var(--q) 55%,#d19b00)}
+/* the yellow block needs dark glyphs, plain white is unreadable on it */
+.station:nth-of-type(3) .st-block b{color:#5a3400;text-shadow:1px 1px 0 rgba(255,255,255,.35)}
 
 .st-label{
   display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
+  max-width:100%;padding:6px 10px;border-radius:10px;
+  background:rgba(12,31,71,.8);
+  border:2px solid rgba(255,255,255,.26);
+  box-shadow:0 4px 0 rgba(0,0,0,.22);
 }
 .st-label strong{
   font-family:"Press Start 2P",monospace;font-weight:400;font-size:12px;line-height:1.4;letter-spacing:.03em;
-  color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.5);
+  color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45);
 }
 .st-label em{
-  font-style:normal;font-size:12px;font-weight:600;color:#e8f2ff;
+  font-style:normal;font-size:12px;font-weight:600;color:#dce9ff;
   text-shadow:1px 1px 0 rgba(0,0,0,.4);
 }
 .st-prompt{
   order:-1;
   opacity:0;transform:translateY(6px);
   padding:6px 10px;border-radius:6px;
-  font-family:"Press Start 2P",monospace;font-size:8px;letter-spacing:.04em;
+  font-family:"Press Start 2P",monospace;font-size:12px;letter-spacing:.04em;
   background:#fff;color:#1b3d9c;border:2px solid #1b3d9c;box-shadow:0 3px 0 rgba(0,0,0,.3);
   transition:opacity .18s var(--ease),transform .18s var(--ease);
   white-space:nowrap;
@@ -227,7 +242,7 @@ a{color:inherit}
 .station.near .st-block{transform:translateY(-10px);box-shadow:0 16px 0 rgba(0,0,0,.24), inset 0 0 0 4px rgba(255,255,255,.3)}
 .station.near .st-prompt{opacity:1;transform:translateY(0)}
 .station:hover .st-block{transform:translateY(-6px)}
-.station:focus-visible .st-block{outline:3px solid #fff;outline-offset:4px}
+.station:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
 
 /* flag */
 .flag{position:absolute;right:6.5%;bottom:92px;z-index:6;width:6px;height:150px;background:#e8e8e8;
@@ -254,14 +269,18 @@ a{color:inherit}
 /* ---------------- touch controls ---------------- */
 .touch{display:none}
 @media (max-width:760px){
-  .station{width:112px;margin-left:-56px}
+  .hud{padding:0 12px;gap:8px}
+  .hud-stats{gap:10px}
+  .station{width:120px;margin-left:-60px}
   .st-block{width:78px;height:78px}
-  .st-label strong{font-size:9px}
+  .st-label{padding:5px 6px}
+  .st-label strong{font-size:12px}
   .st-label em{display:none}
+  .st-prompt{font-size:9px;padding:5px 6px}
   .coin{width:24px;height:24px}
   .qblock{width:52px;height:52px;font-size:18px}
   .touch{
-    display:flex;position:fixed;left:0;right:0;bottom:14px;z-index:50;
+    display:flex;position:fixed;left:0;right:0;bottom:44px;z-index:50;
     justify-content:center;gap:14px;
   }
   .touch button{
@@ -272,11 +291,11 @@ a{color:inherit}
     -webkit-tap-highlight-color:transparent;
   }
   .touch button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-  .station:nth-of-type(1){left:18%}
+  .station:nth-of-type(1){left:19%}
   .station:nth-of-type(2){left:50%}
-  .station:nth-of-type(3){left:82%}
-  .banner h1{font-size:16px}
-  .banner p{font-size:12.5px;padding:6px 12px}
+  .station:nth-of-type(3){left:81%}
+  .banner h1{font-size:14px;padding:0 10px}
+  .banner p{font-size:13px;padding:6px 12px}
   .hidem{display:none}
   .flag{display:none}
   .c1{top:40%;left:4%}
@@ -287,6 +306,10 @@ a{color:inherit}
 }
 
 @media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
   .cloud,.coin,.flag::before,.hero.walk svg{animation:none}
   *{scroll-behavior:auto}
 }
@@ -303,21 +326,21 @@ a{color:inherit}
 /* #10 skip-to-worlds link: always visible, keyboard-first in tab order */
 .skip-link{
   position:fixed;left:16px;top:64px;z-index:60;
-  display:inline-flex;align-items:center;gap:6px;
-  padding:9px 14px;border-radius:8px;
-  font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:.02em;
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  padding:10px 14px;border-radius:8px;
+  font-family:"Press Start 2P",monospace;font-size:12px;letter-spacing:.02em;
   color:#1b3d9c;background:var(--paper);text-decoration:none;
   border:2px solid #1b3d9c;box-shadow:0 4px 0 rgba(0,0,0,.3);
   transition:transform .15s var(--ease),box-shadow .15s var(--ease);
 }
 .skip-link:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.3)}
 .skip-link:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
-.skip-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip-link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-/* #4 mute toggle in the HUD */
+/* #4 mute toggle in the HUD (44x44 so it is tappable on touch screens) */
 .hud-btn{
-  display:inline-grid;place-items:center;width:38px;height:34px;padding:0;cursor:pointer;
-  font-size:15px;line-height:1;color:var(--paper);
+  display:inline-grid;place-items:center;width:44px;height:44px;padding:0;cursor:pointer;
+  font-size:16px;line-height:1;color:var(--paper);
   background:rgba(0,0,0,.32);border:2px solid rgba(255,255,255,.62);border-radius:9px;
   box-shadow:0 3px 0 rgba(0,0,0,.3);
   -webkit-tap-highlight-color:transparent;
@@ -330,11 +353,22 @@ a{color:inherit}
 /* #8 live stats strip under the banner */
 .banner p.live-stats{
   display:inline-block;margin:8px 0 0;padding:5px 12px;
-  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;
-  letter-spacing:.02em;color:#e8f2ff;background:rgba(18,48,110,.28);
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;
+  letter-spacing:.02em;color:#fff;background:rgba(18,48,110,.58);
   text-shadow:1px 1px 0 rgba(0,0,0,.35);
 }
-.banner p.live-stats[data-live="live"]{color:#fff;background:rgba(18,48,110,.42)}
+.banner p.live-stats[data-live="live"]{color:#fff;background:rgba(18,48,110,.58)}
+
+/* #24 page footer landmark (sits on the ground strip, cream pill keeps it readable) */
+.site-foot{
+  position:fixed;left:0;right:0;bottom:6px;z-index:9;
+  display:flex;justify-content:center;padding:0 10px;pointer-events:none;
+}
+.site-foot p{
+  margin:0;padding:4px 14px;border-radius:999px;text-align:center;
+  font-size:12px;font-weight:600;line-height:1.5;color:var(--ink);
+  background:rgba(255,250,240,.94);box-shadow:0 2px 0 rgba(0,0,0,.22);
+}
 
 /* #10 worlds wrapper: children keep laying out directly inside .world */
 .worlds{display:contents}
@@ -389,14 +423,18 @@ a{color:inherit}
 }
 
 html.reduce-motion .hero.walk svg{animation:none}
+html.reduce-motion .qblock,
+html.reduce-motion .qblock.bump,
 html.reduce-motion .st-block,
+html.reduce-motion .st-badge,
+html.reduce-motion .st-prompt,
 html.reduce-motion .clear-banner,
-html.reduce-motion .skip-link{transition:none}
+html.reduce-motion .skip-link{transition:none;animation:none}
 html.reduce-motion .cloud,
 html.reduce-motion .coin,
 html.reduce-motion .flag::before{animation:none}
 
 @media (max-width:760px){
-  .skip-link{top:60px;left:10px;font-size:8px;padding:8px 10px}
-  .banner p.live-stats{font-size:10px}
+  .skip-link{top:60px;left:10px;font-size:12px;padding:8px 10px}
+  .banner p.live-stats{font-size:12px}
 }

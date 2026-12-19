@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -14,6 +16,32 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from platform_app.config import settings
 
 logger = logging.getLogger("learning-platform")
+
+_PLAIN_FORMAT = "%(asctime)s %(levelname)s %(name)s [%(request_id)s] %(message)s"
+_TRUTHY = {"1", "true", "yes", "on"}
+
+
+def json_logs_enabled() -> bool:
+    """True when ``PLATFORM_LOG_JSON`` opts into one JSON object per log line."""
+    return os.environ.get("PLATFORM_LOG_JSON", "").strip().lower() in _TRUTHY
+
+
+class _JsonFormatter(logging.Formatter):
+    """Render a log record as a single JSON object (no PII, optional request id)."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        payload: dict[str, Any] = {
+            "ts": datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat(timespec="milliseconds"),
+            "level": record.levelname,
+            "logger": record.name,
+            "message": record.getMessage(),
+        }
+        request_id = getattr(record, "request_id", None)
+        if request_id and request_id != "-":
+            payload["request_id"] = request_id
+        if record.exc_info:
+            payload["exc_info"] = self.formatException(record.exc_info)
+        return json.dumps(payload, ensure_ascii=False, default=str)
 
 
 class _RequestIdFilter(logging.Filter):
@@ -34,12 +62,15 @@ def _install_log_filter() -> None:
 
 
 def configure_logging() -> None:
+    """Configure root logging: plain text by default, JSON when PLATFORM_LOG_JSON=1."""
     level = logging.DEBUG if settings.debug else logging.INFO
-    logging.basicConfig(
-        level=level,
-        format="%(asctime)s %(levelname)s %(name)s [%(request_id)s] %(message)s",
-        force=True,
-    )
+    if json_logs_enabled():
+        formatter: logging.Formatter = _JsonFormatter()
+    else:
+        formatter = logging.Formatter(_PLAIN_FORMAT)
+    handler = logging.StreamHandler()
+    handler.setFormatter(formatter)
+    logging.basicConfig(level=level, handlers=[handler], force=True)
     _install_log_filter()
 
 

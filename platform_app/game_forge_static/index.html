@@ -4,19 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game Forge · Learning Platform</title>
+<meta name="theme-color" content="#5c94fc">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="apple-touch-icon" href="/static/favicon.svg">
+<link rel="manifest" href="/static/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/game-forge/static/styles.css">
 </head>
 <body class="gf">
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="aurora" aria-hidden="true"><span></span><span></span></div>
 <div class="grid-lines" aria-hidden="true"></div>
 
 <div class="shell">
   <header>
-    <a href="/" class="brand"><span class="mark">✦</span> Learning Platform</a>
-    <nav>
+    <a href="/" class="brand"><span class="mark" aria-hidden="true">✦</span> Learning Platform</a>
+    <nav aria-label="Learning modules">
       <a href="/">Hub</a>
       <a href="/dsds/" data-accent="blue">Choose</a>
       <a href="/swe-quiz/" data-accent="orange">Design</a>
@@ -24,18 +29,30 @@
     </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="kicker"><i class="live"></i> FASTAPI + GAME MCP</p>
-      <h1>Forge your own<br><em>learning game.</em></h1>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="kicker"><i class="live" aria-hidden="true"></i> FASTAPI + GAME MCP</p>
+      <h1 id="pageTitle" tabindex="-1">Forge your own<br><em>learning game.</em></h1>
       <p class="lead">FastAPI calls the Game Forge MCP tools. Choose a topic, preview the MCP generation prompt, then ask Ollama to build and save a playable HTML game.</p>
-      <div class="tool-row" id="toolRow"><span class="tool-chip">loading tools…</span></div>
+      <div class="tool-row" id="toolRow" aria-busy="true">
+        <span class="tool-chip skeleton sk-chip" aria-hidden="true"></span>
+        <span class="tool-chip skeleton sk-chip" aria-hidden="true"></span>
+        <span class="tool-chip skeleton sk-chip" aria-hidden="true"></span>
+        <span class="tool-chip skeleton sk-chip" aria-hidden="true"></span>
+      </div>
+      <p id="toolStatus" class="sr-only" role="status" aria-live="polite">Loading MCP tools…</p>
     </section>
 
-    <section class="forge-panel">
+    <section class="forge-panel" aria-labelledby="forgeTitle">
       <div class="fp-head">
-        <h2>Forge a game</h2>
-        <span id="ollamaBadge" class="ollama-badge" data-state="checking">checking Ollama…</span>
+        <h2 id="forgeTitle">Forge a game</h2>
+        <div class="fp-status">
+          <span id="ollamaBadge" class="ollama-badge" data-state="checking" role="status" aria-live="polite">
+            <span class="skeleton sk-badge" aria-hidden="true"></span>
+            <span id="ollamaText" class="sr-only">Checking Ollama status…</span>
+          </span>
+          <button type="button" class="button light mini" id="ollamaRetry" hidden>Retry</button>
+        </div>
       </div>
       <form id="forge-form">
         <label>Topic
@@ -46,7 +63,7 @@
         </label>
         <label>Session minutes
           <input name="session_minutes" type="number" min="3" max="60" value="7">
-          <span class="range-wrap"><input name="minutes_range" type="range" min="3" max="60" value="7" id="mins"></span>
+          <span class="range-wrap"><input name="minutes_range" type="range" min="3" max="60" value="7" id="mins" aria-label="Session minutes slider"></span>
         </label>
         <label class="model-field">Ollama model
           <select name="model" id="modelPicker" aria-label="Ollama model for this request">
@@ -63,18 +80,21 @@
         </div>
       </form>
 
-      <div id="jobPanel" class="job-panel" hidden role="status" aria-live="polite">
+      <div id="jobPanel" class="job-panel" hidden role="region" aria-labelledby="jobStep">
         <div class="job-head"><span id="jobStep">Queued</span><b id="jobPct">0%</b></div>
-        <div class="job-track"><i id="jobBar"></i></div>
+        <div class="job-track" id="jobTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Queued 0%" aria-labelledby="jobStep"><i id="jobBar"></i></div>
+        <p id="jobError" class="job-error" hidden></p>
         <div class="job-actions">
           <button type="button" class="button light" id="cancelJob" hidden>Cancel generation</button>
-          <a class="button" id="jobPlay" hidden target="_blank" rel="noopener">Play game ↗</a>
+          <button type="button" class="button" id="jobRetry" hidden>Retry</button>
+          <a class="button" id="jobPlay" hidden target="_blank" rel="noopener">Play game <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+      <p id="jobAnnounce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
-      <div id="previewPanel" class="preview-panel" hidden>
+      <div id="previewPanel" class="preview-panel" hidden role="region" aria-labelledby="previewLabel">
         <div class="preview-head">
-          <span class="pv-label">Prompt preview <b id="promptChars">0 chars</b></span>
+          <span class="pv-label" id="previewLabel">Prompt preview <b id="promptChars">0 chars</b></span>
           <span class="pv-actions">
             <button type="button" class="button light" id="copyPrompt">Copy prompt</button>
             <button type="button" class="button light" id="resetPrompt" hidden>Reset edits</button>
@@ -84,11 +104,11 @@
         <p class="pv-hint">Edit freely — “Generate game” sends this text as the system prompt.</p>
       </div>
 
-      <pre id="result" class="result" hidden></pre>
+      <pre id="result" class="result" hidden tabindex="0" aria-label="Generation result"></pre>
     </section>
 
-    <section id="setupCard" class="setup-card" hidden aria-live="polite">
-      <h2>Ollama isn’t running — forge offline</h2>
+    <section id="setupCard" class="setup-card" hidden role="region" aria-labelledby="setupTitle">
+      <h2 id="setupTitle">Ollama isn’t running — forge offline</h2>
       <p>Generating needs local <b>Ollama</b>. Install it, start it and pull the model; saved games still play below.</p>
       <ol class="setup-steps">
         <li><span>Install</span><code id="setupInstall">winget install Ollama.Ollama</code><button type="button" class="button light copy-cmd" data-copy="#setupInstall">Copy</button></li>
@@ -99,7 +119,7 @@
       <div id="setupSamples"></div>
     </section>
 
-    <section class="mcp-strip">
+    <section class="mcp-strip" aria-label="MCP endpoint and tools">
       <div>
         <h3>MCP endpoint</h3>
         <code>/game-forge/mcp/</code>
@@ -112,7 +132,7 @@
       </div>
     </section>
 
-    <h2 class="section-title"><span>Saved games</span><b id="gameCount"></b></h2>
+    <h2 class="section-title" id="gamesTitle" tabindex="-1"><span>Saved games</span><b id="gameCount"></b></h2>
     <div class="games-toolbar">
       <input id="gameSearch" type="search" placeholder="Search games or topics…" aria-label="Search saved games">
       <label class="sort-label">Sort
@@ -123,13 +143,22 @@
         </select>
       </label>
     </div>
-    <section id="games" class="grid" aria-live="polite"><p class="loading">Loading games…</p></section>
+    <section id="games" class="grid" aria-label="Saved games" aria-busy="true">
+      <article class="card card-skeleton" aria-hidden="true"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
+      <article class="card card-skeleton" aria-hidden="true"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
+      <article class="card card-skeleton" aria-hidden="true"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
+      <article class="card card-skeleton" aria-hidden="true"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
+      <article class="card card-skeleton" aria-hidden="true"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
+      <article class="card card-skeleton" aria-hidden="true"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
+    </section>
+    <p id="gamesStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Loading saved games…</p>
     <button id="loadMore" class="button light load-more" type="button" hidden>Load more games</button>
   </main>
 
   <footer>Game Forge · <a href="/">Back to Learning Platform</a></footer>
 </div>
 
+<div id="srStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/game-forge/static/app.js"></script>
 </body>
 </html>

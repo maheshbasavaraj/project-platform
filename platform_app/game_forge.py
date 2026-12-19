@@ -53,8 +53,24 @@ STATIC = ROOT / "platform_app" / "game_forge_static"
 MAX_HTML_BYTES = 512 * 1024
 #: Finished jobs are forgotten after this many seconds.
 JOB_TTL_SECONDS = 3600
-#: Default page size the UI asks for; ``/api/games`` without ``limit`` returns all.
+#: Default page size the UI asks for; ``/api/games`` pages at this size when ``limit`` is omitted.
 DEFAULT_PAGE_SIZE = 24
+#: Hard ceiling for the page size of list endpoints (see IMPROVEMENTS #75).
+MAX_PAGE_SIZE = 100
+#: Furthest ``offset`` a list request may ask for; stops deep-scan abuse.
+MAX_OFFSET = 10_000
+
+TAGS_METADATA = [
+    {"name": "meta", "description": "Health, MCP tool listing and Ollama status."},
+    {
+        "name": "games",
+        "description": "Saved games registry: list with search/sort/pagination, delete.",
+    },
+    {"name": "prompt", "description": "Preview the MCP game-build prompt before generating."},
+    {"name": "jobs", "description": "Queue, poll and cancel generation jobs (in-process, TTL-pruned)."},
+    {"name": "play", "description": "Serve generated game HTML and its sandboxed play wrapper."},
+    {"name": "frontend", "description": "The Game Forge single-page app shell."},
+]
 
 
 def _load_module(name: str, path: Path) -> Any:
@@ -78,7 +94,15 @@ build_game_prompt = _mcp_server.build_game_prompt
 _mcp_orchestrator.OLLAMA_URL = settings.ollama_url.rstrip("/")
 _mcp_orchestrator.OLLAMA_MODEL = settings.ollama_model
 
-app = FastAPI(title="Game Forge", version="1.1.0")
+app = FastAPI(
+    title="Game Forge",
+    description=(
+        "Prompt-to-game forge: builds an MCP prompt, asks local Ollama for a single-file HTML "
+        "game, sanitises it, saves it through the Game Forge MCP server and serves it sandboxed."
+    ),
+    version="1.1.0",
+    openapi_tags=TAGS_METADATA,
+)
 
 
 class GamePromptIn(BaseModel):
@@ -92,6 +116,116 @@ class GenerateGameIn(GamePromptIn):
     checklist: bool = False
     model: str | None = Field(default=None, max_length=120)
     prompt_override: str | None = Field(default=None, max_length=200_000)
+
+
+class HealthOut(BaseModel):
+    """``GET /health`` response."""
+
+    status: str
+    service: str
+    mcp: str
+    games: int
+    registry: int
+    jobs_active: int
+
+
+class McpToolsOut(BaseModel):
+    """Names of the MCP tools exposed by the mounted Game Forge MCP server."""
+
+    tools: list[str]
+
+
+class SampleGameOut(BaseModel):
+    """Compact game card shown on the Ollama setup screen."""
+
+    name: str
+    play_url: str
+    bytes: int
+
+
+class OllamaStatusOut(BaseModel):
+    """Ollama reachability, models, setup commands and sample games."""
+
+    reachable: bool
+    url: str
+    default_model: str
+    models: list[str]
+    error: str | None
+    setup: dict[str, str]
+    samples: list[SampleGameOut]
+
+
+class GameOut(BaseModel):
+    """One saved game row from the SQLite registry."""
+
+    id: str
+    name: str
+    topic: str | None
+    audience: str | None
+    bytes: int
+    created_at: float
+    file: str
+    url: str
+    play_url: str
+
+
+class GameListOut(BaseModel):
+    """Paged, filtered saved-game list; ``total`` counts before slicing."""
+
+    games: list[GameOut]
+    total: int
+    limit: int
+    offset: int
+    sort: str
+    query: str
+
+
+class PromptOut(BaseModel):
+    """Prompt preview produced by the MCP ``build_game_prompt`` tool."""
+
+    topic: str
+    audience: str
+    session_minutes: int
+    prompt: str
+    mcp_tool: str
+
+
+class JobOut(BaseModel):
+    """Generation job state; ``job_id``/``url``/``cancellable`` are derived fields."""
+
+    id: str
+    job_id: str
+    status: str
+    progress: int
+    step: str
+    topic: str
+    audience: str
+    session_minutes: int
+    model: str
+    checklist: bool
+    created_at: float
+    updated_at: float
+    result: dict[str, Any] | None
+    error: str | None
+    url: str
+    cancellable: bool
+
+
+class GenerateOut(BaseModel):
+    """Queued job handle returned immediately by ``POST /api/generate``."""
+
+    job_id: str
+    status: str
+    job_url: str
+    job: JobOut
+
+
+class DeleteGameOut(BaseModel):
+    """Result of deleting a saved game from registry (and disk when present)."""
+
+    deleted: str
+    name: str
+    removed_file: bool
 
 
 async def _call_mcp(tool_name: str, arguments: dict[str, Any]) -> Any:
@@ -431,7 +565,12 @@ async def _run_job(job_id: str, body: GenerateGameIn) -> None:
 
 
 # ------------------------------------------------------------------ routes ---
-@app.get("/health")
+@app.get(
+    "/health",
+    tags=["meta"],
+    summary="Game Forge health: games on disk, registry rows, active jobs",
+    response_model=HealthOut,
+)
 def health() -> dict[str, Any]:
     with _JOBS_LOCK:
         active_jobs = sum(1 for j in _JOBS.values() if j["status"] in {"queued", "running"})
@@ -445,7 +584,12 @@ def health() -> dict[str, Any]:
     }
 
 
-@app.get("/api/mcp/tools")
+@app.get(
+    "/api/mcp/tools",
+    tags=["meta"],
+    summary="List tools on the mounted Game Forge MCP server",
+    response_model=McpToolsOut,
+)
 async def mcp_tools() -> dict[str, Any]:
     from fastmcp import Client
 
@@ -454,7 +598,12 @@ async def mcp_tools() -> dict[str, Any]:
     return {"tools": [tool.name for tool in tools]}
 
 
-@app.get("/api/ollama/status")
+@app.get(
+    "/api/ollama/status",
+    tags=["meta"],
+    summary="Ollama reachability, installed models, setup commands and sample games",
+    response_model=OllamaStatusOut,
+)
 async def ollama_status() -> dict[str, Any]:
     """Reachability, installed models and (when down) setup commands + samples."""
     info = await asyncio.to_thread(_probe_ollama)
@@ -470,12 +619,36 @@ async def ollama_status() -> dict[str, Any]:
     }
 
 
-@app.get("/api/games")
+@app.get(
+    "/api/games",
+    tags=["games"],
+    summary="List saved games (search, sort, limit/offset)",
+    description=(
+        "Reconciles the SQLite registry with disk, then returns a page of saved games. "
+        "`limit` is 1–100 (default 100), `offset` is 0–10000, `sort` is newest|oldest|name. "
+        "Out-of-range values are rejected with 422. `total` counts matches before slicing."
+    ),
+    response_model=GameListOut,
+)
 async def list_games(
-    limit: int | None = Query(default=None, ge=1, le=100),
-    offset: int = Query(default=0, ge=0),
-    q: str = Query(default="", max_length=120),
-    sort: str = Query(default="newest", pattern="^(newest|oldest|name)$"),
+    limit: int = Query(
+        default=MAX_PAGE_SIZE,
+        ge=1,
+        le=MAX_PAGE_SIZE,
+        description="Page size (1–100, default 100).",
+    ),
+    offset: int = Query(
+        default=0,
+        ge=0,
+        le=MAX_OFFSET,
+        description="Number of games to skip (0–10000, default 0).",
+    ),
+    q: str = Query(default="", max_length=120, description="Case-insensitive name/topic filter."),
+    sort: str = Query(
+        default="newest",
+        pattern="^(newest|oldest|name)$",
+        description="Sort order: newest, oldest or name.",
+    ),
 ) -> dict[str, Any]:
     """Saved games from the SQLite registry, with search/sort/pagination."""
     _reconcile_games()
@@ -494,29 +667,45 @@ async def list_games(
     else:
         rows.sort(key=lambda r: r["created_at"], reverse=True)
     total = len(rows)
-    page = rows if limit is None else rows[offset : offset + limit]
+    page = rows[offset : offset + limit]
     return {
         "games": page,
         "total": total,
-        "limit": limit if limit is not None else DEFAULT_PAGE_SIZE,
+        "limit": limit,
         "offset": offset,
         "sort": sort,
         "query": q,
     }
 
 
-@app.get("/api/prompt")
+@app.get(
+    "/api/prompt",
+    tags=["prompt"],
+    summary="Preview the game-build prompt (query parameters)",
+    response_model=PromptOut,
+)
 async def preview_prompt_get(
-    topic: str = "equivalent fractions",
-    audience: str = "ages 8-12",
-    session_minutes: int = 7,
+    topic: str = Query(
+        default="equivalent fractions", min_length=2, max_length=120, description="What the game teaches."
+    ),
+    audience: str = Query(
+        default="ages 8-12", min_length=2, max_length=80, description="Target audience."
+    ),
+    session_minutes: int = Query(
+        default=7, ge=3, le=60, description="Target play length in minutes (3–60)."
+    ),
 ) -> dict[str, Any]:
     return await _preview_prompt(
         GamePromptIn(topic=topic, audience=audience, session_minutes=session_minutes)
     )
 
 
-@app.post("/api/prompt")
+@app.post(
+    "/api/prompt",
+    tags=["prompt"],
+    summary="Preview the game-build prompt (JSON body)",
+    response_model=PromptOut,
+)
 async def preview_prompt(body: GamePromptIn) -> dict[str, Any]:
     return await _preview_prompt(body)
 
@@ -539,7 +728,17 @@ async def _preview_prompt(body: GamePromptIn) -> dict[str, Any]:
     }
 
 
-@app.post("/api/generate")
+@app.post(
+    "/api/generate",
+    tags=["jobs"],
+    summary="Queue a game generation job",
+    description=(
+        "Fails fast with 503 when Ollama (or the chosen model) is unavailable; otherwise "
+        "queues the job and returns its id immediately. Poll /api/jobs/{job_id} for status."
+    ),
+    response_model=GenerateOut,
+    responses={503: {"description": "Ollama unreachable or model not installed"}},
+)
 async def generate_game(body: GenerateGameIn) -> dict[str, Any]:
     """Queue a generation job and return its id immediately (poll /api/jobs/{id})."""
     _prune_jobs()
@@ -557,7 +756,14 @@ async def generate_game(body: GenerateGameIn) -> dict[str, Any]:
     }
 
 
-@app.get("/api/jobs/{job_id}")
+@app.get(
+    "/api/jobs/{job_id}",
+    tags=["jobs"],
+    summary="Poll one generation job",
+    description="Reports queued/running/done/error/cancelled plus progress, step and result.",
+    response_model=JobOut,
+    responses={404: {"description": "Job not found"}},
+)
 async def get_job(job_id: str) -> dict[str, Any]:
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
@@ -567,8 +773,22 @@ async def get_job(job_id: str) -> dict[str, Any]:
     return _public_job(snapshot)
 
 
-@app.post("/api/jobs/{job_id}/cancel")
-@app.delete("/api/jobs/{job_id}")
+@app.post(
+    "/api/jobs/{job_id}/cancel",
+    tags=["jobs"],
+    summary="Cancel a queued or running generation job (POST form)",
+    description="Idempotent: already finished jobs are returned unchanged; unknown ids are 404.",
+    response_model=JobOut,
+    responses={404: {"description": "Job not found"}},
+)
+@app.delete(
+    "/api/jobs/{job_id}",
+    tags=["jobs"],
+    summary="Cancel a queued or running generation job (DELETE form)",
+    description="Idempotent: already finished jobs are returned unchanged; unknown ids are 404.",
+    response_model=JobOut,
+    responses={404: {"description": "Job not found"}},
+)
 async def cancel_job(job_id: str) -> dict[str, Any]:
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
@@ -596,7 +816,14 @@ def _safe_game_path(filename: str) -> Path:
     return path
 
 
-@app.get("/games/{filename}")
+@app.get(
+    "/games/{filename}",
+    tags=["play"],
+    summary="Serve raw generated game HTML (sandboxed CSP)",
+    description="Only files directly under the games directory ending in .html are served; anything else is 404.",
+    response_class=HTMLResponse,
+    responses={404: {"description": "Game not found"}},
+)
 def play_game(filename: str) -> FileResponse:
     """Serve raw game HTML. Direct opens are sandboxed too (opaque origin)."""
     path = _safe_game_path(filename)
@@ -640,7 +867,13 @@ _PLAY_WRAPPER = """<!doctype html>
 """
 
 
-@app.get("/play/{filename}", response_class=HTMLResponse)
+@app.get(
+    "/play/{filename}",
+    tags=["play"],
+    summary="Play a generated game inside a sandboxed iframe wrapper",
+    response_class=HTMLResponse,
+    responses={404: {"description": "Game not found"}},
+)
 def play_game_wrapper(filename: str) -> HTMLResponse:
     """Play a generated game inside a sandboxed iframe (no same-origin access)."""
     path = _safe_game_path(filename)
@@ -652,7 +885,13 @@ def play_game_wrapper(filename: str) -> HTMLResponse:
     )
 
 
-@app.delete("/api/games/{game_id}")
+@app.delete(
+    "/api/games/{game_id}",
+    tags=["games"],
+    summary="Delete a saved game (registry row and file)",
+    response_model=DeleteGameOut,
+    responses={404: {"description": "Game not found"}},
+)
 def delete_game(game_id: str) -> dict[str, Any]:
     """Remove a generated game from the registry and its file from disk."""
     target = next((g for g in store.list_games() if g["id"] == game_id), None)
@@ -684,7 +923,12 @@ except Exception:  # noqa: BLE001 - never let a stale registry block startup
     pass
 
 
-@app.get("/")
+@app.get(
+    "/",
+    tags=["frontend"],
+    summary="Serve the Game Forge single-page app",
+    response_class=HTMLResponse,
+)
 def home() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 

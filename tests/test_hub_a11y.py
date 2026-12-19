@@ -1,0 +1,349 @@
+"""Accessibility + favicon/manifest contract for the Super Learning World hub.
+
+Covers backlog items 13 (favicon + manifest), 21 (live regions), 22 (visible
+focus), 23 (bonus-block labels + announcements), 24 (landmarks), 25 (contrast
+and type size), 26 (tap targets), 27 (JS reduced motion) and 30 (decorative
+layers hidden). The colour maths mirrors the CSS declarations so a regression
+in a declared colour/alpha fails here instead of in an audit later.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from platform_app.app import app
+
+client = TestClient(app)
+STATIC = Path(__file__).resolve().parents[1] / "platform_app" / "static"
+_CACHE: dict[str, object] = {}
+
+
+def _get(path: str):
+    """One GET per asset per test session (the app rate-limits at 60 req/min)."""
+    cached = _CACHE.get(path)
+    if cached is None:
+        cached = client.get(path)
+        _CACHE[path] = cached
+    return cached
+
+
+def _html() -> str:
+    response = _get("/")
+    assert response.status_code == 200
+    return response.text
+
+
+def _css() -> str:
+    response = _get("/static/styles.css")
+    assert response.status_code == 200
+    return response.text
+
+
+def _script(html: str) -> str:
+    match = re.search(r"<script>(.*?)</script>", html, re.S)
+    assert match, "inline hub script not found"
+    return match.group(1).replace("\r\n", "\n")
+
+
+def _rules(css: str, selector: str) -> list[str]:
+    """Every `selector { ... }` body in file order (first one is the base rule)."""
+    bodies = []
+    for match in re.finditer(re.escape(selector) + r"[^{}]*\{([^{}]*)\}", css):
+        bodies.append(match.group(1))
+    assert bodies, f"no rule for {selector!r}"
+    return bodies
+
+
+def _px(declarations: str, prop: str) -> float:
+    match = re.search(r"(?:^|;)\s*" + re.escape(prop) + r"\s*:\s*([0-9.]+)px", declarations)
+    assert match, f"{prop} not found in {declarations!r}"
+    return float(match.group(1))
+
+
+# ---------------------------------------------------------------- colour maths
+def _channel(value: float) -> float:
+    return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+
+
+def _luminance(hex_color: str) -> float:
+    raw = hex_color.lstrip("#")
+    red, green, blue = (int(raw[i : i + 2], 16) / 255 for i in (0, 2, 4))
+    return 0.2126 * _channel(red) + 0.7152 * _channel(green) + 0.0722 * _channel(blue)
+
+
+def _contrast(foreground: str, background: str) -> float:
+    high, low = sorted((_luminance(foreground), _luminance(background)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+def _alpha(declarations: str, rgb: str) -> float:
+    match = re.search(r"rgba\(" + re.escape(rgb) + r",\s*([0-9.]+)\)", declarations)
+    assert match, f"rgba({rgb}, a) not found in {declarations!r}"
+    return float(match.group(1))
+
+
+def _blend(foreground: str, background: str, alpha: float) -> str:
+    front = [int(foreground.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)]
+    back = [int(background.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)]
+    mixed = [round(alpha * f + (1 - alpha) * b) for f, b in zip(front, back, strict=False)]
+    return "#" + "".join(f"{value:02x}" for value in mixed)
+
+
+def _sky_at(fraction: float, css: str) -> str:
+    """Colour of the stage sky at `fraction` of the stage height (0 = top)."""
+    assert "linear-gradient(180deg,var(--sky) 0%,var(--sky-2) 62%)" in css
+    stop = min(1.0, max(0.0, fraction / 0.62))
+    return _blend("#9fd4ff", "#5c94fc", stop)
+
+
+# ------------------------------------------------------- 13 favicon + manifest
+def test_favicon_and_manifest_are_served() -> None:
+    icon = client.get("/static/favicon.svg")
+    assert icon.status_code == 200
+    assert icon.headers["content-type"].startswith("image/svg+xml")
+    assert "<svg" in icon.text and 'viewBox="0 0 64 64"' in icon.text
+    assert icon.text.count("#fbd000") >= 1  # the Q-block yellow
+
+    manifest = client.get("/static/manifest.webmanifest")
+    assert manifest.status_code == 200
+    assert manifest.headers["content-type"].startswith("application/manifest+json")
+    data = json.loads(manifest.text)
+    assert data["name"] == "Super Learning World"
+    assert data["theme_color"] == "#5c94fc"
+    assert data["background_color"] == "#5c94fc"
+    assert data["start_url"] == "/"
+    assert data["display"] == "standalone"
+    assert data["icons"], "manifest must list at least one icon"
+    for entry in data["icons"]:
+        assert entry["src"] == "/static/favicon.svg"
+        assert entry["type"] == "image/svg+xml"
+        assert entry["sizes"] == "any"
+
+
+def test_head_links_icon_manifest_and_theme_color() -> None:
+    html = _html()
+    assert '<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">' in html
+    assert '<link rel="apple-touch-icon" href="/static/favicon.svg">' in html
+    assert '<link rel="manifest" href="/static/manifest.webmanifest">' in html
+    assert '<meta name="theme-color" content="#5c94fc">' in html
+    # files on disk match the URLs the page advertises
+    assert (STATIC / "favicon.svg").is_file()
+    assert (STATIC / "manifest.webmanifest").is_file()
+
+
+# ------------------------------------------------------------- 21 live region
+def test_polite_live_region_announces_coins_score_and_visited() -> None:
+    html = _html()
+    script = _script(html)
+    # one visually hidden status region, and the HUD numbers no longer compete with it
+    assert 'id="srStatus" role="status" aria-live="polite" aria-atomic="true"' in html
+    assert re.search(r'<b id="coinCount">0</b>', html)
+    assert 'id="coinCount" aria-live' not in html
+    assert "const srStatus = document.getElementById('srStatus')" in script
+    assert "function announce(msg)" in script
+    assert "srStatus.textContent = msg" in script
+    # the three state changes all announce through it
+    assert (
+        "announce('Coin ' + state.coins.length + ' of ' + TOTAL_COINS + ' collected. Score ' + scoreEl.textContent"
+        in script
+    )
+    assert (
+        "announce('Bonus block ' + (idx + 1) + ' of ' + bonusEls.length + ' used. Score ' + scoreEl.textContent"
+        in script
+    )
+    assert "announce((nameEl ? nameEl.textContent : 'World') + ' opened. Opening…')" in script
+
+
+# ------------------------------------------------------------- 22 focus rings
+def test_focus_visible_rings_exist_for_every_control() -> None:
+    css = _css()
+    assert ":where(a,button,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}" in css
+    assert ".hud :where(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}" in css
+    assert _rules(css, ".station:focus-visible")[0].strip().startswith("outline:3px solid var(--ink)")
+    # the old pattern (bare outline:none, or a white ring that is < 3:1 on the sky) is gone
+    assert "outline:none" not in _rules(css, ".station")[0]
+    assert ".station:focus-visible .st-block" not in css
+    assert ".skip-link:focus-visible{outline:3px solid var(--ink)" in css
+    assert ".hud-btn:focus-visible{outline:3px solid #fff" in css
+
+
+def test_focus_ring_contrast_reaches_three_to_one() -> None:
+    css = _css()
+    ink = "#1a1208"  # --ink
+    assert "--ink:#1a1208" in css
+    for background in ("#5c94fc", "#9fd4ff", "#6fd06a", "#3a9d3a", "#e39b2a", "#b8741a"):
+        assert _contrast(ink, background) >= 3.0, f"ink ring on {background}"
+    hud_top = _blend("#000000", "#5c94fc", 0.34)
+    assert _contrast("#ffffff", hud_top) >= 3.0, "white ring inside the HUD"
+
+
+# --------------------------------------------------- 23 bonus block semantics
+def test_bonus_blocks_are_distinctly_labelled_and_announce_use() -> None:
+    html = _html()
+    script = _script(html)
+    assert 'aria-label="Bonus block 1 of 2"' in html
+    assert 'aria-label="Bonus block 2 of 2"' in html
+    assert html.count('class="qblock bonus"') == 2
+    assert "block.setAttribute('aria-label', 'Bonus block ' + (idx + 1) + ' of ' + bonusEls.length + ' used')" in script
+    assert "b.setAttribute('aria-label', 'Bonus block ' + (i + 1) + ' of ' + bonusEls.length + ' used')" in script
+    # focus stays on the block after use (no blur()), so keyboard users do not get dropped on <body>
+    assert "block.blur()" not in script
+
+
+# -------------------------------------------------------- 24 landmarks + skip
+def test_landmarks_and_skip_link() -> None:
+    html = _html()
+    css = _css()
+    script = _script(html)
+    assert html.count("<header") == 1
+    assert html.count("<main") == 1
+    assert html.count("<nav") == 1
+    assert html.count("<footer") == 1
+    assert '<nav class="worlds" id="worlds" aria-label="Worlds">' in html
+    assert '<footer class="site-foot">' in html
+    assert html.index("<footer") > html.index("</main>")
+    assert (STATIC / "index.html").read_text(encoding="utf-8").count("<main") == 1
+    assert ".site-foot{" in css
+    # skip link is still the first thing in the body and is wired to the worlds nav
+    body_start = html.split("<body>", 1)[1].lstrip()
+    assert body_start.startswith('<a class="skip-link" id="skipLink" href="#worlds">')
+    assert "stations[0].focus()" in script
+
+
+# ------------------------------------------------ 25 contrast + min type size
+def test_type_size_floor_for_real_text() -> None:
+    css = _css()
+    sizes = [float(value) for value in re.findall(r"font-size:\s*([0-9.]+)px", css)]
+    assert min(sizes) >= 9, "no text smaller than 9px"
+    for selector in (
+        ".hud-item{",
+        ".skip-link{",
+        ".st-prompt{",
+        ".st-label strong{",
+        ".banner p{",
+        ".banner p.live-stats{",
+        ".site-foot p{",
+        ".touch button{",
+    ):
+        body = _rules(css, selector.rstrip("{"))[0]
+        assert _px(body, "font-size") >= 12, f"{selector} body text must be >= 12px"
+
+
+def test_text_contrast_on_real_backgrounds() -> None:
+    css = _css()
+
+    # station label plaque: white on ink plate over the brightest hill / sky
+    label = _rules(css, ".st-label")[0]
+    label_plate = _alpha(label, "12,31,71")
+    for backdrop in ("#6fd06a", "#3a9d3a", "#9fd4ff"):
+        assert _contrast("#ffffff", _blend("#0c1f47", backdrop, label_plate)) >= 4.5
+        assert _contrast("#dce9ff", _blend("#0c1f47", backdrop, label_plate)) >= 4.5
+
+    # h1 plate: white on ink plate wherever the banner can sit
+    h1 = _rules(css, ".banner h1")[0]
+    h1_plate = _alpha(h1, "12,31,71")
+    assert _contrast("#ffffff", _blend("#0c1f47", _sky_at(0.32, css), h1_plate)) >= 4.5
+
+    # instruction pill and live-stats pill: white on the navy tints over the sky
+    pill = _rules(css, ".banner p")[0]
+    sky = _sky_at(0.32, css)
+    assert _contrast("#ffffff", _blend("#12306e", sky, _alpha(pill, "18,48,110"))) >= 4.5
+    live = _rules(css, ".banner p.live-stats")[0]
+    assert _contrast("#ffffff", _blend("#12306e", sky, _alpha(live, "18,48,110"))) >= 4.5
+
+    # world-number chip on the yellow block (worst case: the lightest yellow plate)
+    chip = _rules(css, ".st-block i")[0]
+    assert _contrast("#ffffff", _blend("#000000", "#ffe04a", _alpha(chip, "0,0,0"))) >= 4.5
+
+    # yellow station glyph is dark on yellow
+    glyph = _rules(css, ".station:nth-of-type(3) .st-block b")[0]
+    assert "color:#5a3400" in glyph
+    assert _contrast("#5a3400", "#fbd000") >= 4.5
+
+    # footer text on its cream pill
+    foot = _rules(css, ".site-foot p")[0]
+    assert _contrast("#1a1208", _blend("#fffaf0", "#e39b2a", _alpha(foot, "255,250,240"))) >= 4.5
+
+    # HUD: white labels and the yellow numbers on the darkened top gradient
+    assert _contrast("#ffffff", _blend("#000000", "#5c94fc", 0.34)) >= 4.5
+    assert _contrast("#ffe066", _blend("#000000", "#5c94fc", 0.34)) >= 4.5
+
+
+# --------------------------------------------------------- 26 touch targets
+def test_tap_targets_are_at_least_44px() -> None:
+    css = _css()
+    hud_button = _rules(css, ".hud-btn")[0]
+    assert _px(hud_button, "width") >= 44 and _px(hud_button, "height") >= 44
+
+    brand = _rules(css, ".hud-brand")[0]
+    assert _px(brand, "min-height") >= 44
+
+    skip = _rules(css, ".skip-link")[0]
+    assert _px(skip, "min-height") >= 44
+
+    touch_button = _rules(css, ".touch button")[0]
+    assert _px(touch_button, "width") >= 44 and _px(touch_button, "height") >= 44
+
+    # mobile overrides: blocks stay >= 44px and stations keep their touch width
+    assert ".qblock{width:52px;height:52px;font-size:18px}" in css
+    assert ".station{width:120px;margin-left:-60px}" in css
+
+
+# ------------------------------------------------------ 27 reduced motion
+def test_css_and_js_reduced_motion_paths() -> None:
+    css = _css()
+    script = _script(_html())
+    reduced = css[css.index("@media (prefers-reduced-motion:reduce){") :]
+    assert "animation-duration:.001ms!important" in reduced
+    assert "transition-duration:.001ms!important" in reduced
+    assert ".cloud,.coin,.flag::before,.hero.walk svg{animation:none}" in reduced
+    assert "html.reduce-motion .qblock.bump" in css
+    assert "html.reduce-motion .st-badge" in css
+
+    # JS: dust, bump, confetti and smooth scroll are all gated on the media query
+    assert "window.matchMedia('(prefers-reduced-motion: reduce)')" in script
+    assert "function dust(){\n    if(reduceMotion) return;" in script
+    assert "if(!reduceMotion) block.classList.add('bump')" in script
+    assert "if(!reduceMotion){" in script  # confetti
+    assert "behavior: reduceMotion ? 'auto' : 'smooth'" in script
+    assert "moved && reduceMotion === false" in script
+
+
+# --------------------------------------------------- 30 decorative art hidden
+def test_decorative_layers_are_aria_hidden() -> None:
+    html = _html()
+    for marker in (
+        '<div class="sky" aria-hidden="true">',
+        '<div class="ground" aria-hidden="true">',
+        '<span class="flag" aria-hidden="true">',
+        '<div class="hero" id="hero" aria-hidden="true">',
+        '<i class="hud-coin" aria-hidden="true"></i>',
+        '<span class="hud-badge" aria-hidden="true">',
+        '<div class="touch" role="group" aria-label="Touch controls">',
+    ):
+        assert marker in html, marker
+    assert html.count('class="st-block') == 3
+    assert html.count('class="st-block forge" aria-hidden="true"') == 1
+    assert html.count('class="st-block dsds" aria-hidden="true"') == 1
+    assert html.count('class="st-block quiz" aria-hidden="true"') == 1
+    assert html.count('<span class="st-prompt" aria-hidden="true">') == 3
+    coins = re.findall(r'<span class="coin"[^>]*>', html)
+    assert len(coins) == 5 and all('aria-hidden="true"' in coin for coin in coins)
+
+
+def test_inline_script_is_valid_javascript() -> None:
+    node = shutil.which("node")
+    if not node:
+        return  # syntax gate is covered by node --check locally; skip when absent
+    with tempfile.TemporaryDirectory() as tmp:
+        target = Path(tmp) / "hub.js"
+        target.write_text(_script(_html()), encoding="utf-8")
+        result = subprocess.run([node, "--check", str(target)], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr

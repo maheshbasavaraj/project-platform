@@ -43,6 +43,25 @@ jobs:
       - name: Run platform contract verification
         run: python scripts/verify_platform.py
 
+  audit:
+    name: Dependency audit (pip-audit)
+    runs-on: ubuntu-latest
+    # Non-blocking by design: known CVEs in pinned packages are reported in the
+    # job log for triage/bump, but do not block unrelated PRs. Flip to false
+    # once the pins are clean and we want vulnerability gates on every PR.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: pip-audit pinned requirements
+        run: |
+          python -m pip install --upgrade pip pipx
+          python -m pipx run pip-audit -r requirements.txt
+
   lint:
     name: ruff
     runs-on: ubuntu-latest

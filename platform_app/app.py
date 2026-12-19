@@ -36,6 +36,7 @@ DSDS_PACKAGE = ROOT / "dsds"
 if str(DSDS_PACKAGE) not in sys.path:
     sys.path.insert(0, str(DSDS_PACKAGE))
 
+from dsds.cases import all_cases  # noqa: E402
 from dsds.web.app import app as dsds_app  # noqa: E402
 
 from platform_app.game_forge import app as game_forge_app  # noqa: E402
@@ -66,6 +67,8 @@ app = FastAPI(
 )
 
 MODULES = ["game-forge", "dsds", "swe-quiz"]
+#: Monotonic timestamp captured at import time; drives ``uptime_seconds`` in /api/stats.
+_STARTED_AT = time.monotonic()
 MODULE_APPS: dict[str, FastAPI] = {
     "game-forge": game_forge_app,
     "dsds": dsds_app,
@@ -119,6 +122,16 @@ class ReadyResponse(BaseModel):
     # Only present when PLATFORM_DEBUG is on.
     auth_enabled: bool | None = None
     rate_limit_enabled: bool | None = None
+
+
+class StatsResponse(BaseModel):
+    """Lightweight aggregate counters for a teacher dashboard or health page."""
+
+    submissions: int
+    games: int
+    cases: int
+    modules: int
+    uptime_seconds: float
 
 
 # ------------------------------------------------------------------ middleware
@@ -239,6 +252,34 @@ def modules() -> ModulesResponse:
             for module_id in MODULES
         ]
     )
+
+
+@app.get(
+    "/api/stats",
+    tags=["platform"],
+    summary="Aggregate platform statistics",
+    description=(
+        "Cheap aggregate counters for a teacher dashboard: stored SWE Quiz submissions, "
+        "registered Game Forge games, DSDS cases, mounted modules and process uptime. "
+        "Contains no personal data and needs no authentication."
+    ),
+    response_model=StatsResponse,
+)
+def stats() -> StatsResponse:
+    """Counts from SQLite and the mounted modules; no PII, no heavy queries."""
+    return StatsResponse(
+        submissions=store.count_submissions(),
+        games=store.count_games(),
+        cases=len(all_cases()),
+        modules=len(MODULE_APPS),
+        uptime_seconds=max(0.0, round(time.monotonic() - _STARTED_AT, 3)),
+    )
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> FileResponse:
+    """Browsers ask for /favicon.ico by default; serve the SVG the pages link to."""
+    return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml")
 
 
 @app.get(

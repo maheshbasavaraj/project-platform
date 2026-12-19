@@ -1,7 +1,9 @@
-fastapi>=0.115
-uvicorn[standard]>=0.30
-pydantic>=2.0
+# Pinned to the exact versions verified in the project .venv (item 88).
+# CI audits this file with pip-audit; bump pins deliberately and re-audit.
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+pydantic==2.13.4
 
 # Kept for the original Game Forge authoring/MCP tooling.
 # The unified student runtime does not require an MCP client.
-fastmcp>=2.10
+fastmcp==3.4.7
