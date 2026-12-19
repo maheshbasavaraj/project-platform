@@ -218,3 +218,106 @@ label.check{background:#f8f9ff;border:1px solid var(--line);border-radius:14px}
 .card .sprites i{background:var(--accent);box-shadow:0 0 8px rgba(124,108,240,.6)}
 footer{color:var(--muted);border-top:1px solid var(--line)}
 footer a{color:var(--accent)}
+
+/* ============================================================
+   MARIO PIXEL THEME (override)
+   ============================================================ */
+:root{
+  --ink:#1a1208; --muted:#5a4a33; --paper:#5c94fc;
+  --panel:#fffaf0; --line:rgba(60,40,10,.22); --line-2:rgba(60,40,10,.38);
+  --accent:#e52521; --accent-2:#1b6fd4; --green:#2f8a26;
+  --r:10px; --shadow:0 8px 0 rgba(0,0,0,.22);
+}
+body.gf,body.sq{
+  background:linear-gradient(180deg,#5c94fc 0%,#8fc7ff 62%) fixed;
+  color:var(--ink); font-family:"Outfit",system-ui,sans-serif;
+}
+body.gf::before,body.sq::before{display:none}
+body.gf::after,body.sq::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;height:26px;z-index:3;pointer-events:none;
+  background:
+    linear-gradient(180deg,#48b83a 0 7px,#2f8a26 7px 11px,transparent 11px),
+    repeating-linear-gradient(90deg,#e39b2a 0 30px,#b8741a 30px 34px);
+  border-top:2px solid #2f7d1f;
+}
+.aurora,.grid-lines{display:none}
+
+header{
+  background:#fffaf0;border:3px solid #d8c9a8;border-radius:12px;
+  box-shadow:0 6px 0 rgba(0,0,0,.2);
+  padding:0 16px;height:64px;margin-top:18px;position:relative;z-index:4;
+}
+.brand{font-family:"Press Start 2P",monospace;font-size:12px;font-weight:400;color:var(--ink)}
+.brand .mark{
+  border-radius:8px;border:2px solid #7a4a00;color:#7a4a00;
+  background:linear-gradient(160deg,#ffe04a,#fbd000);
+  box-shadow:0 3px 0 #a87000;font-size:13px;
+}
+header nav a{
+  font-family:"Press Start 2P",monospace;font-size:9px;color:#5a4a33;border-radius:8px;
+  padding:9px 12px;border:2px solid transparent;
+}
+header nav a:hover{background:#ffe9a8;border-color:#c9a44a;color:#1a1208}
+
+h1{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.5;letter-spacing:0;
+  font-size:clamp(20px,3.1vw,34px)!important;
+  color:#fff;text-shadow:3px 3px 0 #1b3d9c;}
+h1 em{background:none;-webkit-text-fill-color:#ffe04a;color:#ffe04a;text-shadow:3px 3px 0 #7a4a00}
+.kicker{font-family:"Press Start 2P",monospace;font-size:10px;color:#fff;letter-spacing:.04em;
+  text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.kicker .live{background:#ffe04a;box-shadow:0 0 0 3px rgba(255,224,74,.35)}
+.lead,.hero .muted{color:#eaf4ff;font-weight:500;text-shadow:1px 1px 0 rgba(0,0,0,.25)}
+.muted{color:var(--muted)}
+
+.tool-chip,.fp-hint,.resultline,.toolbar-label,.section-title{
+  font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:.03em;
+}
+.forge-panel,.card,.description section,.question,.feedback,.mcp-strip,.score-card,.score-card{
+  background:#fffaf0;border:3px solid #d8c9a8;box-shadow:0 7px 0 rgba(0,0,0,.2);border-radius:12px;
+}
+.forge-panel h2,.card h2,.fp-head h2{font-family:"Press Start 2P",monospace;font-size:14px;font-weight:400;
+  line-height:1.5}
+label{color:#3c2f1c;font-weight:700}
+input[type=text],input[type=number],input:not([type]){
+  background:#fff;border:3px solid #d8c9a8;border-radius:10px;color:#1a1208;font-weight:600}
+input:focus{border-color:#f0b400;box-shadow:0 0 0 4px rgba(251,208,0,.25)}
+label.check{background:#fff;border:3px solid #d8c9a8;border-radius:10px}
+.button,.actions .button,.card .button{
+  font-family:"Press Start 2P",monospace;font-size:10px;font-weight:400;color:#5a3200;
+  background:linear-gradient(160deg,#ffe04a,#fbd000 55%,#eab800);
+  border:3px solid #7a4a00;border-radius:10px;padding:12px 16px;
+  box-shadow:0 5px 0 #a87000;text-shadow:none;
+}
+.button:hover,.card .button:hover{transform:translateY(-2px);box-shadow:0 8px 0 #a87000}
+.button.light{background:#fff;color:#3c2f1c;border:3px solid #d8c9a8;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.button.light:hover{border-color:#c9a44a}
+.btn-spin{border-color:rgba(90,50,0,.25);border-top-color:#5a3200}
+.mcp-strip h3{font-family:"Press Start 2P",monospace;font-size:9px;color:#5a4a33}
+.mcp-strip code{font-family:"JetBrains Mono",monospace;font-size:12px;color:#1b3d9c;
+  background:#eaf1ff;border:2px solid #b9cdf5;border-radius:6px}
+.section-title{color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.section-title::after{background:rgba(255,255,255,.45)}
+.section-title b{color:#ffe04a}
+footer{color:#f0f7ff;border-top:2px solid rgba(255,255,255,.4);font-weight:600}
+footer a{color:#ffe04a}
+.back{color:#eaf4ff}
+.back:hover{color:#fff}
+
+.card:hover{border-color:#c9a44a}
+.result{background:#f6f0dc;border:3px solid #d8c9a8;color:#3a2f1c}
+.card b{color:#b04a00}
+.card .bytes{background:#fff;border:2px solid #d8c9a8;color:#6b5a3e}
+.card .sprites i{background:#fbd000;box-shadow:0 0 0 2px #7a4a00}
+
+/* readability pass — dark ink on sky */
+.lead,.hero .muted,.hero p,.kicker,.eyebrow,.hero .eyebrow,.track-label,
+.section-title,.resultline,.toolbar-label,footer,.back,.hero h2,.hero .sub{
+  color:#0c1f47!important;text-shadow:0 1px 0 rgba(255,255,255,.35)!important;
+}
+.hero p strong,.hero .muted strong{color:#8a1400!important;text-shadow:none!important}
+.section-title b{color:#7a1200!important}
+.section-title::after{background:rgba(12,31,71,.35)!important}
+.kicker .live{background:#ffe04a;box-shadow:0 0 0 3px rgba(12,31,71,.18)}
+footer{border-top-color:rgba(12,31,71,.35)!important}
+footer a{color:#7a1200!important}
+.back{text-decoration:underline}

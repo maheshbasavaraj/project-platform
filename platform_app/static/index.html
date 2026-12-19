@@ -3,112 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learning Platform · Play, Choose, Design</title>
-<meta name="description" content="Three ways to build better thinking: play a concept, choose a structure, design a system.">
+<title>Learning Platform · Super Learning World</title>
+<meta name="description" content="Pick a world and play: forge a game, choose a data structure, design a system.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-<div class="grid-lines" aria-hidden="true"></div>
 
-<div class="platform-shell">
-  <header class="platform-nav">
-    <a href="/" class="platform-brand"><span class="mark">✦</span> Learning Platform</a>
-    <nav>
-      <a href="/game-forge/" data-accent="purple">Play</a>
-      <a href="/dsds/" data-accent="blue">Choose</a>
-      <a href="/swe-quiz/" data-accent="orange">Design</a>
-    </nav>
-  </header>
+<header class="hud">
+  <a class="hud-brand" href="/"><span class="hud-badge">★</span>SUPER LEARNING</a>
+  <div class="hud-stats">
+    <span class="hud-item"><i class="hud-coin"></i>×<b id="coinCount">0</b></span>
+    <span class="hud-item">WORLD <b>1</b></span>
+    <span class="hud-item hidem">SCORE <b id="score">000000</b></span>
+  </div>
+</header>
 
-  <main>
-    <section class="platform-hero">
-      <p class="eyebrow"><i class="live"></i> ONE FASTAPI LEARNING SPACE</p>
-      <h1>Three ways to build<br><em>better thinking.</em></h1>
-      <p class="lede">Play a concept, choose a structure, then design a system. Every experience now lives behind one platform and one browser origin — pick a lane below and start immediately, no signup.</p>
-      <div class="hero-stats" id="heroStats">
-        <div class="hstat"><b id="hsMods">3</b><span>modules, one origin</span></div>
-        <div class="hstat"><b id="hsScen">–</b><span>design scenarios</span></div>
-        <div class="hstat"><b id="hsQs">–</b><span>design decisions to make</span></div>
-      </div>
-    </section>
+<main class="stage" id="stage">
+  <div class="sky" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+    <span class="hill h1"></span><span class="hill h2"></span>
+    <span class="bush b1"></span><span class="bush b2"></span>
+  </div>
 
-    <section class="module-grid">
-      <a class="module-card purple" href="/game-forge/">
-        <div class="mc-glow" aria-hidden="true"></div>
-        <div class="mc-art" aria-hidden="true">
-          <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-          <span class="grid-dot d1"></span><span class="grid-dot d2"></span><span class="grid-dot d3"></span>
-        </div>
-        <span class="module-number">01 / PLAY</span>
-        <b class="module-icon">✧</b>
-        <h2>Game Forge</h2>
-        <p>Short browser games that teach one idea through action. Generate a topic, forge a playable game, ship it in a single file.</p>
-        <span class="module-link">Open Game Forge <i>→</i></span>
-      </a>
+  <div class="banner">
+    <h1>Choose your world</h1>
+    <p>Walk with <kbd>←</kbd> <kbd>→</kbd> · press <kbd>Enter</kbd> — or tap a block.</p>
+  </div>
 
-      <a class="module-card blue" href="/dsds/">
-        <div class="mc-glow" aria-hidden="true"></div>
-        <div class="mc-art" aria-hidden="true">
-          <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span>
-          <span class="link l1"></span><span class="link l2"></span><span class="link l3"></span>
-        </div>
-        <span class="module-number">02 / CHOOSE</span>
-        <b class="module-icon">⌘</b>
-        <h2>Data Structure Design Studio</h2>
-        <p>Choose the right data structure as operations and constraints change. A progressive track from arrays to heaps.</p>
-        <span class="module-link">Open DSDS <i>→</i></span>
-      </a>
+  <div class="world" id="world">
 
-      <a class="module-card orange" href="/swe-quiz/">
-        <div class="mc-glow" aria-hidden="true"></div>
-        <div class="mc-art" aria-hidden="true">
-          <span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span>
-          <span class="bar b4"></span><span class="bar b5"></span>
-        </div>
-        <span class="module-number">03 / DESIGN</span>
-        <b class="module-icon">◈</b>
-        <h2>SWE Quiz</h2>
-        <p>Make software architecture choices and learn the trade-offs. Realistic projects across frontend, backend, data and infra.</p>
-        <span class="module-link">Open SWE Quiz <i>→</i></span>
-      </a>
-    </section>
+    <!-- bonus ? blocks -->
+    <button class="qblock bonus" style="left:29%;bottom:308px" aria-label="Bonus block"><span>?</span></button>
+    <button class="qblock bonus" style="left:59%;bottom:352px" aria-label="Bonus block"><span>?</span></button>
 
-    <section class="how">
-      <h2 class="how-title">How a session flows</h2>
-      <ol class="how-steps">
-        <li><b>1</b><span><strong>Pick a lane</strong>Play a game, solve a structure decision, or take on a system design.</span></li>
-        <li><b>2</b><span><strong>Make the call</strong>Every question is a real trade-off, not a trivia recall.</span></li>
-        <li><b>3</b><span><strong>See the reasoning</strong>You get a score, an explanation, and the better option.</span></li>
-      </ol>
-    </section>
-  </main>
+    <!-- collectible coins -->
+    <span class="coin" style="left:23%;bottom:118px"></span>
+    <span class="coin" style="left:36%;bottom:118px"></span>
+    <span class="coin" style="left:53%;bottom:126px"></span>
+    <span class="coin" style="left:66%;bottom:126px"></span>
+    <span class="coin" style="left:83%;bottom:118px"></span>
 
-  <footer>
-    <span>Learning Platform · FastAPI modules · Practice makes systems thinking.</span>
-    <span class="mono" id="year"></span>
-  </footer>
-</div>
+    <!-- stations -->
+    <a class="station" href="/game-forge/" data-world="1-1">
+      <span class="st-block forge"><i>1-1</i><b>▶</b></span>
+      <span class="st-label"><strong>Game Forge</strong><em>Play a game</em></span>
+      <span class="st-prompt">PRESS ENTER</span>
+    </a>
+
+    <a class="station" href="/dsds/" data-world="1-2">
+      <span class="st-block dsds"><i>1-2</i><b>◆</b></span>
+      <span class="st-label"><strong>DSDS</strong><em>Choose a structure</em></span>
+      <span class="st-prompt">PRESS ENTER</span>
+    </a>
+
+    <a class="station" href="/swe-quiz/" data-world="1-3">
+      <span class="st-block quiz"><i>1-3</i><b>?</b></span>
+      <span class="st-label"><strong>SWE Quiz</strong><em>Design a system</em></span>
+      <span class="st-prompt">PRESS ENTER</span>
+    </a>
+
+    <span class="flag" aria-hidden="true"></span>
+
+    <!-- the hero -->
+    <div class="hero" id="hero" aria-hidden="true">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="1" width="8" height="1" fill="#e52521"/>
+        <rect x="3" y="2" width="10" height="1" fill="#e52521"/>
+        <rect x="2" y="3" width="12" height="1" fill="#e52521"/>
+        <rect x="10" y="4" width="4" height="1" fill="#e52521"/>
+        <rect x="4" y="4" width="6" height="1" fill="#fbd3a3"/>
+        <rect x="4" y="5" width="6" height="3" fill="#fbd3a3"/>
+        <rect x="8" y="5" width="1" height="2" fill="#2b1b0e"/>
+        <rect x="4" y="7" width="7" height="1" fill="#5a2d0c"/>
+        <rect x="3" y="8" width="10" height="1" fill="#e52521"/>
+        <rect x="4" y="9" width="8" height="2" fill="#e52521"/>
+        <rect x="5" y="10" width="6" height="3" fill="#2c5fbf"/>
+        <rect x="6" y="11" width="1" height="1" fill="#fbd000"/>
+        <rect x="9" y="11" width="1" height="1" fill="#fbd000"/>
+        <rect x="3" y="9" width="2" height="2" fill="#fbd3a3"/>
+        <rect x="11" y="9" width="2" height="2" fill="#fbd3a3"/>
+        <rect x="4" y="13" width="3" height="1" fill="#2c5fbf"/>
+        <rect x="9" y="13" width="3" height="1" fill="#2c5fbf"/>
+        <rect x="3" y="14" width="4" height="2" fill="#5a2d0c"/>
+        <rect x="9" y="14" width="4" height="2" fill="#5a2d0c"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="ground" aria-hidden="true"></div>
+
+  <!-- touch controls (mobile) -->
+  <div class="touch">
+    <button id="btnLeft" aria-label="Move left">◀</button>
+    <button id="btnEnter" aria-label="Play">GO</button>
+    <button id="btnRight" aria-label="Move right">▶</button>
+  </div>
+</main>
 
 <script>
-// Pull real counts from each module's own API rather than faking them.
-const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=v;};
-Promise.allSettled([
-  fetch('/swe-quiz/api/scenarios').then(r=>r.json()).then(d=>{
-    const n=(d.scenarios||[]).length;
-    set('hsScen', n);
-    const qs=(d.scenarios||[]).reduce((a,s)=>a+(s.question_count||0),0);
-    set('hsQs', qs);
-  }),
-  fetch('/api/modules').then(r=>r.json()).then(d=>{
-    const m=(d.modules||[]).length;
-    set('hsMods', m||3);
-  })
-]).then(()=>{});
-document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  const world = document.getElementById('world');
+  const hero  = document.getElementById('hero');
+  const stage = document.getElementById('stage');
+  const coinCount = document.getElementById('coinCount');
+  const scoreEl = document.getElementById('score');
+  const stations = Array.from(document.querySelectorAll('.station'));
+  const coins = Array.from(document.querySelectorAll('.station, .coin'));
+  const coinEls = Array.from(document.querySelectorAll('.coin'));
+
+  let x = 40, dir = 1, coinsGot = 0, score = 0, activeStation = null;
+  const SPEED = 4.6;
+
+  const scoreStr = () => String(score).padStart(6,'0');
+
+  let ac;
+  function beep(freq, dur, type){
+    try{
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'square';
+      o.frequency.setValueAtTime(freq, ac.currentTime);
+      o.frequency.setValueAtTime(freq * 1.5, ac.currentTime + dur / 2);
+      g.gain.setValueAtTime(0.045, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur + 0.08);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + dur + 0.1);
+    }catch(e){}
+  }
+
+  function maxX(){ return Math.max(0, world.clientWidth - hero.offsetWidth - 10); }
+  function place(){
+    hero.style.transform = 'translateX(' + x + 'px) scaleX(' + dir + ')';
+  }
+  function setX(v){
+    x = Math.max(10, Math.min(maxX(), v));
+    place();
+  }
+  place();
+
+  /* ---- coin + block feedback ---- */
+  function addCoin(el){
+    if(el.classList.contains('taken')) return;
+    el.classList.add('taken');
+    coinsGot += 1;
+    score += 200;
+    coinCount.textContent = coinsGot;
+    scoreEl.textContent = scoreStr();
+    beep(988, 0.07);
+    setTimeout(function(){ el.style.display = 'none'; }, 520);
+  }
+
+  document.querySelectorAll('.qblock.bonus').forEach(function(block){
+    block.addEventListener('click', function(){
+      if(block.classList.contains('used')) return;
+      block.classList.add('used');
+      coinsGot += 1; score += 200;
+      coinCount.textContent = coinsGot;
+      scoreEl.textContent = scoreStr();
+      beep(1046, 0.06);
+      block.classList.remove('bump');
+      void block.offsetWidth;
+      block.classList.add('bump');
+      block.querySelector('span').textContent = '★';
+      block.blur();
+    });
+  });
+
+  /* ---- proximity ---- */
+  function heroCenter(){
+    const r = hero.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  function checkCoins(){
+    const h = heroCenter();
+    coinEls.forEach(function(c){
+      if(c.classList.contains('taken')) return;
+      const r = c.getBoundingClientRect();
+      if(Math.abs((r.left + r.width / 2) - h.x) < 40 &&
+         Math.abs((r.top + r.height / 2) - h.y) < 78){
+        addCoin(c);
+      }
+    });
+  }
+  function checkStations(){
+    const h = heroCenter();
+    let found = null, best = 1e9;
+    stations.forEach(function(s){
+      const r = s.getBoundingClientRect();
+      const dx = Math.abs((r.left + r.width / 2) - h.x);
+      if(dx < best){ best = dx; found = s; }
+      s.classList.toggle('near', false);
+    });
+    if(found && best < 110){
+      activeStation = found;
+      found.classList.add('near');
+    } else {
+      activeStation = null;
+    }
+    stage.classList.toggle('at-station', !!activeStation);
+  }
+
+  /* ---- input ---- */
+  const keys = { left: false, right: false };
+
+  function isTyping(t){
+    return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+  }
+
+  window.addEventListener('keydown', function(e){
+    if(isTyping(e.target)) return;
+    if(e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A'){ keys.left = true; e.preventDefault(); }
+    if(e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D'){ keys.right = true; e.preventDefault(); }
+    if(e.key === 'Enter'){
+      if(activeStation){ e.preventDefault(); activeStation.click(); }
+    }
+  });
+  window.addEventListener('keyup', function(e){
+    if(e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+    if(e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+  });
+
+  // touch buttons
+  function hold(id, key){
+    const el = document.getElementById(id);
+    if(!el) return;
+    const on = function(e){ e.preventDefault(); keys[key] = true; start(); };
+    const off = function(){ keys[key] = false; };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', off);
+    el.addEventListener('pointerleave', off);
+    el.addEventListener('pointercancel', off);
+  }
+  hold('btnLeft', 'left');
+  hold('btnRight', 'right');
+  const go = document.getElementById('btnEnter');
+  if(go){
+    go.addEventListener('click', function(){
+      if(activeStation) activeStation.click();
+      else { keys.right = true; start(); setTimeout(function(){ keys.right = false; }, 350); }
+    });
+  }
+
+  /* ---- game loop ---- */
+  let raf = null;
+  function tick(){
+    let moved = false;
+    if(keys.left){ dir = -1; setX(x - SPEED); moved = true; }
+    if(keys.right){ dir = 1; setX(x + SPEED); moved = true; }
+    hero.classList.toggle('walk', moved);
+    if(moved){
+      checkCoins();
+    }
+    checkStations();
+    if(keys.left || keys.right){
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = null;
+      hero.classList.remove('walk');
+    }
+  }
+  function start(){
+    checkCoins();
+    checkStations();
+    if(!raf && (keys.left || keys.right)) raf = requestAnimationFrame(tick);
+  }
+  window.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'a' || e.key === 'd') start();
+  });
+
+  // keep hero on the ground when the layout changes
+  window.addEventListener('resize', function(){ setX(x); checkStations(); });
+})();
 </script>
 </body>
 </html>
