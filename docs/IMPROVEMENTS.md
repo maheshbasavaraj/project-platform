@@ -35,29 +35,29 @@ Rules for agents:
 |---|---|---|---|---|---|
 | 11 | Single design-token sheet | Shared `tokens.css` imported by all four pages; no duplicated `:root` blocks; visual diff is zero. | P1 | M | ☐ |
 | 12 | Self-host fonts | Serve Press Start 2P + Outfit locally from `static/fonts/` with `font-display: swap`; no Google Fonts request; classroom works offline. | P0 | M | ☐ |
-| 13 | Favicon + manifest | `favicon.svg`, `manifest.webmanifest`, `theme-color`, apple-touch-icon on all four pages; 200 on `/favicon.ico`. | P1 | S | ☐ |
-| 14 | Loading skeletons | Quiz list, DSDS cases, Forge games show skeleton/placeholder cards while fetching, not blank space. | P1 | M | ☐ |
+| 13 | Favicon + manifest | `favicon.svg`, `manifest.webmanifest`, `theme-color`, apple-touch-icon on all four pages; 200 on `/favicon.ico`. | P1 | S | ☑ |
+| 14 | Loading skeletons | Quiz list, DSDS cases, Forge games show skeleton/placeholder cards while fetching, not blank space. | P1 | M | ◐ |
 | 15 | Page transition / progress bar | Thin top progress indicator or fade between hub → module so navigation feels like a level load. | P2 | S | ☐ |
 | 16 | Responsive audit | 320 / 360 / 768 / 1024 / 1440 px checked on all 4 pages; no horizontal overflow (`scrollWidth <= clientWidth`). | P0 | M | ☐ |
 | 17 | Night-level theme | Opt-in dark "underground" theme, persisted; switch in HUD/nav on every page. | P2 | L | ☐ |
 | 18 | Print stylesheet | `@media print` for quiz results and DSDS summary: no chrome, readable black-on-white. | P2 | S | ☐ |
 | 19 | Shared toast | One toast component (success/error/info) used for API errors, saves, deletes. | P1 | M | ☐ |
-| 20 | Error & empty states | Every fetch has loading / empty / error+Retry states with a helpful sentence. | P1 | M | ☐ |
+| 20 | Error & empty states | Every fetch has loading / empty / error+Retry states with a helpful sentence. | P1 | M | ◐ |
 
 ## C. Accessibility (21–30) · owner: per-module agents (each fixes its own page)
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 21 | Live regions | `aria-live="polite"` announces score, coins and grade changes (`#coinCount`, `#score`, quiz submission result). | P0 | S | ☐ |
-| 22 | Visible focus | `:focus-visible` ring (≥3:1, 2px+) on every link/button/option; hub blocks no longer `outline:none` without replacement. | P0 | S | ☐ |
-| 23 | Block/chip semantics | Hub bonus blocks have distinct aria-labels ("Bonus block 1 of 2") and announce when used. | P1 | S | ☐ |
-| 24 | Landmarks + skip link | `header`/`main`/`nav`/`footer` landmarks + skip-to-content link on all pages. | P1 | S | ☐ |
-| 25 | Contrast + min type size | Body text ≥ 12px (pixel labels ≥ 10px only for decorations), all text ≥ 4.5:1 on its real background. | P1 | M | ☐ |
-| 26 | Touch target size | All tap targets ≥ 44×44 px on mobile (hub touch buttons, quiz filters, DSDS options). | P1 | S | ☐ |
-| 27 | JS reduced-motion paths | Any JS-driven animation checks `matchMedia('(prefers-reduced-motion: reduce)')`. | P1 | S | ☐ |
-| 28 | Option semantics | Quiz + DSDS option lists use `fieldset`/`legend` or `role="radiogroup"` + `aria-checked`; feedback linked via `aria-describedby`. | P0 | M | ☐ |
-| 29 | Focus management | On route/step change focus moves to the new `h1` (or first input); no focus lost to `<body>`. | P1 | S | ☐ |
-| 30 | Decorative art hidden | Purely visual layers get `aria-hidden`; every game element has text alternative. | P2 | S | ☐ |
+| 21 | Live regions | `aria-live="polite"` announces score, coins and grade changes (`#coinCount`, `#score`, quiz submission result). | P0 | S | ◐ |
+| 22 | Visible focus | `:focus-visible` ring (≥3:1, 2px+) on every link/button/option; hub blocks no longer `outline:none` without replacement. | P0 | S | ◐ |
+| 23 | Block/chip semantics | Hub bonus blocks have distinct aria-labels ("Bonus block 1 of 2") and announce when used. | P1 | S | ◐ |
+| 24 | Landmarks + skip link | `header`/`main`/`nav`/`footer` landmarks + skip-to-content link on all pages. | P1 | S | ◐ |
+| 25 | Contrast + min type size | Body text ≥ 12px (pixel labels ≥ 10px only for decorations), all text ≥ 4.5:1 on its real background. | P1 | M | ◐ |
+| 26 | Touch target size | All tap targets ≥ 44×44 px on mobile (hub touch buttons, quiz filters, DSDS options). | P1 | S | ◐ |
+| 27 | JS reduced-motion paths | Any JS-driven animation checks `matchMedia('(prefers-reduced-motion: reduce)')`. | P1 | S | ◐ |
+| 28 | Option semantics | Quiz + DSDS option lists use `fieldset`/`legend` or `role="radiogroup"` + `aria-checked`; feedback linked via `aria-describedby`. | P0 | M | ◐ |
+| 29 | Focus management | On route/step change focus moves to the new `h1` (or first input); no focus lost to `<body>`. | P1 | S | ◐ |
+| 30 | Decorative art hidden | Purely visual layers get `aria-hidden`; every game element has text alternative. | P2 | S | ◐ |
 
 ## D. Game Forge (31–40) · owner: forge agent · files: `platform_app/game_forge.py`, `platform_app/game_forge_static/**`, `game_MCP/game.py` (only if required)
 
@@ -109,7 +109,7 @@ Rules for agents:
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
 | 61 | Objectives up front | Every scenario/case states 2–3 learning objectives before the first decision. | P1 | M | ☐ |
-| 62 | Review queue | Missed decisions resurface in a "Review" list across sessions (local + optional server). | P1 | L | ☐ |
+| 62 | Review queue | Missed decisions resurface in a "Review" list across sessions (local + optional server). | P1 | L | ◐ |
 | 63 | Explain-the-wrong path | Per-option "why this is weaker" text shown on request for every quiz option. | P1 | M | ☐ |
 | 64 | Deep-dive expander | "Go deeper" collapsible per decision with a short real-world example. | P2 | M | ☐ |
 | 65 | Class mode (no accounts) | Teacher shows a 6-char class code; students' scores post to it; teacher view shows aggregate only (no names). | P2 | L | ☐ |
@@ -117,17 +117,17 @@ Rules for agents:
 | 67 | PWA offline | Service worker precaches hub + static assets; modules work offline read-only; installable. | P1 | L | ☐ |
 | 68 | i18n scaffolding | All UI strings move to a strings object; one alternate locale wired (e.g. `hi`), language switch in nav. | P2 | L | ☐ |
 | 69 | Local-only analytics | Record which decisions are hardest (localStorage) and show a teacher-facing "toughest decisions" panel. | P2 | M | ☐ |
-| 70 | Content lint in CI | CI step runs `scripts/audit_quiz.py` + a DSDS case validator; content regressions fail the build. | P1 | S | ☐ |
+| 70 | Content lint in CI | CI step runs `scripts/audit_quiz.py` + a DSDS case validator; content regressions fail the build. | P1 | S | ☑ |
 
 ## H. Backend & API (71–80) · owner: core agent · files: `platform_app/{app,config,store,observability,security}.py`, `tests/test_core_*.py`
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
 | 71 | `pytest` works out of the box | `pyproject.toml` sets `pythonpath = ["dsds"]`; bare `pytest` collects 0 errors (currently 5 collection errors). | P0 | S | ☑ |
-| 72 | API docs polish | OpenAPI tags, summaries, response models for every route; `/docs` readable per module. | P1 | M | ☐ |
+| 72 | API docs polish | OpenAPI tags, summaries, response models for every route; `/docs` readable per module. | P1 | M | ☑ |
 | 73 | Idempotent submit option | `POST …/submit` accepts `Idempotency-Key`; retry returns the first submission id, no duplicate rows. | P2 | M | ☑ |
 | 74 | Compression + cache headers | GZip middleware for text/*; `Cache-Control: public, max-age=3600` for static, `no-cache` for HTML. | P1 | S | ☑ |
-| 75 | Pagination + caps | List endpoints accept `limit`/`offset` with sane max; oversized payloads → 413. | P2 | S | ☐ |
+| 75 | Pagination + caps | List endpoints accept `limit`/`offset` with sane max; oversized payloads → 413. | P2 | S | ☑ |
 | 76 | Aggregate health | `/api/health` includes each module's status + version; `/api/ready` checks DB and (optionally) Ollama reachability with short timeout. | P1 | S | ☑ |
 | 77 | Error-shape hardening | Fix `get_submission` KeyError when a scenario id vanished (404 instead of 500); add `X-Request-Id` to every response and log it. | P0 | S | ☑ |
 | 78 | Store migrations + indexes | `PRAGMA user_version` migration runner; indexes on `swe_quiz_submissions(scenario_id, created_at)` and `game_forge_games(created_at)`. | P1 | S | ☑ |
@@ -145,7 +145,7 @@ Rules for agents:
 | 85 | Auth-failure throttling | Failed auth attempts rate-limited separately (e.g. 10/min) and counted. | P1 | S | ☑ |
 | 86 | Image hygiene | `.dockerignore` excludes `.git`, `.venv`, `data/`, `.env*`, `__pycache__`, `_backup_ui`; verify no secrets in image. | P0 | S | ☑ |
 | 87 | Request size limits | Body-size cap middleware (e.g. 1 MB default, 2 MB generate); 413 JSON error. | P1 | S | ☑ |
-| 88 | Dependency audit | Pin versions in `requirements.txt`; add `pip-audit` job in CI. | P1 | S | ☐ |
+| 88 | Dependency audit | Pin versions in `requirements.txt`; add `pip-audit` job in CI. | P1 | S | ☑ |
 | 89 | Trim readiness leak | `/api/ready` stops advertising `auth_enabled`/`rate_limit_enabled` publicly (move behind debug or drop). | P1 | S | ☑ |
 | 90 | CSP for inline script | Hub inline script gets a nonce or is moved to `hub.js` so CSP can drop `unsafe-inline` for scripts. | P1 | M | ☐ |
 
@@ -161,21 +161,22 @@ Rules for agents:
 | 96 | README refresh | Quickstart, architecture diagram, screenshots of the Mario hub, module table, troubleshooting. | P1 | M | ☑ |
 | 97 | AGENTS.md | Repo conventions, file map, how to run tests/server, ownership rules for the swarm. | P1 | S | ☐ |
 | 98 | Extended verify script | `scripts/verify_platform.py` checks routes, headers, a11y basics (aria-live, focus styles present), API shapes; `make check` target. | P1 | M | ☑ |
-| 99 | Structured logs | Optional JSON log format + request id correlation; no PII. | P2 | S | ☐ |
-| 100 | Stats endpoint | `/api/stats` (submissions count, games count, cases count, errors) for a lightweight teacher dashboard/health page. | P2 | S | ☐ |
+| 99 | Structured logs | Optional JSON log format + request id correlation; no PII. | P2 | S | ☑ |
+| 100 | Stats endpoint | `/api/stats` (submissions count, games count, cases count, errors) for a lightweight teacher dashboard/health page. | P2 | S | ☑ |
 
 ---
 
-## Status after wave 1 (62 done, 38 open)
+## Status after wave 2 (platform landed; DSDS a11y + Kernel Arcade in flight)
 
-- **Done & verified:** 1–10, 31–50, 51–60, 71, 73, 74, 76–87, 89, 91, 92, 94–96, 98. Suite: **165 passed** with bare `pytest` (no `PYTHONPATH` needed), ruff clean, `verify_platform.py` passes. Live on :8080 (restarted after wave 1).
-- **Partial, left open:**
-  - `72` — core routes documented; module OpenAPI polish still open.
-  - `75` — `limit/offset` added to `store.list_games()`, not exposed on HTTP list routes yet.
-  - `93` — `scripts/e2e_smoke.py` written + optional CI job, but Playwright browsers not installed → never executed.
-  - `97` — `AGENTS.md` write was blocked by the protected-file rule; conventions live in README instead.
-- **Not started:** 88 (pin requirements + pip-audit), 90 (CSP nonce / move hub inline script to hub.js), 99 (JSON logs), 100 (`/api/stats`).
-- **Wave 2 (next):** shared visual/UX 11–20, accessibility 21–30, learning design 61–70, then the leftovers above.
+- **Wave 1 (done & verified):** 1–10, 31–50, 51–60, 71, 73, 74, 76–87, 89, 91, 92, 94–96, 98.
+- **Wave 2 (done & verified):** 13 (favicon.svg + manifest.webmanifest + theme-color + apple-touch-icon on all four pages; `/favicon.ico` 200), 70 (CI step runs `scripts/audit_quiz.py` + `dsds/scripts/audit_dsds_cases.py`), 72 (OpenAPI tags/summaries/response models on quiz + forge; DSDS done in wave 1), 75 (`/swe-quiz/api/scenarios?limit&offset` → `{scenarios,total,limit,offset}`, forge games limit/offset capped), 88 (pinned requirements + non-blocking pip-audit job), 99 (`PLATFORM_LOG_JSON=1` JSON logs), 100 (`GET /api/stats`), test isolation (`tests/conftest.py` resets the rate-limit buckets; full suite no longer trips the 60 req/min limiter).
+- **Partial (◐):**
+  - `14`, `20`, `21`–`30` — done and browser-verified on hub, SWE Quiz and Game Forge; DSDS pass in flight (skeletons, error+Retry, live regions, focus ring, landmarks, tap targets, reduced motion, radiogroup options, focus management, aria-hidden art).
+  - `62` — review API (SM-2-lite ladder) live in DSDS; home Review badge + list UI in flight.
+  - `93` — `scripts/e2e_smoke.py` written + optional CI job, Playwright browsers not installed → never executed.
+  - `97` — `AGENTS.md` write blocked by the protected-file rule; conventions live in README instead.
+- **Not started:** 11, 12, 15–19, 63–69, 90 (CSP nonce / move hub inline script to hub.js).
+- **Wave 3 (in flight):** Kernel Arcade module (`docs/KERNEL_ARCADE_INTEGRATION.md`), DSDS a11y pass, 4th hub station.
 
 ## Wave plan
 

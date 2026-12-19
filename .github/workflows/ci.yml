@@ -43,6 +43,11 @@ jobs:
       - name: Run platform contract verification
         run: python scripts/verify_platform.py
 
+      - name: Content audit (quiz scenarios + DSDS case validator)
+        run: |
+          python scripts/audit_quiz.py
+          python dsds/scripts/audit_dsds_cases.py
+
   audit:
     name: Dependency audit (pip-audit)
     runs-on: ubuntu-latest
