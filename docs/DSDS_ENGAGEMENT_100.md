@@ -2,6 +2,24 @@
 
 Scope: only the loop that matters — **see the structure → act on it → decide → see the cost → remember it → come back**. No social features, no class codes, no leaderboards, no shop, no new units beyond what feeds the loop. Plain HTML/CSS/JS, no build step, no framework.
 
+## v2 changes (10 items replaced with sharper versions)
+
+★ = new or reworked in v2. Everything else is unchanged from v1.
+
+| # | Was (v1) | Now (v2) | Why |
+|---|---|---|---|
+| 18 | Expand toggle on small screens | **Confidence check** (Sure / Not sure) before answering | Calibration is a core mechanic: wrong + Sure returns sooner in review and gets a fuller explanation; right + Sure moves on faster |
+| 20 | ◀ ▶ step-through controls | **Timeline controls** ▶ ⏸ ◀ ▶ over per-step snapshots | Gives the student control of the animation instead of watching it once |
+| 38 | Rough memory column | **Synced pseudo-code pane** — 2–3 lines, current line highlighted with the animation | Shows *where* the cost lives in code, not just a number |
+| 47 | Two lines default, "more" expands | **Answer lock + idempotent grade** — options lock while animating; one grade per decision on double-click or timeout | Removes the most common scoring bug in click-to-answer UIs |
+| 58 | Last 5 attempts per case | **Hint ladder** — "Stuck?" → nudge → structure clue → teaching note (each −1 star, max 3) | Keeps a stuck student moving without giving the answer away |
+| 66 | "Say it in your own words" box | **Skip without penalty** — one button, recorded as skipped, flagged for review | A simple escape hatch beats a forced free-text box |
+| 69 | Second-pass mode | **Explain-back** after a miss: one sentence in your own words, saved to Notes | Retrieval practice; optional and unscored |
+| 70 | Export missed decisions | **"Why this matters"** — one real-world line per decision, collapsed | Connects the cost to the story in one sentence |
+| 75 | Ten badges only | **Adaptive skip** — two 5/5 runs on a unit → offer a 2-question checkpoint instead of the whole case | Keeps strong students from grinding; keeps them coming back |
+| 78 | Mascot with 3 reactions | **Read-aloud** (browser TTS) for prompt and feedback | Helps low-literacy and ESL students; one button, no dependency |
+| 88 | Self-hosted fonts, inline CSS | **Gentle timing hint** — "this one took 48 s" on the report | Surfaces slow spots without a timer or pressure |
+
 ## A. Core loop — one decision per screen (1–10)
 1. Single screen per decision: story on the left, options on the right; no scrolling on a laptop.
 2. Drop the "briefing" click: the first decision is visible on load; the story sits in the prompt.
@@ -22,9 +40,9 @@ Scope: only the loop that matters — **see the structure → act on it → deci
 15. After answering, animate the operation for the chosen option (shift boxes, rewire arrows, sift up/down).
 16. Feedback shows a 3-frame strip: before → operation → after.
 17. Panel header shows the operation and N ("insert at index 1 · n = 6").
-18. Expand toggle for the panel on small screens.
+18. ★ Confidence check before answering (Sure / Not sure) — wrong + Sure returns sooner in review with a fuller explanation; right + Sure moves on faster.
 19. Pure SVG/DOM rendering, no canvas library, works offline.
-20. Step-through controls ◀ ▶ to scrub the after-answer animation.
+20. ★ Timeline controls ▶ ⏸ ◀ ▶ over per-step snapshots (O(1) back/forward).
 
 ## C. Let the student operate the structure (21–30)
 21. "Try it" step before the options: do the operation yourself once.
@@ -46,7 +64,7 @@ Scope: only the loop that matters — **see the structure → act on it → deci
 35. Compare chosen option vs best option on two mini panels side by side.
 36. Complexity sheet builds itself from the student's answered decisions.
 37. Sparkline of touch-count across the 8 decisions of the case.
-38. Rough memory column (bytes per element) next to the counter.
+38. ★ Synced pseudo-code pane: 2–3 lines of the operation, current line highlighted with the animation.
 39. Worst-case note when the chosen structure degrades (hash collisions, full array).
 40. End-of-case line: "your choices moved ~1.4 M items; the best path moves 6".
 
@@ -57,7 +75,7 @@ Scope: only the loop that matters — **see the structure → act on it → deci
 44. Name the trap when the student falls into it (from `traps` in the case).
 45. Star score 0–5 per decision plus a plain sentence.
 46. Neutral wording: "not yet" / "costly here", never "wrong".
-47. Two lines by default; "more" expands the full rationale.
+47. ★ Answer lock + idempotent grade: options lock while the animation plays; one grade per decision even on double-click or timeout.
 48. Tie the rule to the story ("marks had to shift because an array is contiguous").
 49. "Remember this" one-liner saved to a Notes list.
 50. Recap card: 8 decisions, your pattern, 2 rules to remember.
@@ -70,7 +88,7 @@ Scope: only the loop that matters — **see the structure → act on it → deci
 55. Report ends with one CTA: "Next unit: Stacks →".
 56. Track bar on home: "3 of 6 worlds done".
 57. "Reset this case" only (never wipe everything).
-58. Last 5 attempts per case listed on the card.
+58. ★ Hint ladder: “Stuck?” → nudge → structure clue → teaching note; each hint costs 1 star, max 3.
 59. Hub DSDS block resumes the last case.
 60. Deep link with a step: `/dsds/play/ds_arrays?step=4`.
 
@@ -80,21 +98,21 @@ Scope: only the loop that matters — **see the structure → act on it → deci
 63. Review list across cases with a count badge on the home card.
 64. Replay shuffles option order.
 65. Replay runs only the missed decisions.
-66. Optional "say it in your own words" box after a miss (unscored).
+66. ★ Skip without penalty: one button, recorded as skipped and flagged for review.
 67. Compare current attempt vs previous attempt per decision.
 68. Daily drill: 5 decisions from completed units.
-69. Second-pass mode: no hints, one shot.
-70. Export missed decisions as JSON/Markdown.
+69. ★ Explain-back: after a miss, one sentence in your own words, saved to Notes.
+70. ★ “Why this matters”: one real-world line per decision, collapsed by default.
 
 ## H. Light motivation only (71–80)
 71. Daily streak (a case or a drill counts).
 72. One streak freeze, earned by a perfect case.
 73. XP: 5/3/1 per Best/Good/Partial decision.
 74. One rank per unit (six ranks total).
-75. Ten badges only: first case, first perfect, no-hint, 25/50/100 decisions, all worlds, 3-day streak, replay-all-missed, sandbox explorer, scale-slider user.
+75. ★ Adaptive skip: two 5/5 runs on a unit → offer a 2-question checkpoint instead of the whole case.
 76. Soft click/chime/thud with a persisted mute toggle.
 77. Confetti only on a perfect case.
-78. Mascot with 3 reactions (Best / Partial / Trap).
+78. ★ Read-aloud (browser TTS) button for the prompt and the feedback.
 79. Progress ring on the home card.
 80. "Track complete" banner after all 6 units.
 
@@ -106,7 +124,7 @@ Scope: only the loop that matters — **see the structure → act on it → deci
 85. Screen-reader text version of the current structure state.
 86. Reduced motion: jump straight to the final frame.
 87. Focus moves to Continue after grading.
-88. Self-hosted fonts, inline critical CSS, no external requests.
+88. ★ Gentle timing hint: “this one took 48 s” on the report — no timer, no pressure.
 89. If the API fails mid-case: keep working locally, retry badge on home.
 90. Typography floor: 16px body, 1.6 line-height, AA contrast.
 
@@ -125,8 +143,28 @@ Scope: only the loop that matters — **see the structure → act on it → deci
 ## Suggested build order
 
 1. **Week 1 (the real jump):** 11, 12, 13, 15, 31, 32, 41, 43, 1, 2 — a structure you can see, a cost you can see, feedback that is short.
-2. **Week 2:** 21, 22, 14, 20, 33, 50, 62, 63.
-3. **Week 3:** 3–5, 51–55, 71–74, 91, 92, 93.
+2. **Week 2:** 21, 22, 14, 20, 33, 50, 62, 63, plus v2: 18 (confidence), 47 (answer lock), 58 (hint ladder).
+3. **Week 3:** 3–5, 51–55, 71–74, 91–93, plus v2: 38 (code pane), 66 (skip), 69 (explain-back).
+
+---
+
+# Code shortlist — what to actually pull
+
+Only four external pieces are worth vendoring; the rest are read-only references.
+
+| Pick | Piece | Exact code / API to use | List items | How it fits DSDS |
+|---|---|---|---|---|
+| **1. JSAV** (MIT) | `jsav.js` + `JSAV.css` → `dsds/web/static/vendor/` | `var av = new JSAV("viz-panel");`<br>`var arr = av.ds.array([72, 65, 88], {indexed: true});`<br>`arr.swap(i, j); arr.value(i, v); arr.highlight([1,2]); arr.css(idx, {...}); arr.click(fn)`<br>`var list = av.ds.list(); list.add(2, "Ravi"); list.remove(1); list.layout();`<br>`node.next(other);`<br>`av.effects.moveValue(fromArr, i, toArr, j);` | 11–20, 22–28, 31, 36 | One library covers array, matrix, list, tree, binary tree and graph with built-in highlight/animation and click events. Load it with a plain `<script>`; CSP `script-src 'self'` already allows a local file. Built from `src/` with its Makefile/Grunt, or lift the prebuilt JSAV file from OpenDSA's `lib/`. |
+| **2. trekhleb/javascript-algorithms** (MIT) | Content only — no code runs | Operation table (Access/Search/Insert/Delete) + per-structure README text + `src/data-structures/<name>` implementations | 32, 38, 92, 97 | Author `expected_cost`, cost badges and the 2–3 code lines in the pseudo-code pane from these files; cite the repo in a comment. |
+| **3. canvas-confetti** (ISC) | `confetti.browser.min.js` → `vendor/` | `confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 } })` | 77 | Perfect-case celebration only. Skip it if you want a zero-dependency build — CSS pixel confetti is ~20 lines. |
+| **4. driver.js** (MIT) | `driver.js` + `driver.css` → `vendor/` | `driver({ showProgress: true, steps: [{ element: "#viz-panel", popover: { title: "The structure", description: "…" } }] }).drive()` | First-run tour (supports 1–2) | 5 KB, no deps, keyboard + screen-reader aware. Runs once, flag in localStorage. |
+| **Optional: spaced review** | Port, don't bundle | ~40 lines of SM-2 in `dsds/web/store.py`: `ease, interval, due_at` per missed decision; grade < 3 → interval 1 day → 3 → 7 | 62, 63 | `ts-fsrs` is TypeScript/ESM and needs a build step — a 40-line SM-2 port keeps DSDS build-free. |
+
+**Skip (reference only, do not vendor):** `algorithm-visualizer/*` and `tracers.js` (React + bundler), `algorithm-visualizer/algorithms`, `subhm2004/Data_Structure_Visualizer`, `CubeStar1/dsa-visualizer`, `Mohit211205/DSA-Visualizer`, `JayPant/DS-Visualizer` (React/Next, mostly 0-star or unlicensed) — mine them for layout ideas only. `OpenDSA` is the pedagogy reference (student operates the structure, auto-graded), not code to copy.
+
+**From your own repos:** `SWE_QUIZ`'s rating + justification schema (for 42–43), `project-platform`'s tokens/CSP/test patterns, `game_MCP` if you want generated practice cases.
+
+**First integration test for JSAV:** render the `ds_arrays` marks array with `indexed: true`, highlight the index the current stage touches, and on answer call `arr.swap()` for the chosen option — that alone delivers items 11, 12, 13, 15, 31, 32.
 
 ---
 
