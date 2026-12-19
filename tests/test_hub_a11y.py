@@ -329,11 +329,12 @@ def test_decorative_layers_are_aria_hidden() -> None:
         '<div class="touch" role="group" aria-label="Touch controls">',
     ):
         assert marker in html, marker
-    assert html.count('class="st-block') == 3
+    assert html.count('class="st-block') == 4
     assert html.count('class="st-block forge" aria-hidden="true"') == 1
     assert html.count('class="st-block dsds" aria-hidden="true"') == 1
     assert html.count('class="st-block quiz" aria-hidden="true"') == 1
-    assert html.count('<span class="st-prompt" aria-hidden="true">') == 3
+    assert html.count('class="st-block kernel" aria-hidden="true"') == 1
+    assert html.count('<span class="st-prompt" aria-hidden="true">') == 4
     coins = re.findall(r'<span class="coin"[^>]*>', html)
     assert len(coins) == 5 and all('aria-hidden="true"' in coin for coin in coins)
 

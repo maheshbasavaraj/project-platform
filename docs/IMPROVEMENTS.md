@@ -184,7 +184,7 @@ Rules for agents:
   - `90` CSP nonce / move hub inline script to `hub.js` — not started.
   - `93` E2E smoke — script written, Playwright browsers not installed, never executed.
   - `97` `AGENTS.md` — protected-file block; conventions live in README.
-- **Wave 3 (in flight):** hub 4th station for Kernel Arcade.
+- **Wave 3 (done):** hub 4th station (Kernel Arcade, world 1-4) with its CRT-cabinet block; four stations share one baseline (two-line title slot + visited slot reserved) with no overlap or overflow at 320–1280; tap and walk/Enter navigation to `/kernel-arcade/` verified live.
 
 ## Wave plan
 

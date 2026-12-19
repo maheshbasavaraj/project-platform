@@ -191,9 +191,10 @@ a{color:inherit}
   display:flex;flex-direction:column;align-items:center;gap:16px;
   text-decoration:none;border-radius:12px;
 }
-.station:nth-of-type(1){left:17%}
-.station:nth-of-type(2){left:48%}
-.station:nth-of-type(3){left:79%}
+.station:nth-of-type(1){left:13%}
+.station:nth-of-type(2){left:37.33%}
+.station:nth-of-type(3){left:61.67%}
+.station:nth-of-type(4){left:86%}
 
 .st-block{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -214,6 +215,15 @@ a{color:inherit}
 .station:nth-of-type(3) .st-block{background:linear-gradient(160deg,#ffe04a,var(--q) 55%,#d19b00)}
 /* the yellow block needs dark glyphs, plain white is unreadable on it */
 .station:nth-of-type(3) .st-block b{color:#5a3400;text-shadow:1px 1px 0 rgba(255,255,255,.35)}
+/* 1-4 Kernel Arcade: CRT cabinet — cyan screen over deep navy, scanline texture */
+.station:nth-of-type(4) .st-block{
+  border-color:#021a2a;
+  background:
+    repeating-linear-gradient(180deg,rgba(0,0,0,.16) 0 2px,rgba(0,0,0,0) 2px 6px),
+    linear-gradient(160deg,#45e6ff,#0d86bd 48%,#04263c);
+  box-shadow:0 8px 0 rgba(0,0,0,.34), inset 0 0 0 4px rgba(126,242,255,.32);
+}
+.station:nth-of-type(4) .st-block b{color:#03202f;text-shadow:1px 1px 0 rgba(255,255,255,.4)}
 
 .st-label{
   display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
@@ -225,11 +235,21 @@ a{color:inherit}
 .st-label strong{
   font-family:"Press Start 2P",monospace;font-weight:400;font-size:12px;line-height:1.4;letter-spacing:.03em;
   color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45);
+  /* reserve two title lines on every station so a wrapped name ("Kernel Arcade")
+     never lifts its block above the others */
+  display:flex;align-items:center;justify-content:center;min-height:2.8em;
 }
 .st-label em{
   font-style:normal;font-size:12px;font-weight:600;color:#dce9ff;
   text-shadow:1px 1px 0 rgba(0,0,0,.4);
 }
+/* visited marker: readable yellow, and its slot is always reserved (hidden = invisible,
+   not display:none) so visiting a world never changes a station's height */
+.st-label .st-done{
+  font-size:12px;font-weight:700;letter-spacing:.02em;color:#ffe066;
+  text-shadow:1px 1px 0 rgba(0,0,0,.5);
+}
+.st-label .st-done[hidden]{display:block;visibility:hidden}
 .st-prompt{
   order:-1;
   opacity:0;transform:translateY(6px);
@@ -291,9 +311,10 @@ a{color:inherit}
     -webkit-tap-highlight-color:transparent;
   }
   .touch button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-  .station:nth-of-type(1){left:19%}
-  .station:nth-of-type(2){left:50%}
-  .station:nth-of-type(3){left:81%}
+  .station:nth-of-type(1){left:16%}
+  .station:nth-of-type(2){left:38.67%}
+  .station:nth-of-type(3){left:61.33%}
+  .station:nth-of-type(4){left:84%}
   .banner h1{font-size:14px;padding:0 10px}
   .banner p{font-size:13px;padding:6px 12px}
   .hidem{display:none}
@@ -437,4 +458,28 @@ html.reduce-motion .flag::before{animation:none}
 @media (max-width:760px){
   .skip-link{top:60px;left:10px;font-size:12px;padding:8px 10px}
   .banner p.live-stats{font-size:12px}
+}
+
+/* Four stations on very narrow phones: shrink labels/blocks so neighbours never touch.
+   0.24 * viewport spacing leaves a visible gutter from 320px up. */
+@media (max-width:540px){
+  .station{width:84px;margin-left:-42px}
+  .st-block{width:70px;height:70px}
+  .st-block b{font-size:20px}
+  .st-block i{font-size:9px;padding:2px 4px}
+  .st-label{padding:4px 4px;gap:2px}
+  .st-label strong{font-size:10px;line-height:1.35}
+  .st-prompt{font-size:9px;padding:4px 5px;white-space:normal;max-width:100%;text-align:center;line-height:1.5}
+  .station:nth-of-type(1){left:14%}
+  .station:nth-of-type(2){left:38%}
+  .station:nth-of-type(3){left:62%}
+  .station:nth-of-type(4){left:86%}
+}
+@media (max-width:360px){
+  .station{width:70px;margin-left:-35px}
+  .st-block{width:58px;height:58px}
+  .st-block b{font-size:17px}
+  .st-label{padding:4px 3px}
+  .st-label strong{font-size:9px}
+  .st-prompt{padding:4px 4px}
 }
