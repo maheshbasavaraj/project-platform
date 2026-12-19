@@ -191,6 +191,11 @@ Rules for agents:
 - **Wave 1 (landed)** — hub (1–10), forge (31–40 + 82), quiz (41–50), dsds (51–60), core-backend (71–90), ops (91–100).
 - **Wave 2** — shared visual/UX (11–20), accessibility cross-cut (21–30), learning content (61–70), leftovers 72/75/88/90/93/99/100.
 - **Wave 3** — P2 polish + DSDS engagement ideas in `docs/DSDS_ENGAGEMENT_100.md`.
+- **Wave 4 (landed)** — user-requested UX pass:
+  - `/` now opens with a Kernel-Arcade-style **attract screen** (`platform_app/static/arcade-front.{js,css}`): cabinet bezel, bulb marquee "SUPER LEARNING / ARCADE", original sprite chase corridor, champion ticker fed by `/kernel-arcade/api/leaderboard`, INSERT COIN / Enter / Space → reveals the 4-station hub (once per tab session, `sessionStorage['slw.attract.v1']`). Skip link dismisses instantly; reduced motion stops all loops.
+  - **DSDS demo-after-choice**: answering a question switches `body.is-demo` and renders only the structure visualizer (large, centred, auto-playing `inst.play(spec, key)` for the chosen option) plus a compact caption (score dots, verdict, why, best answer when wrong) and Continue.
+  - **DSDS uncluttered** to a calm, Brilliant-like layout: warm off-white canvas, one accent, options first (`.42fr/.58fr` desktop, single column ≤940px with story folded into `<details>`), slim play header, redesigned report; a11y contracts kept (contrast computed in tests, focus rings, 44px targets, radiogroup, live regions, reduced motion).
+  - **DSDS copy** rewritten in plain English across all 6 cases (48 decisions): jargon removed or glossed, prompts ≤ 25 words, options ≤ 22 words; ids/keys/scores/viz metadata unchanged.
 
 ## Verification commands
 

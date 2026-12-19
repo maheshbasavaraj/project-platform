@@ -1,6 +1,7 @@
 # Learning Platform
 
-One FastAPI application, one browser origin, four learn-by-doing modules — wrapped in a
+One FastAPI application, one browser origin, four learn-by-doing modules — opened by a
+Kernel-Arcade-style attract screen (**Super Learning Arcade**) that hands off to a
 Mario-style level select called **Super Learning World**.
 
 | World | Module | What the student does | URL |
@@ -25,6 +26,12 @@ frontends. See [DEPLOY.md](DEPLOY.md) for hosting and every environment variable
 repository conventions.
 
 ## Screenshots
+
+The front page is an arcade attract screen: press `Enter`, `Space` or INSERT COIN to start
+(four original pixel sprites chase dots along the corridor; the ticker reads the Kernel Arcade
+leaderboard's top score). Once per tab session it reveals the hub directly.
+
+![Super Learning Arcade — attract screen](docs/screenshots/arcade-front.png)
 
 The hub is a playable level: walk with `←`/`→`, jump with `Space`, press `Enter` on a block
 (or tap it) to enter a world.

@@ -1,23 +1,101 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-attract">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learning Platform · Super Learning World</title>
-<meta name="description" content="Pick a world and play: forge a game, choose a data structure, design a system.">
-<meta name="theme-color" content="#5c94fc">
+<title>Super Learning Arcade</title>
+<meta name="description" content="The Learning Platform presents Super Learning Arcade: pick one of four worlds and play — Game Forge, DSDS, SWE Quiz and Kernel Arcade. Forge a game, choose a data structure, design a system, run an OS arcade.">
+<meta name="theme-color" content="#141210">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/favicon.svg">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="/static/arcade-front.css">
+<script src="/static/arcade-front.js"></script>
 </head>
 <body>
 
 <a class="skip-link" id="skipLink" href="#worlds">Skip to worlds ↓</a>
 <div class="sr-only" id="srStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============================================================
+     Arcade attract screen (Kernel-Arcade style title screen).
+     Sits over the hub until INSERT COIN / Enter / Space / skip.
+     ============================================================ -->
+<section class="attract" id="attract" aria-label="Super Learning Arcade">
+  <div class="af-cabinet">
+    <div class="af-screen">
+      <div class="af-hud">
+        <div class="af-hud-left">
+          <div class="af-up blink-slow" id="arcadeUp">1UP</div>
+          <div class="af-score" id="arcadeScore">000000</div>
+        </div>
+        <div class="af-hud-right">
+          <div class="af-credit blink" id="arcadeCredit">CREDIT 00</div>
+        </div>
+      </div>
+
+      <div class="af-body">
+        <div class="af-marquee glow-pulse">
+          <div class="af-marquee-inner">
+            <div class="af-bulbs" id="bulbsTop" aria-hidden="true"></div>
+            <div class="af-face">
+              <h1 class="af-wordmark" aria-label="Super Learning Arcade">
+                <span class="af-word" aria-hidden="true"><span class="af-letter" style="--i:0">S</span><span class="af-letter" style="--i:1">U</span><span class="af-letter" style="--i:2">P</span><span class="af-letter" style="--i:3">E</span><span class="af-letter" style="--i:4">R</span></span>
+                <span class="af-word" aria-hidden="true"><span class="af-letter" style="--i:5">L</span><span class="af-letter" style="--i:6">E</span><span class="af-letter" style="--i:7">A</span><span class="af-letter" style="--i:8">R</span><span class="af-letter" style="--i:9">N</span><span class="af-letter" style="--i:10">I</span><span class="af-letter" style="--i:11">N</span><span class="af-letter" style="--i:12">G</span></span>
+                <span class="af-word" aria-hidden="true"><span class="af-letter" style="--i:13">A</span><span class="af-letter" style="--i:14">R</span><span class="af-letter" style="--i:15">C</span><span class="af-letter" style="--i:16">A</span><span class="af-letter" style="--i:17">D</span><span class="af-letter" style="--i:18">E</span></span>
+              </h1>
+              <span class="af-sheen" aria-hidden="true"></span>
+            </div>
+            <div class="af-bulbs af-bulbs-rev" id="bulbsBottom" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- chase corridor: original pixel runner + four bug followers (no third-party sprites) -->
+        <div class="af-chase" id="chase" aria-hidden="true">
+          <span class="af-rail af-rail-top"></span>
+          <span class="af-rail af-rail-bottom"></span>
+          <div class="af-pellets" id="chasePellets"></div>
+          <span class="af-power blink" id="chasePower"></span>
+          <div class="af-bug" data-bug="0"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" focusable="false"></svg></div>
+          <div class="af-bug" data-bug="1"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" focusable="false"></svg></div>
+          <div class="af-bug" data-bug="2"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" focusable="false"></svg></div>
+          <div class="af-bug" data-bug="3"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" focusable="false"></svg></div>
+          <div class="af-hero" id="chaseHero"><svg viewBox="0 0 14 14" shape-rendering="crispEdges" focusable="false"></svg></div>
+        </div>
+
+        <div class="af-champion" id="championMarquee" role="marquee" aria-label="TOP CHAMPION: BE THE FIRST — SET THE SCORE ★ CAN YOU BEAT IT?">
+          <div class="af-ticker" id="championTicker">
+            <div class="af-ticker-row">
+              <span>TOP CHAMPION: BE THE FIRST — SET THE SCORE ★ CAN YOU BEAT IT?</span>
+              <span>TOP CHAMPION: BE THE FIRST — SET THE SCORE ★ CAN YOU BEAT IT?</span>
+              <span>TOP CHAMPION: BE THE FIRST — SET THE SCORE ★ CAN YOU BEAT IT?</span>
+            </div>
+            <div class="af-ticker-row" aria-hidden="true">
+              <span>TOP CHAMPION: BE THE FIRST — SET THE SCORE ★ CAN YOU BEAT IT?</span>
+              <span>TOP CHAMPION: BE THE FIRST — SET THE SCORE ★ CAN YOU BEAT IT?</span>
+              <span>TOP CHAMPION: BE THE FIRST — SET THE SCORE ★ CAN YOU BEAT IT?</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="af-start">
+          <button class="af-start-btn blink" id="startBtn" type="button">INSERT COIN • PRESS START</button>
+        </div>
+        <p class="af-hint">press ENTER or SPACE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     Hub world: inert + hidden from assistive tech until the attract
+     screen ends, then un-inerted and focused.
+     ============================================================ -->
+<div class="hub" id="hub" inert aria-hidden="true">
 
 <header class="hud">
   <a class="hud-brand" href="/"><span class="hud-badge" aria-hidden="true">★</span>SUPER LEARNING</a>
@@ -123,6 +201,8 @@
 <footer class="site-foot">
   <p><strong>Super Learning World</strong> — play to learn.</p>
 </footer>
+
+</div><!-- /#hub -->
 
 <script>
 (function(){
@@ -422,11 +502,12 @@
     stage.classList.toggle('at-station', !!activeStation);
   }
 
-  /* ---------- skip link ---------- */
+  /* ---------- skip link (also dismisses the arcade attract screen) ---------- */
   if(skipLink){
     skipLink.addEventListener('click', function(e){
       if(!stations.length) return;
       e.preventDefault();
+      if(window.__slwAttract) window.__slwAttract.skip();
       stations[0].focus();
       stations[0].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center', inline: 'center' });
       checkStations();
@@ -445,6 +526,8 @@
   function pressable(t){ return t && t.closest && t.closest('#btnLeft,#btnRight,#btnEnter,#muteBtn'); }
 
   window.addEventListener('keydown', function(e){
+    /* the arcade attract screen owns the keyboard until it has been started */
+    if(document.documentElement.classList.contains('is-attract')) return;
     if(isTyping(e.target)) return;
     const k = e.key;
     if(k === 'ArrowLeft' || k === 'a' || k === 'A'){ keys.left = true; e.preventDefault(); ensure(); }
@@ -534,6 +617,8 @@
     else hero.classList.remove('walk');
   }
   function ensure(){
+    /* no hub walking while the arcade attract screen is up */
+    if(document.documentElement.classList.contains('is-attract')) return;
     if(raf === null){ raf = requestAnimationFrame(frame); }
   }
   function start(){ checkCoins(); checkStations(); if(keys.left || keys.right) ensure(); }

@@ -132,7 +132,7 @@ def test_head_links_icon_manifest_and_theme_color() -> None:
     assert '<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">' in html
     assert '<link rel="apple-touch-icon" href="/static/favicon.svg">' in html
     assert '<link rel="manifest" href="/static/manifest.webmanifest">' in html
-    assert '<meta name="theme-color" content="#5c94fc">' in html
+    assert '<meta name="theme-color" content="#141210">' in html
     # files on disk match the URLs the page advertises
     assert (STATIC / "favicon.svg").is_file()
     assert (STATIC / "manifest.webmanifest").is_file()
@@ -339,7 +339,7 @@ def test_decorative_layers_are_aria_hidden() -> None:
     assert len(coins) == 5 and all('aria-hidden="true"' in coin for coin in coins)
 
 
-def test_inline_script_is_valid_javascript() -> None:
+def test_inline_script_is_valid_javascript():
     node = shutil.which("node")
     if not node:
         return  # syntax gate is covered by node --check locally; skip when absent
@@ -348,3 +348,111 @@ def test_inline_script_is_valid_javascript() -> None:
         target.write_text(_script(_html()), encoding="utf-8")
         result = subprocess.run([node, "--check", str(target)], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+# ============================================================ arcade attract screen
+def _arcade_css() -> str:
+    response = _get("/static/arcade-front.css")
+    assert response.status_code == 200
+    return response.text
+
+
+def _token(css: str, name: str) -> str:
+    match = re.search(re.escape(name) + r":\s*(#[0-9A-Fa-f]{6})", css)
+    assert match, f"{name} not found"
+    return match.group(1)
+
+
+def test_arcade_start_button_is_a_real_accessible_button() -> None:
+    html = _html()
+    css = _arcade_css()
+    assert '<button class="af-start-btn blink" id="startBtn" type="button">INSERT COIN • PRESS START</button>' in html
+    assert "INSERT COIN" in html and "PRESS START" in html
+    button = _rules(css, ".af-start-btn")[0]
+    assert _px(button, "min-height") >= 44
+    assert _px(button, "font-size") >= 12
+    assert "outline: none" not in button
+    # 3px ochre focus ring on the dark cabinet with a visible 4px offset
+    focus = css[css.index(".af-start-btn:focus-visible,") :]
+    expected_focus = (
+        ".af-start-btn:focus-visible,\n"
+        ".attract .af-start-btn:focus-visible {\n"
+        "  outline: 3px solid var(--af-ochre);"
+    )
+    assert focus.startswith(expected_focus)
+    assert "outline-offset: 4px;" in focus[:260]
+
+
+def test_arcade_text_contrast_on_its_dark_backgrounds() -> None:
+    css = _arcade_css()
+    bg = _token(css, "--af-bg")
+    panel = _token(css, "--af-panel")
+    panel2 = _token(css, "--af-panel2")
+    assert bg == "#141210" and panel == "#1E1B18" and panel2 == "#2A2520"
+    ochre = _token(css, "--af-ochre")
+    cream = _token(css, "--af-cream")
+    ink = _token(css, "--af-ink")
+    muted = _token(css, "--af-muted")
+    terra_hi = _token(css, "--af-terra-hi")
+    terra_btn = _token(css, "--af-terra-btn")
+    # start button label on its button fill (>= 4.5:1)
+    assert _contrast(cream, terra_btn) >= 4.5
+    # 1UP blink (lighter terracotta) on the HUD panel and on the screen background
+    assert _contrast(terra_hi, panel) >= 4.5
+    assert _contrast(terra_hi, bg) >= 4.5
+    # CREDIT / ticker / wordmark ochre on the panel fills and the marquee face
+    assert _contrast(ochre, panel) >= 4.5
+    assert _contrast(ochre, panel2) >= 4.5
+    assert _contrast(ochre, bg) >= 4.5
+    # score, body text and the keyboard hint
+    assert _contrast(ink, bg) >= 4.5
+    assert _contrast(ink, panel2) >= 4.5
+    assert _contrast(muted, bg) >= 4.5
+    # focus ring: ochre ring against the cabinet panels (>= 3:1)
+    assert _contrast(ochre, bg) >= 3.0 and _contrast(ochre, panel2) >= 3.0
+
+
+def test_arcade_type_size_floor_for_real_text() -> None:
+    css = _arcade_css()
+    sizes = [float(value) for value in re.findall(r"font-size:\s*([0-9.]+)px", css)]
+    assert sizes and min(sizes) >= 12, "arcade text never drops below 12px"
+    assert _px(_rules(css, ".af-champion")[0], "font-size") >= 12
+    assert _px(_rules(css, ".af-hud")[0], "font-size") >= 12
+    assert _px(_rules(css, ".af-hint")[0], "font-size") >= 12
+    # clamp() floors for the marquee wordmark are 12px (desktop) and 13px (small phones)
+    assert "font-size: clamp(12px, 4.6vw, 56px);" in css
+    assert "font-size: clamp(12px, 6cqw, 56px);" in css
+    assert "font-size: clamp(13px, 7.4cqw, 56px);" in css
+
+
+def test_arcade_decorative_layers_are_aria_hidden() -> None:
+    html = _html()
+    for marker in (
+        '<div class="af-bulbs" id="bulbsTop" aria-hidden="true">',
+        '<div class="af-bulbs af-bulbs-rev" id="bulbsBottom" aria-hidden="true">',
+        '<span class="af-sheen" aria-hidden="true">',
+        '<div class="af-chase" id="chase" aria-hidden="true">',
+        '<div class="af-champion" id="championMarquee" role="marquee"',
+    ):
+        assert marker in html, marker
+    assert html.count('<div class="af-ticker-row" aria-hidden="true">') == 1
+    assert html.count("focusable=\"false\"") == 5  # 4 bug sprites + the runner
+    assert html.count('<svg viewBox="0 0 12 12" shape-rendering="crispEdges" focusable="false">') == 4
+    # the wordmark exposes one accessible name instead of 19 stray letters
+    assert '<h1 class="af-wordmark" aria-label="Super Learning Arcade">' in html
+    assert html.count('<span class="af-word" aria-hidden="true">') == 3
+    # the attract layer is a landmark region with a name, and starts hidden only in the sense that the hub is
+    assert '<section class="attract" id="attract" aria-label="Super Learning Arcade">' in html
+    assert '<div class="hub" id="hub" inert aria-hidden="true">' in html
+    # decorative HUD chrome in the hub keeps its own aria-hidden
+    assert html.count('class="af-letter"') == 19
+
+
+def test_arcade_reduced_motion_states_top_and_credit_readable() -> None:
+    css = _arcade_css()
+    tail = css[css.index("html.reduce-motion .attract .af-bulb,") :]
+    assert "animation: none !important;" in tail
+    assert "html.reduce-motion .attract .af-up,\nhtml.reduce-motion .attract .af-credit { opacity: 1; }" in tail
+    assert "html.reduce-motion .attract .af-ticker-row[aria-hidden=\"true\"] { display: none; }" in tail
+    # blinking / scrolling layers still exist only as animation; under reduced motion the static ticker wraps
+    assert "html.reduce-motion .attract .af-ticker-row { justify-content: center; flex-wrap: wrap;" in tail
