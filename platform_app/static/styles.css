@@ -483,3 +483,310 @@ html.reduce-motion .flag::before{animation:none}
   .st-label strong{font-size:9px}
   .st-prompt{padding:4px 4px}
 }
+
+/* ============================================================
+   KERNEL ARCADE THEME — Super Learning World on the same cabinet
+   as the attract screen, Game Forge, SWE Quiz, DSDS and Kernel
+   Arcade. Palette: bg #141210 · panel #1E1B18 · panel2 #2A2520 ·
+   line #5C5346 · ink #E6DFD3 · ochre #D4A359 · terra #B85D43 ·
+   sage #6E8B6B. Zero radius, 1px cabinet borders, pixel corners.
+   (Tokens mirror /static/arcade-ui.css, loaded after this file.)
+   ============================================================ */
+:root{
+  --arc-bg:#141210;
+  --arc-bg-2:#1B1815;
+  --arc-panel:#1E1B18;
+  --arc-panel-2:#2A2520;
+  --arc-line:#5C5346;
+  --arc-line-2:#3A332B;
+  --arc-ink:#E6DFD3;
+  --arc-dim:#A69B8C;
+  --arc-ochre:#D4A359;
+  --arc-ochre-hi:#EBC68C;
+  --arc-terra:#CF7658;
+  --arc-terra-hi:#CF7658;
+  --arc-sage:#93B18E;
+  --arc-rail:#5A6B53;
+  --arc-shadow:#0A0908;
+  --arc-display:"Press Start 2P",monospace;
+  --arc-body:"VT323","JetBrains Mono",monospace;
+  --hub-dim:#CFC7B8;
+  --hub-hill:#566B4E;
+  --hub-hill-dk:#34432F;
+
+  /* the old hub tokens now land on the dark cabinet */
+  --sky:#141210;
+  --sky-2:#2A2118;
+  --brick:#B85D43;
+  --brick-hi:#CF7658;
+  --brick-dk:#7A3A28;
+  --q:#D4A359;
+  --q-dk:#8A5E2A;
+  --q-edge:#5A3D1C;
+  --pipe:#6E8B6B;
+  --pipe-hi:#8FA98A;
+  --pipe-dk:#3F4F3A;
+  --ground:#D4A359;
+  --ground-dk:#8A6A3C;
+  --grass:#6E8B6B;
+  --grass-dk:#4E5F49;
+  --coin:#D4A359;
+  --coin-dk:#8A5E2A;
+  --shadow:0 6px 0 var(--arc-shadow);
+}
+
+/* the CRT scanlines stay; a touch lighter over the playable world so the
+   dark scene never goes muddy (arcade-ui.css owns the base overlay) */
+html:not(.is-attract) body::after{opacity:.38}
+
+/* ------------------------------ HUD strip ------------------------------ */
+.hud{
+  background:linear-gradient(180deg,#1E1B18 0%,#141210 100%);
+  border-bottom:1px solid var(--arc-line);
+  color:var(--arc-ink);
+  box-shadow:0 2px 0 var(--arc-shadow), 0 10px 22px rgba(0,0,0,.5);
+}
+.hud-brand{color:var(--arc-ink);text-shadow:0 2px 0 var(--arc-shadow)}
+.hud-badge{
+  background:var(--arc-ochre);color:#141210;border:1px solid #8A5E2A;border-radius:0;
+  box-shadow:0 2px 0 var(--arc-shadow);
+}
+.hud-item{color:var(--hub-dim);text-shadow:0 2px 0 var(--arc-shadow)}
+.hud-stats .hud-item + .hud-item{border-left:1px solid var(--arc-line-2);padding-left:14px}
+.hud-item b{color:var(--arc-ochre-hi)}
+.hud-coin{
+  width:16px;height:16px;border-radius:0;
+  background:linear-gradient(135deg,var(--arc-ochre-hi),var(--arc-ochre) 55%,#8A5E2A);
+  border:2px solid #8A5E2A;
+  box-shadow:inset -2px -2px 0 rgba(20,18,16,.4);
+}
+.hud-btn{
+  color:var(--arc-ochre-hi);background:var(--arc-panel);
+  border:1px solid var(--arc-line);border-radius:0;
+  box-shadow:0 3px 0 var(--arc-shadow);
+  min-width:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;
+}
+.hud-btn:hover{background:var(--arc-panel-2)}
+.hud-btn.muted{filter:grayscale(1) brightness(.8);border-style:dashed}
+/* keep the speaker glyph monochrome so the emoji's blue never clashes */
+#muteIcon{font-variant-emoji:text;font-family:"Segoe UI Symbol","Press Start 2P",monospace;color:var(--arc-ochre-hi);font-size:16px;line-height:1}
+
+/* --------------------------- night sky / CRT dusk --------------------------- */
+.stage{
+  background:
+    radial-gradient(ellipse 80% 46% at 50% 100%, rgba(212,163,89,.18) 0%, rgba(212,163,89,.06) 42%, transparent 72%),
+    linear-gradient(180deg,var(--sky) 0%,var(--sky-2) 62%);
+}
+/* pixel starfield */
+.sky::before{
+  content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 15%, rgba(230,223,211,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 19% 27%, rgba(230,223,211,.45), transparent 60%),
+    radial-gradient(2px 2px at 27% 10%, rgba(235,198,140,.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 36% 21%, rgba(230,223,211,.55), transparent 60%),
+    radial-gradient(1px 1px at 44% 12%, rgba(230,223,211,.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 53% 25%, rgba(230,223,211,.6), transparent 60%),
+    radial-gradient(2px 2px at 61% 9%, rgba(212,163,89,.75), transparent 60%),
+    radial-gradient(1.5px 1.5px at 69% 19%, rgba(230,223,211,.5), transparent 60%),
+    radial-gradient(1px 1px at 77% 29%, rgba(230,223,211,.55), transparent 60%),
+    radial-gradient(2px 2px at 85% 12%, rgba(230,223,211,.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 92% 23%, rgba(235,198,140,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 14% 39%, rgba(230,223,211,.4), transparent 60%),
+    radial-gradient(1px 1px at 58% 38%, rgba(230,223,211,.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 90% 42%, rgba(230,223,211,.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 4% 30%, rgba(230,223,211,.35), transparent 60%),
+    radial-gradient(1px 1px at 48% 6%, rgba(230,223,211,.4), transparent 60%);
+}
+/* white Mario clouds retire: dim warm CRT cloud blocks at low opacity */
+.cloud{
+  background:linear-gradient(180deg,#3B3026,#2C241D);
+  border-radius:0;opacity:.7;
+}
+.cloud::before,.cloud::after{background:#382E24;border-radius:0}
+
+/* dark rail-green pixel hills and bushes */
+.hill{
+  border-radius:0;opacity:1;
+  background:linear-gradient(180deg,var(--hub-hill),var(--hub-hill-dk));
+  clip-path:polygon(0 100%,0 74%,6% 74%,6% 56%,12% 56%,12% 40%,20% 40%,20% 26%,28% 26%,28% 14%,40% 14%,40% 6%,52% 6%,52% 0,62% 0,62% 10%,72% 10%,72% 24%,82% 24%,82% 42%,90% 42%,90% 60%,96% 60%,96% 82%,100% 82%,100% 100%);
+  filter:drop-shadow(0 -1px 0 rgba(212,163,89,.3));
+}
+.bush{
+  border-radius:0;opacity:1;
+  background:linear-gradient(180deg,#33422F,#232D20);
+  clip-path:polygon(0 100%,0 55%,12% 55%,12% 30%,26% 30%,26% 15%,42% 15%,42% 0,58% 0,58% 15%,74% 15%,74% 32%,88% 32%,88% 56%,100% 56%,100% 100%);
+}
+
+/* ------------------------------- title plate ------------------------------- */
+.banner h1{
+  color:var(--arc-ochre-hi);background:var(--arc-panel);
+  border:2px solid var(--arc-line);border-radius:0;
+  box-shadow:4px 4px 0 var(--arc-shadow), 0 0 0 1px rgba(212,163,89,.22), 0 0 30px rgba(212,163,89,.2);
+  text-shadow:3px 3px 0 #B85D43;
+}
+.banner p{
+  color:var(--hub-dim);background:rgba(20,18,16,.88);
+  border:1px solid var(--arc-line-2);border-radius:0;
+  font-family:var(--arc-body);font-size:18px;line-height:1.35;
+  text-shadow:none;backdrop-filter:none;
+}
+.banner kbd{
+  color:var(--arc-ochre-hi);background:var(--arc-bg);
+  border:1px solid var(--arc-line);border-radius:0;
+  box-shadow:0 2px 0 var(--arc-shadow);
+}
+.banner p.live-stats,
+.banner p.live-stats[data-live]{
+  color:var(--hub-dim);background:rgba(20,18,16,.86);
+  border:1px solid var(--arc-line-2);border-radius:0;
+  font-family:var(--arc-body);font-size:17px;text-shadow:none;
+}
+
+/* ---------------------- ground: cabinet plinth + sage trim ---------------------- */
+.ground{
+  background:
+    linear-gradient(180deg,var(--grass) 0 10px,var(--grass-dk) 10px 16px,transparent 16px),
+    linear-gradient(180deg,rgba(20,18,16,.2) 0%,rgba(20,18,16,.64) 100%),
+    repeating-linear-gradient(90deg,#141210 0 3px,#8A6A3C 3px 5px,transparent 5px 38px),
+    repeating-linear-gradient(180deg,#141210 0 4px,#8A6A3C 4px 6px,transparent 6px 30px),
+    linear-gradient(180deg,var(--ground),#96743F);
+  border-top:1px solid var(--arc-line);
+  box-shadow:inset 0 6px 0 rgba(0,0,0,.28), 0 -10px 26px rgba(212,163,89,.10);
+}
+
+/* ------------------------------- ? bonus blocks ------------------------------- */
+.qblock{
+  color:#141210;background:linear-gradient(160deg,var(--arc-ochre-hi),var(--arc-ochre) 55%,#B08A4F);
+  border:4px solid var(--q-edge);border-radius:0;
+  box-shadow:0 6px 0 #5A3D1C, inset 0 0 0 3px rgba(255,243,214,.25);
+  text-shadow:0 2px 0 rgba(255,243,214,.3);
+}
+.qblock:hover{
+  box-shadow:0 10px 0 #5A3D1C, inset 0 0 0 3px rgba(255,243,214,.4), 0 0 18px rgba(212,163,89,.4);
+}
+.qblock:active{box-shadow:0 3px 0 #5A3D1C}
+.qblock.used{filter:grayscale(.65) brightness(.72)}
+
+/* --------------------------------- coins --------------------------------- */
+.coin{
+  border-radius:0;
+  background:linear-gradient(135deg,#F3D9A8,var(--coin) 48%,var(--coin-dk));
+  border:3px solid #8A5E2A;
+  box-shadow:inset 0 0 0 2px rgba(255,243,214,.35), 0 4px 0 rgba(0,0,0,.4), 0 0 12px rgba(212,163,89,.35);
+}
+
+/* -------------------------- stations: four cabinets -------------------------- */
+.station{border-radius:0}
+.st-block{
+  border:1px solid var(--arc-line);border-radius:0;
+  box-shadow:0 6px 0 var(--arc-shadow), inset 0 0 0 4px rgba(20,18,16,.55), 0 0 20px rgba(212,163,89,.08);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s var(--ease);
+}
+.st-block i{
+  color:var(--arc-ink);background:#141210;
+  border:1px solid var(--arc-line);border-radius:0;text-shadow:none;
+}
+.st-block b{color:var(--arc-ink);text-shadow:0 2px 0 rgba(0,0,0,.5)}
+
+/* 1-1 Game Forge — terra cabinet */
+.station:nth-of-type(1) .st-block{background:linear-gradient(160deg,#CF7658,#B85D43 48%,#7A3A28)}
+.station:nth-of-type(1) .st-block b{color:#F7F2E7;text-shadow:0 2px 0 #5A2A1C}
+/* 1-2 DSDS — sage / rail cabinet */
+.station:nth-of-type(2) .st-block{background:linear-gradient(160deg,#7E9C78,var(--arc-rail) 50%,#36422F)}
+.station:nth-of-type(2) .st-block b{color:#F7F2E7;text-shadow:0 2px 0 #2A3527}
+/* 1-3 SWE Quiz — ochre block, dark glyph */
+.station:nth-of-type(3) .st-block{background:linear-gradient(160deg,var(--arc-ochre-hi),var(--arc-ochre) 55%,#8A5E2A)}
+.station:nth-of-type(3) .st-block b{color:#141210;text-shadow:0 2px 0 rgba(255,243,214,.35)}
+/* 1-4 Kernel Arcade — CRT cabinet, ochre frame + scanlines */
+.station:nth-of-type(4) .st-block{
+  border-color:var(--arc-ochre);
+  background:
+    repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 2px,rgba(0,0,0,0) 2px 6px),
+    linear-gradient(160deg,#3E5149,#22302B 48%,#111815);
+  box-shadow:0 6px 0 var(--arc-shadow), inset 0 0 0 4px rgba(212,163,89,.16), 0 0 24px rgba(212,163,89,.18);
+}
+.station:nth-of-type(4) .st-block b{color:var(--arc-ochre);text-shadow:0 0 10px rgba(212,163,89,.5)}
+.station:nth-of-type(4) .st-block i{border-color:var(--arc-ochre);color:var(--arc-ochre-hi)}
+
+.st-label{
+  background:var(--arc-panel);border:1px solid var(--arc-line);border-radius:0;
+  box-shadow:0 3px 0 var(--arc-shadow);
+}
+.station:nth-of-type(1) .st-label{border-top:2px solid var(--arc-terra)}
+.station:nth-of-type(2) .st-label{border-top:2px solid var(--arc-sage)}
+.station:nth-of-type(3) .st-label{border-top:2px solid var(--arc-ochre)}
+.station:nth-of-type(4) .st-label{border-top:2px solid var(--arc-rail)}
+.st-label strong{color:var(--arc-ink);text-shadow:0 2px 0 var(--arc-shadow)}
+.st-label em{color:var(--hub-dim);text-shadow:none;font-size:13px}
+.st-label .st-done{color:var(--arc-ochre-hi);text-shadow:none}
+
+.st-prompt{
+  background:var(--arc-ochre);color:#141210;
+  border:1px solid #141210;border-radius:0;
+  box-shadow:0 3px 0 var(--arc-shadow), 0 0 14px rgba(212,163,89,.4);
+}
+.station.near .st-block{
+  transform:translateY(-10px);
+  box-shadow:0 16px 0 var(--arc-shadow), inset 0 0 0 4px rgba(20,18,16,.55), 0 0 26px rgba(212,163,89,.4);
+}
+
+/* flag: terra pennant on a cabinet pole */
+.flag{background:var(--arc-line);border-radius:0;box-shadow:0 0 0 1px var(--arc-shadow)}
+.flag::before{background:linear-gradient(180deg,var(--arc-terra) 0 62%,var(--arc-ochre) 62%)}
+
+/* --------------------------------- hero --------------------------------- */
+.hero{
+  filter:drop-shadow(0 0 2px rgba(247,242,231,.85)) drop-shadow(0 0 14px rgba(212,163,89,.6)) drop-shadow(0 4px 0 rgba(10,9,8,.75));
+}
+/* soft ochre spotlight so the runner stays readable on the night sky */
+.hero::before{
+  content:"";position:absolute;left:50%;top:50%;width:190px;height:190px;
+  transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(212,163,89,.28) 0%, rgba(212,163,89,.1) 42%, transparent 70%);
+}
+
+/* ------------------------- skip link / footer / badges ------------------------- */
+.skip-link{
+  color:var(--arc-ochre-hi);background:var(--arc-panel);
+  border:1px solid var(--arc-line);border-radius:0;
+  box-shadow:0 4px 0 var(--arc-shadow);
+}
+.skip-link:hover{box-shadow:0 6px 0 var(--arc-shadow)}
+.site-foot p{
+  color:var(--arc-ink);background:rgba(20,18,16,.94);
+  border:1px solid var(--arc-line);border-radius:0;
+  box-shadow:0 2px 0 var(--arc-shadow);
+}
+.st-badge{
+  color:#141210;background:var(--arc-ochre);
+  border:1px solid #141210;border-radius:0;box-shadow:0 2px 0 var(--arc-shadow);
+}
+.dust{background:rgba(212,163,89,.7);box-shadow:0 0 0 2px rgba(212,163,89,.3)}
+
+/* --------------------------- course-clear cabinet --------------------------- */
+.clear-banner{
+  background:var(--arc-panel);border:2px solid var(--arc-line);border-radius:0;
+  box-shadow:8px 8px 0 var(--arc-shadow), 0 0 30px rgba(212,163,89,.25);
+}
+.clear-banner strong{color:var(--arc-ochre-hi);text-shadow:3px 3px 0 var(--arc-terra)}
+.clear-banner span{color:var(--arc-ink);font-family:var(--arc-body);font-size:18px}
+
+/* ------------------------------ touch controls ------------------------------ */
+.touch button{
+  color:var(--arc-ochre-hi);background:rgba(20,18,16,.9);
+  border:1px solid var(--arc-line);border-radius:0;
+  box-shadow:0 4px 0 var(--arc-shadow);
+}
+
+/* 335px / very narrow: keep the title plate from hugging the HUD */
+@media (max-width:540px){
+  .banner h1{text-shadow:2px 2px 0 var(--arc-terra)}
+  .banner p{font-size:15px}
+  .banner p.live-stats{font-size:14px}
+}
+/* smallest phones: keep station names legible without changing the slot height */
+@media (max-width:360px){
+  .st-label{padding:4px 2px}
+  .st-label strong{font-size:10px}
+}

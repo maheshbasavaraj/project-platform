@@ -61,6 +61,12 @@ def _rules(css: str, selector: str) -> list[str]:
     return bodies
 
 
+def _theme_rule(css: str, selector: str) -> str:
+    """First rule for `selector` in the appended KERNEL ARCADE THEME section."""
+    theme = css[css.index("KERNEL ARCADE THEME") :]
+    return _rules(theme, selector)[0]
+
+
 def _px(declarations: str, prop: str) -> float:
     match = re.search(r"(?:^|;)\s*" + re.escape(prop) + r"\s*:\s*([0-9.]+)px", declarations)
     assert match, f"{prop} not found in {declarations!r}"
@@ -100,7 +106,7 @@ def _sky_at(fraction: float, css: str) -> str:
     """Colour of the stage sky at `fraction` of the stage height (0 = top)."""
     assert "linear-gradient(180deg,var(--sky) 0%,var(--sky-2) 62%)" in css
     stop = min(1.0, max(0.0, fraction / 0.62))
-    return _blend("#9fd4ff", "#5c94fc", stop)
+    return _blend("#2A2118", "#141210", stop)
 
 
 # ------------------------------------------------------- 13 favicon + manifest
@@ -116,8 +122,8 @@ def test_favicon_and_manifest_are_served() -> None:
     assert manifest.headers["content-type"].startswith("application/manifest+json")
     data = json.loads(manifest.text)
     assert data["name"] == "Super Learning World"
-    assert data["theme_color"] == "#5c94fc"
-    assert data["background_color"] == "#5c94fc"
+    assert data["theme_color"] == "#141210"
+    assert data["background_color"] == "#141210"
     assert data["start_url"] == "/"
     assert data["display"] == "standalone"
     assert data["icons"], "manifest must list at least one icon"
@@ -176,12 +182,19 @@ def test_focus_visible_rings_exist_for_every_control() -> None:
 
 def test_focus_ring_contrast_reaches_three_to_one() -> None:
     css = _css()
-    ink = "#1a1208"  # --ink
-    assert "--ink:#1a1208" in css
-    for background in ("#5c94fc", "#9fd4ff", "#6fd06a", "#3a9d3a", "#e39b2a", "#b8741a"):
-        assert _contrast(ink, background) >= 3.0, f"ink ring on {background}"
-    hud_top = _blend("#000000", "#5c94fc", 0.34)
-    assert _contrast("#ffffff", hud_top) >= 3.0, "white ring inside the HUD"
+    ui = _get("/static/arcade-ui.css").text
+    # the shared theme layer maps the legacy --ink onto the cream cabinet ink and
+    # paints the global focus ring in ochre-hi, so the ring is checked on the dark
+    # night scene instead of the retired sky blue.
+    assert "--ink: var(--arc-ink);" in ui
+    assert "--arc-ink: #E6DFD3;" in ui
+    assert "outline: 3px solid var(--arc-ochre-hi) !important;" in ui
+    ring = "#EBC68C"
+    assert "--arc-ochre-hi:#EBC68C" in css
+    for background in ("#141210", "#1B1815", "#2A2118", "#1E1B18", "#3F4F3A", "#273024"):
+        assert _contrast(ring, background) >= 3.0, f"focus ring on {background}"
+    # cream ring on the HUD rail as well
+    assert _contrast("#E6DFD3", "#141210") >= 3.0
 
 
 # --------------------------------------------------- 23 bonus block semantics
@@ -238,42 +251,65 @@ def test_type_size_floor_for_real_text() -> None:
 
 def test_text_contrast_on_real_backgrounds() -> None:
     css = _css()
+    # Kernel Arcade palette: panel #1E1B18, bg #141210, ink #E6DFD3,
+    # ochre #D4A359 / #EBC68C, dim #A69B8C, warm dim #CFC7B8
+    for token in ("--arc-bg:#141210", "--arc-panel:#1E1B18", "--arc-ink:#E6DFD3", "--arc-ochre:#D4A359"):
+        assert token in css, token
 
-    # station label plaque: white on ink plate over the brightest hill / sky
-    label = _rules(css, ".st-label")[0]
-    label_plate = _alpha(label, "12,31,71")
-    for backdrop in ("#6fd06a", "#3a9d3a", "#9fd4ff"):
-        assert _contrast("#ffffff", _blend("#0c1f47", backdrop, label_plate)) >= 4.5
-        assert _contrast("#dce9ff", _blend("#0c1f47", backdrop, label_plate)) >= 4.5
+    # station label plaque: opaque cabinet panel, cream title + dim subtitle
+    label = _theme_rule(css, ".st-label")
+    assert "background:var(--arc-panel)" in label
+    assert _contrast("#E6DFD3", "#1E1B18") >= 4.5
+    assert _contrast("#CFC7B8", "#1E1B18") >= 4.5
+    # visited marker (ochre-hi) stays readable on the panel
+    done = _theme_rule(css, ".st-label .st-done")
+    assert "color:var(--arc-ochre-hi)" in done
+    assert _contrast("#EBC68C", "#1E1B18") >= 4.5
 
-    # h1 plate: white on ink plate wherever the banner can sit
-    h1 = _rules(css, ".banner h1")[0]
-    h1_plate = _alpha(h1, "12,31,71")
-    assert _contrast("#ffffff", _blend("#0c1f47", _sky_at(0.32, css), h1_plate)) >= 4.5
+    # title plate: ochre-hi on the cabinet panel, glowing over the night sky
+    h1 = _theme_rule(css, ".banner h1")
+    assert "background:var(--arc-panel)" in h1
+    assert "color:var(--arc-ochre-hi)" in h1
+    assert _contrast("#EBC68C", "#1E1B18") >= 4.5
 
-    # instruction pill and live-stats pill: white on the navy tints over the sky
-    pill = _rules(css, ".banner p")[0]
+    # instruction pill over the brightest sky stop
+    pill = _theme_rule(css, ".banner p")
     sky = _sky_at(0.32, css)
-    assert _contrast("#ffffff", _blend("#12306e", sky, _alpha(pill, "18,48,110"))) >= 4.5
-    live = _rules(css, ".banner p.live-stats")[0]
-    assert _contrast("#ffffff", _blend("#12306e", sky, _alpha(live, "18,48,110"))) >= 4.5
+    pill_plate = _alpha(pill, "20,18,16")
+    assert _contrast("#CFC7B8", _blend("#141210", sky, pill_plate)) >= 4.5
 
-    # world-number chip on the yellow block (worst case: the lightest yellow plate)
-    chip = _rules(css, ".st-block i")[0]
-    assert _contrast("#ffffff", _blend("#000000", "#ffe04a", _alpha(chip, "0,0,0"))) >= 4.5
+    # live-stats pill: warm dim text on the same dark plate
+    live = _theme_rule(css, ".banner p.live-stats")
+    assert _contrast("#CFC7B8", _blend("#141210", sky, _alpha(live, "20,18,16"))) >= 4.5
 
-    # yellow station glyph is dark on yellow
-    glyph = _rules(css, ".station:nth-of-type(3) .st-block b")[0]
-    assert "color:#5a3400" in glyph
-    assert _contrast("#5a3400", "#fbd000") >= 4.5
+    # world-number chip: cream on its own dark cabinet chip, on any block
+    chip = _theme_rule(css, ".st-block i")
+    assert "background:#141210" in chip
+    assert _contrast("#E6DFD3", "#141210") >= 4.5
 
-    # footer text on its cream pill
-    foot = _rules(css, ".site-foot p")[0]
-    assert _contrast("#1a1208", _blend("#fffaf0", "#e39b2a", _alpha(foot, "255,250,240"))) >= 4.5
+    # yellow / ochre station glyph is dark on ochre
+    glyph = _theme_rule(css, ".station:nth-of-type(3) .st-block b")
+    assert "color:#141210" in glyph
+    assert _contrast("#141210", "#D4A359") >= 4.5
+    # 1-1 terra and 1-2 sage cabinets carry a large cream glyph (>= 3:1)
+    assert _contrast("#F7F2E7", "#B85D43") >= 3.0
+    assert _contrast("#F7F2E7", "#5A6B53") >= 3.0
 
-    # HUD: white labels and the yellow numbers on the darkened top gradient
-    assert _contrast("#ffffff", _blend("#000000", "#5c94fc", 0.34)) >= 4.5
-    assert _contrast("#ffe066", _blend("#000000", "#5c94fc", 0.34)) >= 4.5
+    # "PRESS ENTER" prompt: dark on ochre
+    prompt = _theme_rule(css, ".st-prompt")
+    assert "background:var(--arc-ochre)" in prompt and "color:#141210" in prompt
+    assert _contrast("#141210", "#D4A359") >= 4.5
+
+    # footer text on its dark pill over the ochre cabinet plinth
+    foot = _theme_rule(css, ".site-foot p")
+    assert _contrast("#E6DFD3", _blend("#141210", "#D4A359", _alpha(foot, "20,18,16"))) >= 4.5
+
+    # HUD strip: cream labels, dim words and ochre-hi numbers on the dark rail
+    hud = _theme_rule(css, ".hud")
+    assert "background:linear-gradient(180deg,#1E1B18 0%,#141210 100%)" in hud
+    assert _contrast("#E6DFD3", "#141210") >= 4.5
+    assert _contrast("#EBC68C", "#141210") >= 4.5
+    assert _contrast("#CFC7B8", "#141210") >= 4.5
 
 
 # --------------------------------------------------------- 26 touch targets

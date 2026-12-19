@@ -411,7 +411,7 @@ function renderSkeletons(count = 6) {
 
 function stateBox({ title, body, actions = '', error = false }) {
   return `<div class="state-box${error ? ' state-error' : ''}"${error ? ' role="alert"' : ''}>
-    <p class="state-emoji" aria-hidden="true">${error ? '⚠️' : '🍄'}</p>
+    <p class="state-emoji" aria-hidden="true">${error ? '⚠️' : '🕹️'}</p>
     <h3>${title}</h3>
     <p>${body}</p>
     <div class="state-actions">${actions}</div>

@@ -33,7 +33,14 @@ def _asset(name: str) -> str:
 def test_head_links_favicon_and_theme_colour():
     html = _index()
     assert 'rel="icon" type="image/svg+xml" href="/static/favicon.svg"' in html
-    assert '<meta name="theme-color" content="#5c94fc">' in html
+    assert '<meta name="theme-color" content="#141210">' in html
+
+
+def test_stylesheet_uses_the_kernel_arcade_palette_only():
+    css = _asset("styles.css").lower()
+    for retired in ("#fbd000", "#ffe04a", "#fffaf0", "#5c94fc", "#0c1f47", "#d8c9a8"):
+        assert retired not in css, f"leftover light-theme colour {retired}"
+    assert "#141210" in css and "#1e1b18" in css and "#5c5346" in css
 
 
 def test_spa_deep_links_still_serve_the_shell():
@@ -169,20 +176,48 @@ def test_skip_link_does_not_get_hijacked_by_the_router():
 def test_stylesheet_has_visible_focus_rings_without_outline_none_escape():
     css = _asset("styles.css")
     assert ":focus-visible{" in css
-    assert "outline:3px solid #0c1f47" in css
+    assert "outline:3px solid #EBC68C" in css
     assert ".skip-link:focus,.skip-link:focus-visible{top:12px}" in css
-    assert ".search input[type=search]:focus,.sort select:focus{border-color:#f0b400" in css
+    assert ".search input[type=search]:focus,.sort select:focus{border-color:#D4A359" in css
 
 
 def test_minimum_type_sizes_and_contrast_fixes():
     css = _asset("styles.css")
     for bad in ("font-size:8px", "font-size:9px"):
         assert bad not in css
-    assert ".rating.best{color:#fff;background:#1f6b1a" in css
-    assert ".rating.good{color:#0a6f59" in css
-    assert ".rating.poor{color:#a52a1c" in css
-    assert ".search input[type=search]::placeholder{color:#6b5a3c" in css
-    assert "footer a{color:#4a0d00!important}" in css
+    assert ".rating.best{color:#93B18E;background:#1A2119" in css
+    assert ".rating.good{color:#93B18E" in css
+    assert ".rating.poor{color:#CF7658" in css
+    assert ".search input[type=search]::placeholder{color:#8F8371" in css
+    assert "footer a{color:#D4A359" in css
+
+
+def _luminance(hex_colour: str) -> float:
+    channels = [int(hex_colour.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def _contrast(foreground: str, background: str) -> float:
+    a, b = _luminance(foreground), _luminance(background)
+    high, low = max(a, b), min(a, b)
+    return (high + 0.05) / (low + 0.05)
+
+
+def test_key_text_colours_meet_4_5_to_1_on_their_backgrounds():
+    pairs = [
+        ("#E6DFD3", "#1E1B18"),  # ink on panels
+        ("#E6DFD3", "#141210"),  # ink on the cabinet background
+        ("#A69B8C", "#1E1B18"),  # dim copy on panels
+        ("#D4A359", "#1E1B18"),  # ochre labels/meta on panels
+        ("#17130D", "#D4A359"),  # CTA/filter label on the ochre block
+        ("#93B18E", "#1A2119"),  # sage "best/good" rating
+        ("#CF7658", "#211815"),  # terra "poor" rating
+        ("#C9C1B4", "#151310"),  # option copy on the option well
+        ("#8F8371", "#12100E"),  # placeholder on input wells
+    ]
+    for foreground, background in pairs:
+        assert _contrast(foreground, background) >= 4.5, (foreground, background)
 
 
 def test_skeleton_and_state_styles_exist():

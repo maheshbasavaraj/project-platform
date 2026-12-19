@@ -40,7 +40,14 @@ def contrast(foreground: str, background: str) -> float:
 def test_head_declares_favicon_and_theme_colour():
     html = read(HTML_PATH)
     assert '<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">' in html
-    assert '<meta name="theme-color" content="#5c94fc">' in html
+    assert '<meta name="theme-color" content="#141210">' in html
+
+
+def test_stylesheet_uses_the_kernel_arcade_palette_only():
+    css = read(CSS_PATH).lower()
+    for retired in ("#fbd000", "#ffe04a", "#fffaf0", "#5c94fc", "#0c1f47", "#d8c9a8"):
+        assert retired not in css, f"leftover light-theme colour {retired}"
+    assert "#141210" in css and "#1e1b18" in css and "#5c5346" in css
 
 
 def test_favicon_reference_stays_valid_when_hub_ships_the_asset():
@@ -159,20 +166,21 @@ def test_focus_visible_ring_is_thick_offset_and_high_contrast():
     assert match, "missing :focus-visible ring rule"
     width, colour, offset = int(match.group(1)), match.group(2).lower(), int(match.group(3))
     assert width >= 2 and offset >= 2
-    for background in ("#fffaf0", "#fbd000", "#5c94fc"):
+    for background in ("#1E1B18", "#2A2520", "#12100E"):
         assert contrast(colour, background) >= 3.0, (colour, background)
     assert ".card-link:focus-visible" in css
     # #promptEdit declares outline:none with an id, so the ring needs matching specificity
-    assert "#promptEdit:focus-visible{outline:3px solid #0c1f47;outline-offset:2px}" in css
+    assert "#promptEdit:focus-visible{outline:3px solid #EBC68C;outline-offset:2px}" in css
 
 
-def test_hero_heading_is_ink_on_sky_not_white():
+def test_hero_heading_is_cream_on_dark_without_legacy_shadow():
     css = read(CSS_PATH)
     rules = re.findall(r"(?m)^h1\{([^}]*)\}", css)
     assert rules, "missing h1 rule"
     pixel = [body for body in rules if "Press Start 2P" in body]
     assert pixel, "missing pixel-theme h1 rule"
-    assert "color:#0c1f47" in pixel[0]
+    assert "color:#E6DFD3" in pixel[0]
+    assert "text-shadow:none" in pixel[0]
     assert "#fff;" not in pixel[0]
 
 
@@ -197,12 +205,14 @@ def test_no_text_is_declared_below_12px():
 
 def test_key_text_colours_meet_4_5_to_1_on_their_backgrounds():
     pairs = [
-        ("#0c1f47", "#fffaf0"),  # ink on cream panels
-        ("#0c1f47", "#5c94fc"),  # ink on the darkest sky stop
-        ("#560c00", "#5c94fc"),  # count + footer links on the sky
-        ("#3c2f1c", "#fffaf0"),  # form labels on cream
-        ("#5a3200", "#fbd000"),  # CTA label on the yellow block
-        ("#8a1400", "#fff3ec"),  # error heading on the tinted state box
+        ("#E6DFD3", "#1E1B18"),  # ink on panels
+        ("#E6DFD3", "#141210"),  # ink on the cabinet background
+        ("#A69B8C", "#1E1B18"),  # dim body copy on panels
+        ("#D4A359", "#1E1B18"),  # ochre headings on panels
+        ("#CFC7B8", "#1E1B18"),  # form labels on panels
+        ("#17130D", "#D4A359"),  # CTA label on the ochre button
+        ("#CF7658", "#211815"),  # error heading on the tinted state box
+        ("#8F8371", "#12100E"),  # placeholders on input wells
     ]
     for foreground, background in pairs:
         assert contrast(foreground, background) >= 4.5, (foreground, background)

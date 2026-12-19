@@ -36,7 +36,7 @@ leaderboard's top score). Once per tab session it reveals the hub directly.
 The hub is a playable level: walk with `←`/`→`, jump with `Space`, press `Enter` on a block
 (or tap it) to enter a world.
 
-![Super Learning World hub — Mario-style level select](docs/screenshots/hub.png)
+![Super Learning World hub — arcade world select](docs/screenshots/hub.png)
 
 | Game Forge | Data Structure Design Studio |
 |---|---|

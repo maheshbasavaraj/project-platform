@@ -65,15 +65,15 @@ function progressBadge(scenarioId) {
 /* ---------------- shared bits ---------------- */
 /* difficulty -> colour, so every card reads at a glance */
 const LEVEL_COLOR = {
-  noob: '#34d399',
-  'noob-intermediate': '#6ee7b7',
-  intermediate: '#7dd3fc',
-  'intermediate-advanced': '#a78bfa',
-  advanced: '#fbbf24',
-  expert: '#f87171',
+  noob: '#93B18E',
+  'noob-intermediate': '#B7C7A0',
+  intermediate: '#D4A359',
+  'intermediate-advanced': '#EBC68C',
+  advanced: '#DE8A6B',
+  expert: '#CF7658',
 };
 const LEVEL_ORDER = ['noob', 'noob-intermediate', 'intermediate', 'intermediate-advanced', 'advanced', 'expert'];
-const levelColor = d => LEVEL_COLOR[String(d || '').toLowerCase()] || '#94a3b8';
+const levelColor = d => LEVEL_COLOR[String(d || '').toLowerCase()] || '#A69B8C';
 const levelRank = d => {
   const i = LEVEL_ORDER.indexOf(String(d || '').toLowerCase());
   return i < 0 ? 99 : i;
@@ -698,7 +698,7 @@ function result(id) {
             <b>${percent}%</b>
           </div>
           <p>Your architecture decision score<br>
-            <b>${good} of ${total}</b> decisions rated Good or Best · max ${submission.max_score ?? '—'} pts<br>
+            <b>${good} of ${total}</b> decisions rated Good or Best&nbsp;· max&nbsp;${submission.max_score ?? '—'}&nbsp;pts<br>
             <span class="muted">Best on this device: ${progress.best}% · ${progress.attempts} attempt${progress.attempts === 1 ? '' : 's'}</span></p>
         </div>
         <p class="sr-only" id="resultOutcome" role="status" aria-live="polite"></p>

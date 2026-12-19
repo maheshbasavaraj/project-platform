@@ -356,7 +356,11 @@ def test_arcade_title_meta_fonts_and_theme_color():
     for world in ("Game Forge", "DSDS", "SWE Quiz", "Kernel Arcade"):
         assert world in html.split('<meta name="description"', 1)[1].split(">", 1)[0]
     assert '<meta name="theme-color" content="#141210">' in html
-    assert html.count("fonts.googleapis.com/css2") == 1
-    fonts = html.split("fonts.googleapis.com/css2", 1)[1].split('"', 1)[0]
-    for family in ("Press+Start+2P", "VT323", "Fredoka", "Outfit", "JetBrains+Mono"):
-        assert family in fonts, family
+    # fonts are self-hosted (item 12): one shared stylesheet, no Google Fonts request
+    assert "fonts.googleapis.com" not in html and "fonts.gstatic.com" not in html
+    assert '<link rel="stylesheet" href="/static/fonts.css">' in html
+    css = client.get("/static/fonts.css").text
+    for family in ("Press Start 2P", "VT323", "Fredoka", "Outfit", "JetBrains Mono"):
+        assert f"font-family: '{family}'" in css, family
+    for slug in ("press-start-2p", "vt323", "fredoka", "outfit", "jetbrains-mono"):
+        assert f"url('/static/fonts/{slug}.woff2')" in css, slug

@@ -9,11 +9,11 @@
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/favicon.svg">
 <link rel="manifest" href="/static/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/static/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/fonts.css">
 <link rel="stylesheet" href="/static/styles.css">
 <link rel="stylesheet" href="/static/arcade-front.css">
+<link rel="stylesheet" href="/static/arcade-ui.css">
 <script src="/static/arcade-front.js"></script>
 </head>
 <body>
@@ -165,25 +165,25 @@
     <!-- the hero -->
     <div class="hero" id="hero" aria-hidden="true">
       <svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-        <rect x="4" y="1" width="8" height="1" fill="#e52521"/>
-        <rect x="3" y="2" width="10" height="1" fill="#e52521"/>
-        <rect x="2" y="3" width="12" height="1" fill="#e52521"/>
-        <rect x="10" y="4" width="4" height="1" fill="#e52521"/>
-        <rect x="4" y="4" width="6" height="1" fill="#fbd3a3"/>
-        <rect x="4" y="5" width="6" height="3" fill="#fbd3a3"/>
-        <rect x="8" y="5" width="1" height="2" fill="#2b1b0e"/>
-        <rect x="4" y="7" width="7" height="1" fill="#5a2d0c"/>
-        <rect x="3" y="8" width="10" height="1" fill="#e52521"/>
-        <rect x="4" y="9" width="8" height="2" fill="#e52521"/>
-        <rect x="5" y="10" width="6" height="3" fill="#2c5fbf"/>
-        <rect x="6" y="11" width="1" height="1" fill="#fbd000"/>
-        <rect x="9" y="11" width="1" height="1" fill="#fbd000"/>
-        <rect x="3" y="9" width="2" height="2" fill="#fbd3a3"/>
-        <rect x="11" y="9" width="2" height="2" fill="#fbd3a3"/>
-        <rect x="4" y="13" width="3" height="1" fill="#2c5fbf"/>
-        <rect x="9" y="13" width="3" height="1" fill="#2c5fbf"/>
-        <rect x="3" y="14" width="4" height="2" fill="#5a2d0c"/>
-        <rect x="9" y="14" width="4" height="2" fill="#5a2d0c"/>
+        <rect x="4" y="1" width="8" height="1" fill="#CF7658"/>
+        <rect x="3" y="2" width="10" height="1" fill="#CF7658"/>
+        <rect x="2" y="3" width="12" height="1" fill="#CF7658"/>
+        <rect x="10" y="4" width="4" height="1" fill="#CF7658"/>
+        <rect x="4" y="4" width="6" height="1" fill="#F7F2E7"/>
+        <rect x="4" y="5" width="6" height="3" fill="#F7F2E7"/>
+        <rect x="8" y="5" width="1" height="2" fill="#141210"/>
+        <rect x="4" y="7" width="7" height="1" fill="#5A3D1C"/>
+        <rect x="3" y="8" width="10" height="1" fill="#D4A359"/>
+        <rect x="4" y="9" width="8" height="2" fill="#D4A359"/>
+        <rect x="5" y="10" width="6" height="3" fill="#B85D43"/>
+        <rect x="6" y="11" width="1" height="1" fill="#F7F2E7"/>
+        <rect x="9" y="11" width="1" height="1" fill="#F7F2E7"/>
+        <rect x="3" y="9" width="2" height="2" fill="#F7F2E7"/>
+        <rect x="11" y="9" width="2" height="2" fill="#F7F2E7"/>
+        <rect x="4" y="13" width="3" height="1" fill="#B85D43"/>
+        <rect x="9" y="13" width="3" height="1" fill="#B85D43"/>
+        <rect x="3" y="14" width="4" height="2" fill="#5A3D1C"/>
+        <rect x="9" y="14" width="4" height="2" fill="#5A3D1C"/>
       </svg>
     </div>
   </div>

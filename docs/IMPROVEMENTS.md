@@ -179,7 +179,8 @@ Rules for agents:
   - `99` / `100` — `PLATFORM_LOG_JSON=1` JSON logs, `GET /api/stats`.
 - **Kernel Arcade (new, not a backlog number):** `docs/KERNEL_ARCADE_INTEGRATION.md`; 9 OS modes graded server-side in Python; mounted at `/kernel-arcade/`; 27 Node-captured golden vectors + 186 module tests.
 - **Partial / open:**
-  - `11` design tokens, `12` self-host fonts, `15` transitions, `16` full responsive audit, `17` night theme, `18` print CSS, `19` shared toast — not started.
+  - `11` design tokens, `12` self-host fonts, `17` night theme — done in Wave 5 (shared `--arc-*` tokens, self-hosted woff2 fonts, dark cabinet palette everywhere).
+  - `15` transitions, `16` full responsive audit, `18` print CSS, `19` shared toast — not started.
   - `63` explain-the-wrong path, `64` deep-dive expander, `65` class mode, `66` XP/streaks, `67` PWA offline, `68` i18n, `69` local analytics — not started.
   - `90` CSP nonce / move hub inline script to `hub.js` — not started.
   - `93` E2E smoke — script written, Playwright browsers not installed, never executed.
@@ -196,6 +197,11 @@ Rules for agents:
   - **DSDS demo-after-choice**: answering a question switches `body.is-demo` and renders only the structure visualizer (large, centred, auto-playing `inst.play(spec, key)` for the chosen option) plus a compact caption (score dots, verdict, why, best answer when wrong) and Continue.
   - **DSDS uncluttered** to a calm, Brilliant-like layout: warm off-white canvas, one accent, options first (`.42fr/.58fr` desktop, single column ≤940px with story folded into `<details>`), slim play header, redesigned report; a11y contracts kept (contrast computed in tests, focus rings, 44px targets, radiogroup, live regions, reduced motion).
   - **DSDS copy** rewritten in plain English across all 6 cases (48 decisions): jargon removed or glossed, prompts ≤ 25 words, options ≤ 22 words; ids/keys/scores/viz metadata unchanged.
+- **Wave 5 (landed)** — one Kernel Arcade cabinet UI across the whole app, and a faster clutter-free DSDS demo:
+  - **Shared theme layer** `platform_app/static/arcade-ui.css` (`--arc-*` tokens, Press Start 2P + VT323, 0 radius) linked last by the hub, Game Forge and SWE Quiz; hub stage becomes a dark night world (stars, re-lit clouds/hills, brick plinth, dark HUD), GF/SQ stylesheets rewritten from the sky/cream Mario palette, manifest `theme_color`/`background_color` `#141210`.
+  - **DSDS theme layer** `dsds/dsds/web/static/arcade-theme.css` loaded after the original sheet; `viz.css` re-tuned from the light-blue palette to cabinet/ochre tokens; `theme-color #141210`; all shipped text ≥ 12px; contrast pairs checked in tests.
+  - **DSDS demo speed + clarity**: visualizer timings shortened and demo runs at `speed 0.62` (inline 0.85); demo shows "You chose: …", a large live narration line synced to the visualizer, a plain-English closing sentence ("Done — the stack now holds 6 items."), "Key idea:" label, and a ↻ Watch again button.
+  - **Tests**: suite at **557 passed**; a11y tests assert the new palettes (and a11y `_css()` now also scans the DSDS theme layer); `ruff` clean; `node --check` clean; live browser checks at 1280 and 360 show no horizontal overflow on any page.
 
 ## Verification commands
 
