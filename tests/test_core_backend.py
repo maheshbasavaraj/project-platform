@@ -126,10 +126,10 @@ def test_health_reports_each_module_status_and_version(client):
     body = response.json()
     assert body["status"] in {"ok", "degraded"}
     assert body["service"] == "learning-platform"
-    assert body["modules"] == ["game-forge", "dsds", "swe-quiz"]
+    assert body["modules"] == ["game-forge", "dsds", "swe-quiz", "kernel-arcade"]
     assert body["version"]
     statuses = body["module_status"]
-    assert set(statuses) == {"game-forge", "dsds", "swe-quiz"}
+    assert set(statuses) == {"game-forge", "dsds", "swe-quiz", "kernel-arcade"}
     for entry in statuses.values():
         assert entry["status"] in {"ok", "error"}
         assert entry["version"] and entry["version"] != "unknown"

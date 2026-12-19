@@ -1,0 +1,31 @@
+/* KERNEL ARCADE — arcade skin for the game screens (loaded after style.css) */
+html,body{background:var(--bg)!important;color:var(--cream)}
+body{font-family:VT323,monospace;font-size:20px;background-image:linear-gradient(var(--bg),var(--bg))!important}
+.panel{background:var(--panel)!important;border:3px solid var(--line)!important;box-shadow:5px 5px 0 var(--shadow)!important}
+button,.hint,.submit-btn{border:3px solid var(--shadow)!important;box-shadow:3px 3px 0 var(--shadow)!important;
+  background:var(--ochre)!important;color:#141210!important;font-family:"Press Start 2P",monospace!important;font-size:11px!important;line-height:1.5}
+button:active{transform:translate(3px,3px);box-shadow:none!important}
+button:hover{filter:brightness(1.08)}
+input,select{background:var(--bg)!important;border:3px solid var(--line)!important;color:var(--cream)!important;font:20px VT323,monospace!important}
+h1,h2,h3,.brand,.eyebrow,.section-title,.stat,.stat strong{font-family:"Press Start 2P",monospace!important}
+.welcome h1{font-size:clamp(28px,7vw,52px)!important;text-shadow:4px 4px 0 var(--terra)!important;color:var(--cream)!important}
+.brand{font-size:14px!important;line-height:1.6}.brand small{font-family:VT323!important;font-size:18px!important;color:var(--ochre)}
+.stat{font-size:9px!important}.stat strong{font-size:15px!important}
+.section-title{font-size:10px!important;line-height:1.6}
+.notice{font-size:22px!important;color:var(--ochre)!important}
+p,li,td,th,label,small{font-family:VT323,monospace}
+td,th,li,p{font-size:19px}
+.kbd{font-family:"Press Start 2P"!important;font-size:9px!important}
+.mute-btn{padding:10px 12px!important}
+.home-btn{font-family:"Press Start 2P"!important;font-size:10px!important}
+/* embedded in the arcade cabinet: the cabinet owns login, leaderboard, XP and navigation */
+body.embed #welcome,body.embed #leaderboard-panel,body.embed .ach-shelf,body.embed #about-btn,body.embed #xp-display{display:none!important}
+body.embed main{padding-top:14px;max-width:1100px}
+
+/* hints: floating penalty + clearer hole states */
+.hint-pop{position:absolute;z-index:80;font:11px "Press Start 2P",monospace;color:var(--terra);pointer-events:none;animation:hintpop 1.1s ease-out forwards}
+@keyframes hintpop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.hole-bar.toosmall{opacity:.45;cursor:not-allowed}
+.hole-bar.pickable{cursor:pointer}
+.hole-bar.pickable:hover{border-color:var(--ochre)!important;box-shadow:3px 3px 0 var(--shadow)}
+.hole-bar.selected{border:3px solid var(--terra)!important;box-shadow:4px 4px 0 var(--terra)!important}

@@ -133,13 +133,14 @@ def check_compilation() -> None:
 def check_routes(client: TestClient) -> None:
     health = client.get("/api/health")
     check("platform health", health.status_code == 200)
-    check("three modules", health.json()["modules"] == ["game-forge", "dsds", "swe-quiz"])
+    check("four modules", health.json()["modules"] == ["game-forge", "dsds", "swe-quiz", "kernel-arcade"])
 
     for path, marker in [
         ("/", "Learning Platform"),
         ("/game-forge/", "Game Forge"),
         ("/dsds/", "Data Structure Design Studio"),
         ("/swe-quiz/", "SWE Quiz"),
+        ("/kernel-arcade/", "KERNEL"),
     ]:
         response = client.get(path)
         check(f"page {path}", response.status_code == 200)
@@ -151,11 +152,16 @@ def check_routes(client: TestClient) -> None:
     check("DSDS static mount", client.get("/dsds/static/app.js").status_code == 200)
     check("SWE Quiz health", client.get("/swe-quiz/api/health").json()["service"] == "swe-quiz")
     check("SWE Quiz static mount", client.get("/swe-quiz/static/app.js").status_code == 200)
+    check("Kernel Arcade health", client.get("/kernel-arcade/api/health").json()["status"] == "ok")
+    check("Kernel Arcade static mount", client.get("/kernel-arcade/app.js").status_code == 200)
 
 
 def check_api_shapes(client: TestClient) -> None:
     modules = client.get("/api/modules").json()
-    check("modules API shape", [m["id"] for m in modules["modules"]] == ["game-forge", "dsds", "swe-quiz"])
+    check(
+        "modules API shape",
+        [m["id"] for m in modules["modules"]] == ["game-forge", "dsds", "swe-quiz", "kernel-arcade"],
+    )
     check("modules API urls", all(m["url"].startswith("/") for m in modules["modules"]))
 
     ready = client.get("/api/ready")

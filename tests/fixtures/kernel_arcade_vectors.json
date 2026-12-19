@@ -1,0 +1,4139 @@
+[
+  {
+    "mode": "scheduler",
+    "algorithm": "fcfs",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwcm9jZXNzZXMiOlt7ImlkIjoiUDMiLCJhcnJpdmFsIjo2LCJidXJzdCI6OCwicHJpb3JpdHkiOjR9LHsiaWQiOiJQNiIsImFycml2YWwiOjEsImJ1cnN0IjozLCJwcmlvcml0eSI6NX0seyJpZCI6IlAxIiwiYXJyaXZhbCI6MCwiYnVyc3QiOjUsInByaW9yaXR5IjoxfSx7ImlkIjoiUDIiLCJhcnJpdmFsIjo3LCJidXJzdCI6OCwicHJpb3JpdHkiOjF9LHsiaWQiOiJQNSIsImFycml2YWwiOjMsImJ1cnN0Ijo4LCJwcmlvcml0eSI6NX0seyJpZCI6IlA0IiwiYXJyaXZhbCI6NiwiYnVyc3QiOjUsInByaW9yaXR5Ijo0fV0sImFsZ29yaXRobSI6ImZjZnMiLCJsZXZlbCI6MSwibW9kZSI6InNjaGVkdWxlciIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1Mzk1NX0.2_IJRVIXdqyZOn_DfRb77ZGoRz_4KAF9DLwhEN3eEvU",
+    "session_payload": {
+      "processes": [
+        {
+          "id": "P3",
+          "arrival": 6,
+          "burst": 8,
+          "priority": 4
+        },
+        {
+          "id": "P6",
+          "arrival": 1,
+          "burst": 3,
+          "priority": 5
+        },
+        {
+          "id": "P1",
+          "arrival": 0,
+          "burst": 5,
+          "priority": 1
+        },
+        {
+          "id": "P2",
+          "arrival": 7,
+          "burst": 8,
+          "priority": 1
+        },
+        {
+          "id": "P5",
+          "arrival": 3,
+          "burst": 8,
+          "priority": 5
+        },
+        {
+          "id": "P4",
+          "arrival": 6,
+          "burst": 5,
+          "priority": 4
+        }
+      ],
+      "algorithm": "fcfs",
+      "level": 1,
+      "mode": "scheduler"
+    },
+    "actions": [
+      "P1",
+      "P6",
+      "P3",
+      "P3",
+      "P2",
+      "P2"
+    ],
+    "elapsed": 45000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 225,
+      "correct": 4,
+      "total": 6,
+      "elapsed": 45000,
+      "at": 1797692853997,
+      "algorithm": "fcfs",
+      "level": 1,
+      "mode": "scheduler",
+      "expected": [
+        {
+          "id": "P1",
+          "burst": 5,
+          "arrival": 0
+        },
+        {
+          "id": "P6",
+          "burst": 3,
+          "arrival": 1
+        },
+        {
+          "id": "P5",
+          "burst": 8,
+          "arrival": 3
+        },
+        {
+          "id": "P3",
+          "burst": 8,
+          "arrival": 6
+        },
+        {
+          "id": "P4",
+          "burst": 5,
+          "arrival": 6
+        },
+        {
+          "id": "P2",
+          "burst": 8,
+          "arrival": 7
+        }
+      ],
+      "bestStreak": 2,
+      "hintsUsed": 1,
+      "hintPenalty": 75
+    }
+  },
+  {
+    "mode": "scheduler",
+    "algorithm": "sjf",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwcm9jZXNzZXMiOlt7ImlkIjoiUDQiLCJhcnJpdmFsIjozLCJidXJzdCI6MywicHJpb3JpdHkiOjF9LHsiaWQiOiJQMSIsImFycml2YWwiOjAsImJ1cnN0IjoxMCwicHJpb3JpdHkiOjF9LHsiaWQiOiJQNSIsImFycml2YWwiOjMsImJ1cnN0Ijo3LCJwcmlvcml0eSI6MX0seyJpZCI6IlAzIiwiYXJyaXZhbCI6NiwiYnVyc3QiOjEsInByaW9yaXR5IjoyfSx7ImlkIjoiUDYiLCJhcnJpdmFsIjo0LCJidXJzdCI6MTAsInByaW9yaXR5IjoxfSx7ImlkIjoiUDIiLCJhcnJpdmFsIjo0LCJidXJzdCI6MiwicHJpb3JpdHkiOjJ9XSwiYWxnb3JpdGhtIjoic2pmIiwibGV2ZWwiOjEsIm1vZGUiOiJzY2hlZHVsZXIiLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTQwNDR9.keOZS4oWitWpSeqkbrdjM0ghaWGci5t1lhr2pTAliAU",
+    "session_payload": {
+      "processes": [
+        {
+          "id": "P4",
+          "arrival": 3,
+          "burst": 3,
+          "priority": 1
+        },
+        {
+          "id": "P1",
+          "arrival": 0,
+          "burst": 10,
+          "priority": 1
+        },
+        {
+          "id": "P5",
+          "arrival": 3,
+          "burst": 7,
+          "priority": 1
+        },
+        {
+          "id": "P3",
+          "arrival": 6,
+          "burst": 1,
+          "priority": 2
+        },
+        {
+          "id": "P6",
+          "arrival": 4,
+          "burst": 10,
+          "priority": 1
+        },
+        {
+          "id": "P2",
+          "arrival": 4,
+          "burst": 2,
+          "priority": 2
+        }
+      ],
+      "algorithm": "sjf",
+      "level": 1,
+      "mode": "scheduler"
+    },
+    "actions": [
+      "P1",
+      "P3",
+      "P2",
+      "P4",
+      "P6",
+      "P1"
+    ],
+    "elapsed": 47000,
+    "hints": 0,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 400,
+      "correct": 4,
+      "total": 6,
+      "elapsed": 47000,
+      "at": 1797692854094,
+      "algorithm": "sjf",
+      "level": 1,
+      "mode": "scheduler",
+      "expected": [
+        {
+          "id": "P1",
+          "burst": 10,
+          "arrival": 0
+        },
+        {
+          "id": "P3",
+          "burst": 1,
+          "arrival": 6
+        },
+        {
+          "id": "P2",
+          "burst": 2,
+          "arrival": 4
+        },
+        {
+          "id": "P4",
+          "burst": 3,
+          "arrival": 3
+        },
+        {
+          "id": "P5",
+          "burst": 7,
+          "arrival": 3
+        },
+        {
+          "id": "P6",
+          "burst": 10,
+          "arrival": 4
+        }
+      ],
+      "bestStreak": 4,
+      "hintsUsed": 0,
+      "hintPenalty": 0
+    }
+  },
+  {
+    "mode": "scheduler",
+    "algorithm": "rr",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwcm9jZXNzZXMiOlt7ImlkIjoiUDQiLCJhcnJpdmFsIjo2LCJidXJzdCI6NSwicHJpb3JpdHkiOjJ9LHsiaWQiOiJQMiIsImFycml2YWwiOjQsImJ1cnN0Ijo4LCJwcmlvcml0eSI6M30seyJpZCI6IlAzIiwiYXJyaXZhbCI6MywiYnVyc3QiOjMsInByaW9yaXR5IjozfSx7ImlkIjoiUDYiLCJhcnJpdmFsIjoyLCJidXJzdCI6NCwicHJpb3JpdHkiOjN9LHsiaWQiOiJQNSIsImFycml2YWwiOjIsImJ1cnN0Ijo1LCJwcmlvcml0eSI6NX0seyJpZCI6IlAxIiwiYXJyaXZhbCI6MCwiYnVyc3QiOjYsInByaW9yaXR5IjozfV0sImFsZ29yaXRobSI6InJyIiwibGV2ZWwiOjEsIm1vZGUiOiJzY2hlZHVsZXIiLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTQxNTR9.w8BAtHTvF4jI_CZyeqwHJ6xq0zhJKvn4VkkLxXoKiS8",
+    "session_payload": {
+      "processes": [
+        {
+          "id": "P4",
+          "arrival": 6,
+          "burst": 5,
+          "priority": 2
+        },
+        {
+          "id": "P2",
+          "arrival": 4,
+          "burst": 8,
+          "priority": 3
+        },
+        {
+          "id": "P3",
+          "arrival": 3,
+          "burst": 3,
+          "priority": 3
+        },
+        {
+          "id": "P6",
+          "arrival": 2,
+          "burst": 4,
+          "priority": 3
+        },
+        {
+          "id": "P5",
+          "arrival": 2,
+          "burst": 5,
+          "priority": 5
+        },
+        {
+          "id": "P1",
+          "arrival": 0,
+          "burst": 6,
+          "priority": 3
+        }
+      ],
+      "algorithm": "rr",
+      "level": 1,
+      "mode": "scheduler"
+    },
+    "actions": [
+      "P1",
+      "P3",
+      "P5",
+      "P5",
+      "P1",
+      "P4",
+      "P2",
+      "P6",
+      "P4",
+      "P2",
+      "P2-x",
+      "P2"
+    ],
+    "elapsed": 42000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 650,
+      "correct": 8,
+      "total": 12,
+      "elapsed": 42000,
+      "at": 1797692854208,
+      "algorithm": "rr",
+      "level": 1,
+      "mode": "scheduler",
+      "expected": [
+        {
+          "id": "P1",
+          "burst": 3,
+          "arrival": 0,
+          "preempted": true
+        },
+        {
+          "id": "P3",
+          "burst": 3,
+          "arrival": 3,
+          "preempted": false
+        },
+        {
+          "id": "P6",
+          "burst": 3,
+          "arrival": 2,
+          "preempted": true
+        },
+        {
+          "id": "P5",
+          "burst": 3,
+          "arrival": 2,
+          "preempted": true
+        },
+        {
+          "id": "P1",
+          "burst": 3,
+          "arrival": 0,
+          "preempted": false
+        },
+        {
+          "id": "P4",
+          "burst": 3,
+          "arrival": 6,
+          "preempted": true
+        },
+        {
+          "id": "P2",
+          "burst": 3,
+          "arrival": 4,
+          "preempted": true
+        },
+        {
+          "id": "P6",
+          "burst": 1,
+          "arrival": 2,
+          "preempted": false
+        },
+        {
+          "id": "P5",
+          "burst": 2,
+          "arrival": 2,
+          "preempted": false
+        },
+        {
+          "id": "P4",
+          "burst": 2,
+          "arrival": 6,
+          "preempted": false
+        },
+        {
+          "id": "P2",
+          "burst": 3,
+          "arrival": 4,
+          "preempted": true
+        },
+        {
+          "id": "P2",
+          "burst": 2,
+          "arrival": 4,
+          "preempted": false
+        }
+      ],
+      "bestStreak": 5,
+      "hintsUsed": 1,
+      "hintPenalty": 75
+    }
+  },
+  {
+    "mode": "scheduler",
+    "algorithm": "priority",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwcm9jZXNzZXMiOlt7ImlkIjoiUDYiLCJhcnJpdmFsIjo0LCJidXJzdCI6NCwicHJpb3JpdHkiOjV9LHsiaWQiOiJQMiIsImFycml2YWwiOjIsImJ1cnN0IjoyLCJwcmlvcml0eSI6Mn0seyJpZCI6IlAzIiwiYXJyaXZhbCI6NywiYnVyc3QiOjgsInByaW9yaXR5IjoxfSx7ImlkIjoiUDUiLCJhcnJpdmFsIjowLCJidXJzdCI6NiwicHJpb3JpdHkiOjR9LHsiaWQiOiJQMSIsImFycml2YWwiOjAsImJ1cnN0IjoyLCJwcmlvcml0eSI6NH0seyJpZCI6IlA0IiwiYXJyaXZhbCI6NywiYnVyc3QiOjUsInByaW9yaXR5IjozfV0sImFsZ29yaXRobSI6InByaW9yaXR5IiwibGV2ZWwiOjEsIm1vZGUiOiJzY2hlZHVsZXIiLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTQyNjF9.KWF2Z-T8PutIVzL-QeQPzBuo9AfjD5Ox4d8ff0Va1fA",
+    "session_payload": {
+      "processes": [
+        {
+          "id": "P6",
+          "arrival": 4,
+          "burst": 4,
+          "priority": 5
+        },
+        {
+          "id": "P2",
+          "arrival": 2,
+          "burst": 2,
+          "priority": 2
+        },
+        {
+          "id": "P3",
+          "arrival": 7,
+          "burst": 8,
+          "priority": 1
+        },
+        {
+          "id": "P5",
+          "arrival": 0,
+          "burst": 6,
+          "priority": 4
+        },
+        {
+          "id": "P1",
+          "arrival": 0,
+          "burst": 2,
+          "priority": 4
+        },
+        {
+          "id": "P4",
+          "arrival": 7,
+          "burst": 5,
+          "priority": 3
+        }
+      ],
+      "algorithm": "priority",
+      "level": 1,
+      "mode": "scheduler"
+    },
+    "actions": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P4",
+      "P6"
+    ],
+    "elapsed": 40000,
+    "hints": 2,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 150,
+      "correct": 4,
+      "total": 6,
+      "elapsed": 40000,
+      "at": 1797692854313,
+      "algorithm": "priority",
+      "level": 1,
+      "mode": "scheduler",
+      "expected": [
+        {
+          "id": "P1",
+          "burst": 2,
+          "arrival": 0,
+          "priority": 4
+        },
+        {
+          "id": "P2",
+          "burst": 2,
+          "arrival": 2,
+          "priority": 2
+        },
+        {
+          "id": "P5",
+          "burst": 6,
+          "arrival": 0,
+          "priority": 4
+        },
+        {
+          "id": "P3",
+          "burst": 8,
+          "arrival": 7,
+          "priority": 1
+        },
+        {
+          "id": "P4",
+          "burst": 5,
+          "arrival": 7,
+          "priority": 3
+        },
+        {
+          "id": "P6",
+          "burst": 4,
+          "arrival": 4,
+          "priority": 5
+        }
+      ],
+      "bestStreak": 2,
+      "hintsUsed": 2,
+      "hintPenalty": 150
+    }
+  },
+  {
+    "mode": "memory",
+    "algorithm": "fifo",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJyZWZTdHJpbmciOlsyLDcsNiw3LDcsNiwyLDcsNCwxLDIsMywyLDMsMyw1LDcsNiw3LDddLCJmcmFtZXMiOjQsImFsZ29yaXRobSI6ImZpZm8iLCJsZXZlbCI6MSwibW9kZSI6Im1lbW9yeSIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NDM3NH0.WxoamnI7ORrMYYZ6ySdiTdnQqqRdsrJ34Ws6UxjER7c",
+    "session_payload": {
+      "refString": [
+        2,
+        7,
+        6,
+        7,
+        7,
+        6,
+        2,
+        7,
+        4,
+        1,
+        2,
+        3,
+        2,
+        3,
+        3,
+        5,
+        7,
+        6,
+        7,
+        7
+      ],
+      "frames": 4,
+      "algorithm": "fifo",
+      "level": 1,
+      "mode": "memory"
+    },
+    "actions": [
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 2
+      },
+      {
+        "hit": false,
+        "victim": 7
+      },
+      {
+        "hit": false,
+        "victim": 6
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 4
+      },
+      {
+        "hit": false,
+        "victim": 1
+      },
+      {
+        "hit": false,
+        "victim": 2
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      }
+    ],
+    "elapsed": 40000,
+    "hints": 0,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 1300,
+      "correct": 20,
+      "total": 20,
+      "elapsed": 40000,
+      "at": 1797692854440,
+      "algorithm": "fifo",
+      "level": 1,
+      "mode": "memory",
+      "totalFaults": 10,
+      "expected": {
+        "steps": [
+          {
+            "page": 2,
+            "memory": [
+              2
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 1
+          },
+          {
+            "page": 7,
+            "memory": [
+              2,
+              7
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 6,
+            "memory": [
+              2,
+              7,
+              6
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              2,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              2,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 6,
+            "memory": [
+              2,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 2,
+            "memory": [
+              2,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              2,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 4,
+            "memory": [
+              2,
+              7,
+              6,
+              4
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 1,
+            "memory": [
+              1,
+              7,
+              6,
+              4
+            ],
+            "hit": false,
+            "victim": 2,
+            "faultCount": 5
+          },
+          {
+            "page": 2,
+            "memory": [
+              1,
+              2,
+              6,
+              4
+            ],
+            "hit": false,
+            "victim": 7,
+            "faultCount": 6
+          },
+          {
+            "page": 3,
+            "memory": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "hit": false,
+            "victim": 6,
+            "faultCount": 7
+          },
+          {
+            "page": 2,
+            "memory": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 7
+          },
+          {
+            "page": 3,
+            "memory": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 7
+          },
+          {
+            "page": 3,
+            "memory": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 7
+          },
+          {
+            "page": 5,
+            "memory": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "hit": false,
+            "victim": 4,
+            "faultCount": 8
+          },
+          {
+            "page": 7,
+            "memory": [
+              7,
+              2,
+              3,
+              5
+            ],
+            "hit": false,
+            "victim": 1,
+            "faultCount": 9
+          },
+          {
+            "page": 6,
+            "memory": [
+              7,
+              6,
+              3,
+              5
+            ],
+            "hit": false,
+            "victim": 2,
+            "faultCount": 10
+          },
+          {
+            "page": 7,
+            "memory": [
+              7,
+              6,
+              3,
+              5
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 10
+          },
+          {
+            "page": 7,
+            "memory": [
+              7,
+              6,
+              3,
+              5
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 10
+          }
+        ],
+        "totalFaults": 10,
+        "algorithm": "FIFO"
+      },
+      "hintsUsed": 0,
+      "hintPenalty": 0
+    }
+  },
+  {
+    "mode": "memory",
+    "algorithm": "lru",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJyZWZTdHJpbmciOls1LDcsNyw3LDYsNyw2LDcsNyw3LDEsMiw2LDUsNSw0LDMsNiw1LDRdLCJmcmFtZXMiOjQsImFsZ29yaXRobSI6ImxydSIsImxldmVsIjoxLCJtb2RlIjoibWVtb3J5IiwiY3JlYXRlZEF0IjoxNzk3NjkyODU0NTE0fQ.zuirJh4ezzAfGjSZxYA1Eo32rVevHJ1SjE3f7RAH1Jw",
+    "session_payload": {
+      "refString": [
+        5,
+        7,
+        7,
+        7,
+        6,
+        7,
+        6,
+        7,
+        7,
+        7,
+        1,
+        2,
+        6,
+        5,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4
+      ],
+      "frames": 4,
+      "algorithm": "lru",
+      "level": 1,
+      "mode": "memory"
+    },
+    "actions": [
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 5
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 5
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 5
+      },
+      {
+        "hit": false,
+        "victim": 2
+      },
+      {
+        "hit": false,
+        "victim": 7
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 2
+      },
+      {
+        "hit": false,
+        "victim": 3
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      }
+    ],
+    "elapsed": 43500,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 470,
+      "correct": 14,
+      "total": 20,
+      "elapsed": 43500,
+      "at": 1797692854561,
+      "algorithm": "lru",
+      "level": 1,
+      "mode": "memory",
+      "totalFaults": 8,
+      "expected": {
+        "steps": [
+          {
+            "page": 5,
+            "memory": [
+              5
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 1
+          },
+          {
+            "page": 7,
+            "memory": [
+              5,
+              7
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 7,
+            "memory": [
+              5,
+              7
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 7,
+            "memory": [
+              5,
+              7
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 6,
+            "memory": [
+              5,
+              7,
+              6
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              5,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 6,
+            "memory": [
+              5,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              5,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              5,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              5,
+              7,
+              6
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 1,
+            "memory": [
+              5,
+              7,
+              6,
+              1
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 2,
+            "memory": [
+              2,
+              7,
+              6,
+              1
+            ],
+            "hit": false,
+            "victim": 5,
+            "faultCount": 5
+          },
+          {
+            "page": 6,
+            "memory": [
+              2,
+              7,
+              6,
+              1
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 5
+          },
+          {
+            "page": 5,
+            "memory": [
+              2,
+              5,
+              6,
+              1
+            ],
+            "hit": false,
+            "victim": 7,
+            "faultCount": 6
+          },
+          {
+            "page": 5,
+            "memory": [
+              2,
+              5,
+              6,
+              1
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 6
+          },
+          {
+            "page": 4,
+            "memory": [
+              2,
+              5,
+              6,
+              4
+            ],
+            "hit": false,
+            "victim": 1,
+            "faultCount": 7
+          },
+          {
+            "page": 3,
+            "memory": [
+              3,
+              5,
+              6,
+              4
+            ],
+            "hit": false,
+            "victim": 2,
+            "faultCount": 8
+          },
+          {
+            "page": 6,
+            "memory": [
+              3,
+              5,
+              6,
+              4
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 8
+          },
+          {
+            "page": 5,
+            "memory": [
+              3,
+              5,
+              6,
+              4
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 8
+          },
+          {
+            "page": 4,
+            "memory": [
+              3,
+              5,
+              6,
+              4
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 8
+          }
+        ],
+        "totalFaults": 8,
+        "algorithm": "LRU"
+      },
+      "hintsUsed": 1,
+      "hintPenalty": 50
+    }
+  },
+  {
+    "mode": "memory",
+    "algorithm": "optimal",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJyZWZTdHJpbmciOls2LDUsNSw2LDcsNyw3LDYsNyw2LDEsMSwxLDEsMSwxLDEsMiw2LDddLCJmcmFtZXMiOjQsImFsZ29yaXRobSI6Im9wdGltYWwiLCJsZXZlbCI6MSwibW9kZSI6Im1lbW9yeSIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NDYxN30.gVStbm6_LvHnES9eKbV1xHJwRNVemFsRvCXacpaIRsI",
+    "session_payload": {
+      "refString": [
+        6,
+        5,
+        5,
+        6,
+        7,
+        7,
+        7,
+        6,
+        7,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        6,
+        7
+      ],
+      "frames": 4,
+      "algorithm": "optimal",
+      "level": 1,
+      "mode": "memory"
+    },
+    "actions": [
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 6
+      },
+      {
+        "hit": false,
+        "victim": 6
+      },
+      {
+        "hit": false,
+        "victim": 6
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 6
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 6
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 6
+      },
+      {
+        "hit": false,
+        "victim": 1
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      }
+    ],
+    "elapsed": 43500,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 470,
+      "correct": 14,
+      "total": 20,
+      "elapsed": 43500,
+      "at": 1797692854696,
+      "algorithm": "optimal",
+      "level": 1,
+      "mode": "memory",
+      "totalFaults": 5,
+      "expected": {
+        "steps": [
+          {
+            "page": 6,
+            "memory": [
+              6
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 1
+          },
+          {
+            "page": 5,
+            "memory": [
+              6,
+              5
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 5,
+            "memory": [
+              6,
+              5
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 6,
+            "memory": [
+              6,
+              5
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 7,
+            "memory": [
+              6,
+              5,
+              7
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              6,
+              5,
+              7
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              6,
+              5,
+              7
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 6,
+            "memory": [
+              6,
+              5,
+              7
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 7,
+            "memory": [
+              6,
+              5,
+              7
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 6,
+            "memory": [
+              6,
+              5,
+              7
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 1,
+            "memory": [
+              6,
+              5,
+              7,
+              1
+            ],
+            "hit": false,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 1,
+            "memory": [
+              6,
+              5,
+              7,
+              1
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 1,
+            "memory": [
+              6,
+              5,
+              7,
+              1
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 1,
+            "memory": [
+              6,
+              5,
+              7,
+              1
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 1,
+            "memory": [
+              6,
+              5,
+              7,
+              1
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 1,
+            "memory": [
+              6,
+              5,
+              7,
+              1
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 1,
+            "memory": [
+              6,
+              5,
+              7,
+              1
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 2,
+            "memory": [
+              6,
+              5,
+              7,
+              2
+            ],
+            "hit": false,
+            "victim": 1,
+            "faultCount": 5
+          },
+          {
+            "page": 6,
+            "memory": [
+              6,
+              5,
+              7,
+              2
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 5
+          },
+          {
+            "page": 7,
+            "memory": [
+              6,
+              5,
+              7,
+              2
+            ],
+            "hit": true,
+            "victim": null,
+            "faultCount": 5
+          }
+        ],
+        "totalFaults": 5,
+        "algorithm": "OPTIMAL"
+      },
+      "hintsUsed": 1,
+      "hintPenalty": 50
+    }
+  },
+  {
+    "mode": "memory",
+    "algorithm": "clock",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJyZWZTdHJpbmciOls3LDYsNyw3LDIsMiw0LDUsNCw1LDEsMywyLDIsNyw2LDYsMSwxLDFdLCJmcmFtZXMiOjQsImFsZ29yaXRobSI6ImNsb2NrIiwibGV2ZWwiOjEsIm1vZGUiOiJtZW1vcnkiLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTQ3NjZ9.8PYiYiws_10QkLwnAsksFgQIbPJkw8iyoi4lfB-42Zo",
+    "session_payload": {
+      "refString": [
+        7,
+        6,
+        7,
+        7,
+        2,
+        2,
+        4,
+        5,
+        4,
+        5,
+        1,
+        3,
+        2,
+        2,
+        7,
+        6,
+        6,
+        1,
+        1,
+        1
+      ],
+      "frames": 4,
+      "algorithm": "clock",
+      "level": 1,
+      "mode": "memory"
+    },
+    "actions": [
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 7
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 6
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 4
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 5
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": true,
+        "victim": null
+      },
+      {
+        "hit": false,
+        "victim": 3
+      },
+      {
+        "hit": false,
+        "victim": 7
+      },
+      {
+        "hit": false,
+        "victim": 7
+      }
+    ],
+    "elapsed": 38000,
+    "hints": 2,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 420,
+      "correct": 14,
+      "total": 20,
+      "elapsed": 38000,
+      "at": 1797692854853,
+      "algorithm": "clock",
+      "level": 1,
+      "mode": "memory",
+      "totalFaults": 11,
+      "expected": {
+        "steps": [
+          {
+            "page": 7,
+            "memory": [
+              7
+            ],
+            "refBits": [
+              1
+            ],
+            "clockHand": 0,
+            "hit": false,
+            "victim": null,
+            "faultCount": 1
+          },
+          {
+            "page": 6,
+            "memory": [
+              7,
+              6
+            ],
+            "refBits": [
+              1,
+              1
+            ],
+            "clockHand": 0,
+            "hit": false,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 7,
+            "memory": [
+              7,
+              6
+            ],
+            "refBits": [
+              1,
+              1
+            ],
+            "clockHand": 0,
+            "hit": true,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 7,
+            "memory": [
+              7,
+              6
+            ],
+            "refBits": [
+              1,
+              1
+            ],
+            "clockHand": 0,
+            "hit": true,
+            "victim": null,
+            "faultCount": 2
+          },
+          {
+            "page": 2,
+            "memory": [
+              7,
+              6,
+              2
+            ],
+            "refBits": [
+              1,
+              1,
+              1
+            ],
+            "clockHand": 0,
+            "hit": false,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 2,
+            "memory": [
+              7,
+              6,
+              2
+            ],
+            "refBits": [
+              1,
+              1,
+              1
+            ],
+            "clockHand": 0,
+            "hit": true,
+            "victim": null,
+            "faultCount": 3
+          },
+          {
+            "page": 4,
+            "memory": [
+              7,
+              6,
+              2,
+              4
+            ],
+            "refBits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "clockHand": 0,
+            "hit": false,
+            "victim": null,
+            "faultCount": 4
+          },
+          {
+            "page": 5,
+            "memory": [
+              5,
+              6,
+              2,
+              4
+            ],
+            "refBits": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "clockHand": 1,
+            "hit": false,
+            "victim": 7,
+            "faultCount": 5
+          },
+          {
+            "page": 4,
+            "memory": [
+              5,
+              6,
+              2,
+              4
+            ],
+            "refBits": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "clockHand": 1,
+            "hit": true,
+            "victim": null,
+            "faultCount": 5
+          },
+          {
+            "page": 5,
+            "memory": [
+              5,
+              6,
+              2,
+              4
+            ],
+            "refBits": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "clockHand": 1,
+            "hit": true,
+            "victim": null,
+            "faultCount": 5
+          },
+          {
+            "page": 1,
+            "memory": [
+              5,
+              1,
+              2,
+              4
+            ],
+            "refBits": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "clockHand": 2,
+            "hit": false,
+            "victim": 6,
+            "faultCount": 6
+          },
+          {
+            "page": 3,
+            "memory": [
+              5,
+              1,
+              3,
+              4
+            ],
+            "refBits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "clockHand": 3,
+            "hit": false,
+            "victim": 2,
+            "faultCount": 7
+          },
+          {
+            "page": 2,
+            "memory": [
+              5,
+              1,
+              3,
+              2
+            ],
+            "refBits": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "clockHand": 0,
+            "hit": false,
+            "victim": 4,
+            "faultCount": 8
+          },
+          {
+            "page": 2,
+            "memory": [
+              5,
+              1,
+              3,
+              2
+            ],
+            "refBits": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "clockHand": 0,
+            "hit": true,
+            "victim": null,
+            "faultCount": 8
+          },
+          {
+            "page": 7,
+            "memory": [
+              7,
+              1,
+              3,
+              2
+            ],
+            "refBits": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "clockHand": 1,
+            "hit": false,
+            "victim": 5,
+            "faultCount": 9
+          },
+          {
+            "page": 6,
+            "memory": [
+              7,
+              6,
+              3,
+              2
+            ],
+            "refBits": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "clockHand": 2,
+            "hit": false,
+            "victim": 1,
+            "faultCount": 10
+          },
+          {
+            "page": 6,
+            "memory": [
+              7,
+              6,
+              3,
+              2
+            ],
+            "refBits": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "clockHand": 2,
+            "hit": true,
+            "victim": null,
+            "faultCount": 10
+          },
+          {
+            "page": 1,
+            "memory": [
+              7,
+              6,
+              1,
+              2
+            ],
+            "refBits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "clockHand": 3,
+            "hit": false,
+            "victim": 3,
+            "faultCount": 11
+          },
+          {
+            "page": 1,
+            "memory": [
+              7,
+              6,
+              1,
+              2
+            ],
+            "refBits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "clockHand": 3,
+            "hit": true,
+            "victim": null,
+            "faultCount": 11
+          },
+          {
+            "page": 1,
+            "memory": [
+              7,
+              6,
+              1,
+              2
+            ],
+            "refBits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "clockHand": 3,
+            "hit": true,
+            "victim": null,
+            "faultCount": 11
+          }
+        ],
+        "totalFaults": 11,
+        "algorithm": "CLOCK"
+      },
+      "hintsUsed": 2,
+      "hintPenalty": 100
+    }
+  },
+  {
+    "mode": "disk",
+    "algorithm": "fcfs",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJyZXF1ZXN0cyI6WzgsODgsMzUsMTksNjQsNzgsMTU3LDE3OV0sImhlYWQiOjEwMywiYWxnb3JpdGhtIjoiZmNmcyIsImxldmVsIjoxLCJtb2RlIjoiZGlzayIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NDkyNH0.xFPWyI5ITIGHiJ_66HpnrZjyW9JsIb6WlCvKK-ntz18",
+    "session_payload": {
+      "requests": [
+        8,
+        88,
+        35,
+        19,
+        64,
+        78,
+        157,
+        179
+      ],
+      "head": 103,
+      "algorithm": "fcfs",
+      "level": 1,
+      "mode": "disk"
+    },
+    "actions": [
+      88,
+      88,
+      35,
+      8,
+      64,
+      78,
+      157,
+      179
+    ],
+    "elapsed": 38000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 300,
+      "correct": 6,
+      "total": 8,
+      "elapsed": 38000,
+      "at": 1797692855008,
+      "algorithm": "fcfs",
+      "level": 1,
+      "mode": "disk",
+      "seekTotal": 404,
+      "expectedOrder": [
+        8,
+        88,
+        35,
+        19,
+        64,
+        78,
+        157,
+        179
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 60
+    }
+  },
+  {
+    "mode": "disk",
+    "algorithm": "sstf",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJyZXF1ZXN0cyI6WzM0LDQ5LDE0MSwxNDcsMTgwLDE0MiwxNjcsNTRdLCJoZWFkIjo1NCwiYWxnb3JpdGhtIjoic3N0ZiIsImxldmVsIjoxLCJtb2RlIjoiZGlzayIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NTA1OX0.nDeucJgwGCKI0QQwO_NZUE3kYrdbK--BUcfBrLrTgHU",
+    "session_payload": {
+      "requests": [
+        34,
+        49,
+        141,
+        147,
+        180,
+        142,
+        167,
+        54
+      ],
+      "head": 54,
+      "algorithm": "sstf",
+      "level": 1,
+      "mode": "disk"
+    },
+    "actions": [
+      54,
+      54,
+      34,
+      141,
+      142,
+      147,
+      167,
+      54
+    ],
+    "elapsed": 45000,
+    "hints": 2,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 240,
+      "correct": 6,
+      "total": 8,
+      "elapsed": 45000,
+      "at": 1797692855126,
+      "algorithm": "sstf",
+      "level": 1,
+      "mode": "disk",
+      "seekTotal": 166,
+      "expectedOrder": [
+        54,
+        49,
+        34,
+        141,
+        142,
+        147,
+        167,
+        180
+      ],
+      "hintsUsed": 2,
+      "hintPenalty": 120
+    }
+  },
+  {
+    "mode": "disk",
+    "algorithm": "scan",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJyZXF1ZXN0cyI6Wzg0LDE0MywxMzYsNjgsMzMsNTQsNDgsODhdLCJoZWFkIjoxMDAsImFsZ29yaXRobSI6InNjYW4iLCJsZXZlbCI6MSwibW9kZSI6ImRpc2siLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTUxODd9.iFPzgjd6HIrDS4Ymhb9Siaw7z605yf8nYbVJ0ArM9gk",
+    "session_payload": {
+      "requests": [
+        84,
+        143,
+        136,
+        68,
+        33,
+        54,
+        48,
+        88
+      ],
+      "head": 100,
+      "algorithm": "scan",
+      "level": 1,
+      "mode": "disk"
+    },
+    "actions": [
+      136,
+      143,
+      136,
+      84,
+      68,
+      54,
+      48,
+      136
+    ],
+    "elapsed": 43500,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 300,
+      "correct": 6,
+      "total": 8,
+      "elapsed": 43500,
+      "at": 1797692855252,
+      "algorithm": "scan",
+      "level": 1,
+      "mode": "disk",
+      "seekTotal": 153,
+      "expectedOrder": [
+        136,
+        143,
+        88,
+        84,
+        68,
+        54,
+        48,
+        33
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 60
+    }
+  },
+  {
+    "mode": "alloc",
+    "algorithm": "first",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJob2xlcyI6W3siaWQiOjMsInNpemUiOjM3fSx7ImlkIjowLCJzaXplIjoxNDB9LHsiaWQiOjEsInNpemUiOjE1Nn0seyJpZCI6Miwic2l6ZSI6NjZ9LHsiaWQiOjQsInNpemUiOjQzfV0sInJlcVNpemVzIjpbODksMzUsOTUsOTIsNjNdLCJhbGdvcml0aG0iOiJmaXJzdCIsImxldmVsIjoxLCJtb2RlIjoiYWxsb2MiLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTUzMjd9.xHdKFeaN0vxqCi4Bl-bFRDvV8-0LWo3yI2DhJUPy-no",
+    "session_payload": {
+      "holes": [
+        {
+          "id": 3,
+          "size": 37
+        },
+        {
+          "id": 0,
+          "size": 140
+        },
+        {
+          "id": 1,
+          "size": 156
+        },
+        {
+          "id": 2,
+          "size": 66
+        },
+        {
+          "id": 4,
+          "size": 43
+        }
+      ],
+      "reqSizes": [
+        89,
+        35,
+        95,
+        92,
+        63
+      ],
+      "algorithm": "first",
+      "level": 1,
+      "mode": "alloc"
+    },
+    "actions": [
+      3,
+      3,
+      1,
+      3,
+      2
+    ],
+    "elapsed": 45000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 90,
+      "correct": 3,
+      "total": 5,
+      "elapsed": 45000,
+      "at": 1797692855396,
+      "algorithm": "first",
+      "level": 1,
+      "mode": "alloc",
+      "expectedHoles": [
+        0,
+        3,
+        1,
+        null,
+        2
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "alloc",
+    "algorithm": "best",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJob2xlcyI6W3siaWQiOjQsInNpemUiOjEyNH0seyJpZCI6Miwic2l6ZSI6MTExfSx7ImlkIjozLCJzaXplIjoxMDl9LHsiaWQiOjEsInNpemUiOjc5fSx7ImlkIjowLCJzaXplIjoxMTd9XSwicmVxU2l6ZXMiOls5MCw0Nyw1MSw1MSw0NF0sImFsZ29yaXRobSI6ImJlc3QiLCJsZXZlbCI6MSwibW9kZSI6ImFsbG9jIiwiY3JlYXRlZEF0IjoxNzk3NjkyODU1NDU1fQ.ym89cL-MoFpO9JR2-1ye8YnAs5S1CAPqKLJUmZxqV_I",
+    "session_payload": {
+      "holes": [
+        {
+          "id": 4,
+          "size": 124
+        },
+        {
+          "id": 2,
+          "size": 111
+        },
+        {
+          "id": 3,
+          "size": 109
+        },
+        {
+          "id": 1,
+          "size": 79
+        },
+        {
+          "id": 0,
+          "size": 117
+        }
+      ],
+      "reqSizes": [
+        90,
+        47,
+        51,
+        51,
+        44
+      ],
+      "algorithm": "best",
+      "level": 1,
+      "mode": "alloc"
+    },
+    "actions": [
+      3,
+      1,
+      4,
+      2,
+      4
+    ],
+    "elapsed": 38000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 90,
+      "correct": 3,
+      "total": 5,
+      "elapsed": 38000,
+      "at": 1797692855515,
+      "algorithm": "best",
+      "level": 1,
+      "mode": "alloc",
+      "expectedHoles": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "alloc",
+    "algorithm": "worst",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJob2xlcyI6W3siaWQiOjAsInNpemUiOjEyNH0seyJpZCI6MSwic2l6ZSI6MTEyfSx7ImlkIjozLCJzaXplIjoxMDV9LHsiaWQiOjIsInNpemUiOjE5Mn0seyJpZCI6NCwic2l6ZSI6NDJ9XSwicmVxU2l6ZXMiOls1Miw1MywzMiw3Niw1Nl0sImFsZ29yaXRobSI6IndvcnN0IiwibGV2ZWwiOjEsIm1vZGUiOiJhbGxvYyIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NTU3N30.pR78pMy0nWXh3Pay4HHHVGeQbTchiGDgI9pu7qSY0Pk",
+    "session_payload": {
+      "holes": [
+        {
+          "id": 0,
+          "size": 124
+        },
+        {
+          "id": 1,
+          "size": 112
+        },
+        {
+          "id": 3,
+          "size": 105
+        },
+        {
+          "id": 2,
+          "size": 192
+        },
+        {
+          "id": 4,
+          "size": 42
+        }
+      ],
+      "reqSizes": [
+        52,
+        53,
+        32,
+        76,
+        56
+      ],
+      "algorithm": "worst",
+      "level": 1,
+      "mode": "alloc"
+    },
+    "actions": [
+      2,
+      2,
+      1,
+      1,
+      0
+    ],
+    "elapsed": 45000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 90,
+      "correct": 3,
+      "total": 5,
+      "elapsed": 45000,
+      "at": 1797692855649,
+      "algorithm": "worst",
+      "level": 1,
+      "mode": "alloc",
+      "expectedHoles": [
+        2,
+        2,
+        0,
+        1,
+        3
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "fs",
+    "algorithm": "contiguous",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJkaXNrU2l6ZSI6MjQsImRpc2siOltmYWxzZSx0cnVlLHRydWUsdHJ1ZSx0cnVlLGZhbHNlLGZhbHNlLHRydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWUsZmFsc2UsdHJ1ZSx0cnVlLGZhbHNlLHRydWUsZmFsc2UsdHJ1ZV0sImZpbGVzIjpbeyJpZCI6MSwic2l6ZSI6Mn0seyJpZCI6Miwic2l6ZSI6M30seyJpZCI6Mywic2l6ZSI6M30seyJpZCI6NCwic2l6ZSI6NH1dLCJhbGdvcml0aG0iOiJjb250aWd1b3VzIiwibGV2ZWwiOjEsIm1vZGUiOiJmcyIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NTY4NX0.wY_YTG1OXn0X-2xj2-0IyGeW95Vhmm_9jxeJg26K6PA",
+    "session_payload": {
+      "diskSize": 24,
+      "disk": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "files": [
+        {
+          "id": 1,
+          "size": 2
+        },
+        {
+          "id": 2,
+          "size": 3
+        },
+        {
+          "id": 3,
+          "size": 3
+        },
+        {
+          "id": 4,
+          "size": 4
+        }
+      ],
+      "algorithm": "contiguous",
+      "level": 1,
+      "mode": "fs"
+    },
+    "actions": [
+      [
+        1,
+        2
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ]
+    ],
+    "elapsed": 43500,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 165,
+      "correct": 3,
+      "total": 4,
+      "elapsed": 43500,
+      "at": 1797692855746,
+      "algorithm": "contiguous",
+      "level": 1,
+      "mode": "fs",
+      "expectedBlocks": [
+        [
+          1,
+          2
+        ],
+        [
+          7,
+          8,
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ],
+        [
+          13,
+          14,
+          15,
+          16
+        ]
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "fs",
+    "algorithm": "linked",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJkaXNrU2l6ZSI6MjQsImRpc2siOlt0cnVlLHRydWUsdHJ1ZSx0cnVlLGZhbHNlLHRydWUsZmFsc2UsdHJ1ZSx0cnVlLHRydWUsdHJ1ZSxmYWxzZSx0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWUsZmFsc2VdLCJmaWxlcyI6W3siaWQiOjEsInNpemUiOjN9LHsiaWQiOjIsInNpemUiOjR9LHsiaWQiOjMsInNpemUiOjJ9LHsiaWQiOjQsInNpemUiOjR9XSwiYWxnb3JpdGhtIjoibGlua2VkIiwibGV2ZWwiOjEsIm1vZGUiOiJmcyIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NTgwMX0.g2smR9GQi9g6qlA2D-5Ido0ioE1BEbk35BiIKf6q4uU",
+    "session_payload": {
+      "diskSize": 24,
+      "disk": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "files": [
+        {
+          "id": 1,
+          "size": 3
+        },
+        {
+          "id": 2,
+          "size": 4
+        },
+        {
+          "id": 3,
+          "size": 2
+        },
+        {
+          "id": 4,
+          "size": 4
+        }
+      ],
+      "algorithm": "linked",
+      "level": 1,
+      "mode": "fs"
+    },
+    "actions": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        5,
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        12,
+        13,
+        14
+      ]
+    ],
+    "elapsed": 40000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 165,
+      "correct": 3,
+      "total": 4,
+      "elapsed": 40000,
+      "at": 1797692855858,
+      "algorithm": "linked",
+      "level": 1,
+      "mode": "fs",
+      "expectedBlocks": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          5,
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "fs",
+    "algorithm": "indexed",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJkaXNrU2l6ZSI6MjQsImRpc2siOlt0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZSxmYWxzZSx0cnVlLHRydWUsdHJ1ZSxmYWxzZSx0cnVlLHRydWUsZmFsc2UsdHJ1ZSx0cnVlLHRydWUsdHJ1ZSx0cnVlLGZhbHNlLGZhbHNlXSwiZmlsZXMiOlt7ImlkIjoxLCJzaXplIjozfSx7ImlkIjoyLCJzaXplIjozfSx7ImlkIjozLCJzaXplIjo0fSx7ImlkIjo0LCJzaXplIjo0fV0sImFsZ29yaXRobSI6ImluZGV4ZWQiLCJsZXZlbCI6MSwibW9kZSI6ImZzIiwiY3JlYXRlZEF0IjoxNzk3NjkyODU1OTE2fQ.5rHi-tFwBrI4j7ZlkPWaEqfnAn5jLk07QLI09u4Xmjg",
+    "session_payload": {
+      "diskSize": 24,
+      "disk": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "files": [
+        {
+          "id": 1,
+          "size": 3
+        },
+        {
+          "id": 2,
+          "size": 3
+        },
+        {
+          "id": 3,
+          "size": 4
+        },
+        {
+          "id": 4,
+          "size": 4
+        }
+      ],
+      "algorithm": "indexed",
+      "level": 1,
+      "mode": "fs"
+    },
+    "actions": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        8,
+        10,
+        11,
+        12,
+        14
+      ],
+      [
+        15,
+        17,
+        18,
+        19,
+        20
+      ]
+    ],
+    "elapsed": 38000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 165,
+      "correct": 3,
+      "total": 4,
+      "elapsed": 38000,
+      "at": 1797692855978,
+      "algorithm": "indexed",
+      "level": 1,
+      "mode": "fs",
+      "expectedBlocks": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          10,
+          11,
+          12,
+          14
+        ],
+        [
+          15,
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "sync",
+    "algorithm": "critical",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwdXp6bGUiOnsiZXZlbnRzIjpbeyJwIjowLCJvcCI6ImVudGVyIn0seyJwIjoxLCJvcCI6ImV4aXQifSx7InAiOjAsIm9wIjoid29yayJ9LHsicCI6MCwib3AiOiJ3b3JrIn0seyJwIjowLCJvcCI6ImV4aXQifSx7InAiOjAsIm9wIjoid29yayJ9LHsicCI6MSwib3AiOiJ3b3JrIn0seyJwIjoxLCJvcCI6IndvcmsifV19LCJhbGdvcml0aG0iOiJjcml0aWNhbCIsImxldmVsIjoxLCJtb2RlIjoic3luYyIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NjAyNX0.MdwIrvFjUu3LNYaWtu03kSraM91SkI40EW9GN5Bk3Pg",
+    "session_payload": {
+      "puzzle": {
+        "events": [
+          {
+            "p": 0,
+            "op": "enter"
+          },
+          {
+            "p": 1,
+            "op": "exit"
+          },
+          {
+            "p": 0,
+            "op": "work"
+          },
+          {
+            "p": 0,
+            "op": "work"
+          },
+          {
+            "p": 0,
+            "op": "exit"
+          },
+          {
+            "p": 0,
+            "op": "work"
+          },
+          {
+            "p": 1,
+            "op": "work"
+          },
+          {
+            "p": 1,
+            "op": "work"
+          }
+        ]
+      },
+      "algorithm": "critical",
+      "level": 1,
+      "mode": "sync"
+    },
+    "actions": [
+      "violation",
+      "violation",
+      "ok",
+      "ok",
+      "ok",
+      "violation",
+      "ok",
+      "ok"
+    ],
+    "elapsed": 47000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 310,
+      "correct": 6,
+      "total": 8,
+      "elapsed": 47000,
+      "at": 1797692856107,
+      "algorithm": "critical",
+      "level": 1,
+      "mode": "sync",
+      "expected": [
+        "ok",
+        "violation",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "sync",
+    "algorithm": "peterson",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwdXp6bGUiOnsic2NoZWR1bGUiOlt7InAiOjEsImlucyI6ImZsYWdUIn0seyJwIjoxLCJpbnMiOiJ0dXJuIn0seyJwIjoxLCJpbnMiOiJjaGVjayJ9LHsicCI6MCwiaW5zIjoiZmxhZ1QifSx7InAiOjAsImlucyI6InR1cm4ifSx7InAiOjEsImlucyI6ImNzIn0seyJwIjowLCJpbnMiOiJjaGVjayJ9LHsicCI6MSwiaW5zIjoiZmxhZ0YifSx7InAiOjAsImlucyI6ImNoZWNrIn0seyJwIjowLCJpbnMiOiJjcyJ9LHsicCI6MCwiaW5zIjoiZmxhZ0YifSx7InAiOjAsImlucyI6InJlbSJ9LHsicCI6MCwiaW5zIjoiZmxhZ1QifSx7InAiOjAsImlucyI6InR1cm4ifSx7InAiOjAsImlucyI6ImNoZWNrIn0seyJwIjoxLCJpbnMiOiJyZW0ifSx7InAiOjAsImlucyI6ImNzIn0seyJwIjowLCJpbnMiOiJmbGFnRiJ9LHsicCI6MSwiaW5zIjoiZmxhZ1QifSx7InAiOjAsImlucyI6InJlbSJ9LHsicCI6MCwiaW5zIjoiZmxhZ1QifSx7InAiOjAsImlucyI6InR1cm4ifSx7InAiOjEsImlucyI6InR1cm4ifSx7InAiOjAsImlucyI6ImNoZWNrIn0seyJwIjowLCJpbnMiOiJjcyJ9LHsicCI6MSwiaW5zIjoiY2hlY2sifSx7InAiOjAsImlucyI6ImZsYWdGIn0seyJwIjowLCJpbnMiOiJyZW0ifSx7InAiOjAsImlucyI6ImZsYWdUIn0seyJwIjowLCJpbnMiOiJ0dXJuIn0seyJwIjowLCJpbnMiOiJjaGVjayJ9LHsicCI6MSwiaW5zIjoiY2hlY2sifSx7InAiOjAsImlucyI6ImNoZWNrIn0seyJwIjoxLCJpbnMiOiJjcyJ9LHsicCI6MSwiaW5zIjoiZmxhZ0YifSx7InAiOjAsImlucyI6ImNoZWNrIn0seyJwIjowLCJpbnMiOiJjcyJ9LHsicCI6MSwiaW5zIjoicmVtIn0seyJwIjoxLCJpbnMiOiJmbGFnVCJ9LHsicCI6MCwiaW5zIjoiZmxhZ0YifSx7InAiOjAsImlucyI6InJlbSJ9LHsicCI6MSwiaW5zIjoidHVybiJ9LHsicCI6MSwiaW5zIjoiY2hlY2sifSx7InAiOjAsImlucyI6ImZsYWdUIn1dfSwiYWxnb3JpdGhtIjoicGV0ZXJzb24iLCJsZXZlbCI6MSwibW9kZSI6InN5bmMiLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTYxNzF9.2Kb87X827_EBRcofWQwMzrJHvYx0oV_j7QKcAqknclo",
+    "session_payload": {
+      "puzzle": {
+        "schedule": [
+          {
+            "p": 1,
+            "ins": "flagT"
+          },
+          {
+            "p": 1,
+            "ins": "turn"
+          },
+          {
+            "p": 1,
+            "ins": "check"
+          },
+          {
+            "p": 0,
+            "ins": "flagT"
+          },
+          {
+            "p": 0,
+            "ins": "turn"
+          },
+          {
+            "p": 1,
+            "ins": "cs"
+          },
+          {
+            "p": 0,
+            "ins": "check"
+          },
+          {
+            "p": 1,
+            "ins": "flagF"
+          },
+          {
+            "p": 0,
+            "ins": "check"
+          },
+          {
+            "p": 0,
+            "ins": "cs"
+          },
+          {
+            "p": 0,
+            "ins": "flagF"
+          },
+          {
+            "p": 0,
+            "ins": "rem"
+          },
+          {
+            "p": 0,
+            "ins": "flagT"
+          },
+          {
+            "p": 0,
+            "ins": "turn"
+          },
+          {
+            "p": 0,
+            "ins": "check"
+          },
+          {
+            "p": 1,
+            "ins": "rem"
+          },
+          {
+            "p": 0,
+            "ins": "cs"
+          },
+          {
+            "p": 0,
+            "ins": "flagF"
+          },
+          {
+            "p": 1,
+            "ins": "flagT"
+          },
+          {
+            "p": 0,
+            "ins": "rem"
+          },
+          {
+            "p": 0,
+            "ins": "flagT"
+          },
+          {
+            "p": 0,
+            "ins": "turn"
+          },
+          {
+            "p": 1,
+            "ins": "turn"
+          },
+          {
+            "p": 0,
+            "ins": "check"
+          },
+          {
+            "p": 0,
+            "ins": "cs"
+          },
+          {
+            "p": 1,
+            "ins": "check"
+          },
+          {
+            "p": 0,
+            "ins": "flagF"
+          },
+          {
+            "p": 0,
+            "ins": "rem"
+          },
+          {
+            "p": 0,
+            "ins": "flagT"
+          },
+          {
+            "p": 0,
+            "ins": "turn"
+          },
+          {
+            "p": 0,
+            "ins": "check"
+          },
+          {
+            "p": 1,
+            "ins": "check"
+          },
+          {
+            "p": 0,
+            "ins": "check"
+          },
+          {
+            "p": 1,
+            "ins": "cs"
+          },
+          {
+            "p": 1,
+            "ins": "flagF"
+          },
+          {
+            "p": 0,
+            "ins": "check"
+          },
+          {
+            "p": 0,
+            "ins": "cs"
+          },
+          {
+            "p": 1,
+            "ins": "rem"
+          },
+          {
+            "p": 1,
+            "ins": "flagT"
+          },
+          {
+            "p": 0,
+            "ins": "flagF"
+          },
+          {
+            "p": 0,
+            "ins": "rem"
+          },
+          {
+            "p": 1,
+            "ins": "turn"
+          },
+          {
+            "p": 1,
+            "ins": "check"
+          },
+          {
+            "p": 0,
+            "ins": "flagT"
+          }
+        ]
+      },
+      "algorithm": "peterson",
+      "level": 1,
+      "mode": "sync"
+    },
+    "actions": [
+      "enter",
+      "enter",
+      "enter",
+      "enter",
+      "enter",
+      "wait",
+      "wait",
+      "enter",
+      "wait",
+      "wait",
+      "wait"
+    ],
+    "elapsed": 38000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 415,
+      "correct": 8,
+      "total": 11,
+      "elapsed": 38000,
+      "at": 1797692856236,
+      "algorithm": "peterson",
+      "level": 1,
+      "mode": "sync",
+      "expected": [
+        "enter",
+        "wait",
+        "enter",
+        "enter",
+        "enter",
+        "wait",
+        "wait",
+        "enter",
+        "wait",
+        "enter",
+        "enter"
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "sync",
+    "algorithm": "hardware",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwdXp6bGUiOnsib3BzIjpbeyJwIjowLCJraW5kIjoidHNsIn0seyJwIjowLCJraW5kIjoidHNsIn0seyJwIjoxLCJraW5kIjoidHNsIn0seyJwIjowLCJraW5kIjoidHNsIn0seyJwIjoxLCJraW5kIjoidHNsIn0seyJwIjowLCJraW5kIjoidHNsIn0seyJwIjoxLCJraW5kIjoidHNsIn0seyJwIjoxLCJraW5kIjoicmVsZWFzZSJ9XX0sImFsZ29yaXRobSI6ImhhcmR3YXJlIiwibGV2ZWwiOjEsIm1vZGUiOiJzeW5jIiwiY3JlYXRlZEF0IjoxNzk3NjkyODU2MzAyfQ.YDJUcbXwaRzluoAAzt_pWuLtDRhx1b3xas9NXsUVxlg",
+    "session_payload": {
+      "puzzle": {
+        "ops": [
+          {
+            "p": 0,
+            "kind": "tsl"
+          },
+          {
+            "p": 0,
+            "kind": "tsl"
+          },
+          {
+            "p": 1,
+            "kind": "tsl"
+          },
+          {
+            "p": 0,
+            "kind": "tsl"
+          },
+          {
+            "p": 1,
+            "kind": "tsl"
+          },
+          {
+            "p": 0,
+            "kind": "tsl"
+          },
+          {
+            "p": 1,
+            "kind": "tsl"
+          },
+          {
+            "p": 1,
+            "kind": "release"
+          }
+        ]
+      },
+      "algorithm": "hardware",
+      "level": 1,
+      "mode": "sync"
+    },
+    "actions": [
+      "busy",
+      "acquired",
+      "busy",
+      "busy",
+      "busy",
+      "busy",
+      "acquired",
+      "error",
+      "no"
+    ],
+    "elapsed": 47000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 275,
+      "correct": 6,
+      "total": 9,
+      "elapsed": 47000,
+      "at": 1797692856389,
+      "algorithm": "hardware",
+      "level": 1,
+      "mode": "sync",
+      "expected": [
+        "acquired",
+        "busy",
+        "busy",
+        "busy",
+        "busy",
+        "busy",
+        "busy",
+        "error",
+        "no"
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "sync",
+    "algorithm": "mutex",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwdXp6bGUiOnsib3BzIjpbeyJwIjowLCJraW5kIjoiYWNxdWlyZSJ9LHsicCI6MCwia2luZCI6ImFjcXVpcmUifSx7InAiOjEsImtpbmQiOiJhY3F1aXJlIn0seyJwIjoxLCJraW5kIjoicmVsZWFzZSJ9LHsicCI6MCwia2luZCI6ImFjcXVpcmUifSx7InAiOjAsImtpbmQiOiJyZWxlYXNlIn0seyJwIjoxLCJraW5kIjoiYWNxdWlyZSJ9LHsicCI6MSwia2luZCI6InJlbGVhc2UifV19LCJhbGdvcml0aG0iOiJtdXRleCIsImxldmVsIjoxLCJtb2RlIjoic3luYyIsImNyZWF0ZWRBdCI6MTc5NzY5Mjg1NjQ1M30.vpSSsxOD1X0kdfPgBaLUUnqC9infJhlb9xSISFU2naM",
+    "session_payload": {
+      "puzzle": {
+        "ops": [
+          {
+            "p": 0,
+            "kind": "acquire"
+          },
+          {
+            "p": 0,
+            "kind": "acquire"
+          },
+          {
+            "p": 1,
+            "kind": "acquire"
+          },
+          {
+            "p": 1,
+            "kind": "release"
+          },
+          {
+            "p": 0,
+            "kind": "acquire"
+          },
+          {
+            "p": 0,
+            "kind": "release"
+          },
+          {
+            "p": 1,
+            "kind": "acquire"
+          },
+          {
+            "p": 1,
+            "kind": "release"
+          }
+        ]
+      },
+      "algorithm": "mutex",
+      "level": 1,
+      "mode": "sync"
+    },
+    "actions": [
+      "acquired",
+      "error",
+      "acquired",
+      "error",
+      "error",
+      "freed",
+      "acquired",
+      "error"
+    ],
+    "elapsed": 38000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 310,
+      "correct": 6,
+      "total": 8,
+      "elapsed": 38000,
+      "at": 1797692856491,
+      "algorithm": "mutex",
+      "level": 1,
+      "mode": "sync",
+      "expected": [
+        "acquired",
+        "error",
+        "block",
+        "error",
+        "error",
+        "freed",
+        "acquired",
+        "freed"
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "sync",
+    "algorithm": "semaphore",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwdXp6bGUiOnsiaW5pdGlhbCI6MCwib3BzIjpbeyJwIjowLCJraW5kIjoiViJ9LHsicCI6MSwia2luZCI6IlAifSx7InAiOjEsImtpbmQiOiJWIn0seyJwIjoxLCJraW5kIjoiUCJ9LHsicCI6MCwia2luZCI6IlAifSx7InAiOjAsImtpbmQiOiJWIn0seyJwIjowLCJraW5kIjoiViJ9LHsicCI6MCwia2luZCI6IlYifV19LCJhbGdvcml0aG0iOiJzZW1hcGhvcmUiLCJsZXZlbCI6MSwibW9kZSI6InN5bmMiLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTY1NDl9.Bz4rPvIfkkqOD6CBrPNqgBuqlk3jVYWgRZUdpTe0Ais",
+    "session_payload": {
+      "puzzle": {
+        "initial": 0,
+        "ops": [
+          {
+            "p": 0,
+            "kind": "V"
+          },
+          {
+            "p": 1,
+            "kind": "P"
+          },
+          {
+            "p": 1,
+            "kind": "V"
+          },
+          {
+            "p": 1,
+            "kind": "P"
+          },
+          {
+            "p": 0,
+            "kind": "P"
+          },
+          {
+            "p": 0,
+            "kind": "V"
+          },
+          {
+            "p": 0,
+            "kind": "V"
+          },
+          {
+            "p": 0,
+            "kind": "V"
+          }
+        ]
+      },
+      "algorithm": "semaphore",
+      "level": 1,
+      "mode": "sync"
+    },
+    "actions": [
+      "s0",
+      "s0",
+      "s1",
+      "s1",
+      "s0",
+      "s0",
+      "s1",
+      "s2"
+    ],
+    "elapsed": 43500,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 310,
+      "correct": 6,
+      "total": 8,
+      "elapsed": 43500,
+      "at": 1797692856651,
+      "algorithm": "semaphore",
+      "level": 1,
+      "mode": "sync",
+      "expected": [
+        "s1",
+        "s0",
+        "s1",
+        "s0",
+        "s0",
+        "s0",
+        "s1",
+        "s2"
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "lockdown",
+    "algorithm": "mutex",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwdXp6bGUiOnsia2luZCI6Im11dGV4IiwidW5pdHMiOjEsInRocmVhZHMiOlsiVDEiLCJUMiIsIlQzIiwiVDQiXSwic2NyaXB0IjpbeyJ0IjoiVDEiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDQiLCJvcCI6ImxlYXZlIn0seyJ0IjoiVDIiLCJvcCI6ImxlYXZlIn0seyJ0IjoiVDMiLCJvcCI6ImxlYXZlIn0seyJ0IjoiVDEiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDEiLCJvcCI6ImxlYXZlIn0seyJ0IjoiVDQiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDQiLCJvcCI6ImxlYXZlIn0seyJ0IjoiVDMiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDQiLCJvcCI6ImxlYXZlIn1dfSwiYWxnb3JpdGhtIjoibXV0ZXgiLCJsZXZlbCI6MSwibW9kZSI6ImxvY2tkb3duIiwiY3JlYXRlZEF0IjoxNzk3NjkyODU2NzM2fQ.24LnrPWfetzkE-GOxPfKDx4Ge1ShkZlX_mk-jNGZ8C0",
+    "session_payload": {
+      "puzzle": {
+        "kind": "mutex",
+        "units": 1,
+        "threads": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "script": [
+          {
+            "t": "T1",
+            "op": "enter"
+          },
+          {
+            "t": "T4",
+            "op": "leave"
+          },
+          {
+            "t": "T2",
+            "op": "leave"
+          },
+          {
+            "t": "T3",
+            "op": "leave"
+          },
+          {
+            "t": "T1",
+            "op": "enter"
+          },
+          {
+            "t": "T1",
+            "op": "leave"
+          },
+          {
+            "t": "T4",
+            "op": "enter"
+          },
+          {
+            "t": "T4",
+            "op": "leave"
+          },
+          {
+            "t": "T3",
+            "op": "enter"
+          },
+          {
+            "t": "T4",
+            "op": "leave"
+          }
+        ]
+      },
+      "algorithm": "mutex",
+      "level": 1,
+      "mode": "lockdown"
+    },
+    "actions": [
+      "acquire",
+      "reject",
+      "acquire",
+      "reject",
+      "acquire",
+      "release",
+      "acquire",
+      "release",
+      "block",
+      "reject"
+    ],
+    "elapsed": 45000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 345,
+      "correct": 7,
+      "total": 10,
+      "elapsed": 45000,
+      "at": 1797692856801,
+      "algorithm": "mutex",
+      "level": 1,
+      "mode": "lockdown",
+      "expected": [
+        "acquire",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "release",
+        "acquire",
+        "release",
+        "acquire",
+        "reject"
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "lockdown",
+    "algorithm": "binary",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwdXp6bGUiOnsia2luZCI6ImJpbmFyeSIsInVuaXRzIjoxLCJ0aHJlYWRzIjpbIlQxIiwiVDIiLCJUMyIsIlQ0Il0sInNjcmlwdCI6W3sidCI6IlQzIiwib3AiOiJlbnRlciJ9LHsidCI6IlQxIiwib3AiOiJlbnRlciJ9LHsidCI6IlQzIiwib3AiOiJsZWF2ZSJ9LHsidCI6IlQxIiwib3AiOiJsZWF2ZSJ9LHsidCI6IlQxIiwib3AiOiJsZWF2ZSJ9LHsidCI6IlQ0Iiwib3AiOiJlbnRlciJ9LHsidCI6IlQ0Iiwib3AiOiJsZWF2ZSJ9LHsidCI6IlQzIiwib3AiOiJlbnRlciJ9LHsidCI6IlQzIiwib3AiOiJsZWF2ZSJ9LHsidCI6IlQ0Iiwib3AiOiJlbnRlciJ9XX0sImFsZ29yaXRobSI6ImJpbmFyeSIsImxldmVsIjoxLCJtb2RlIjoibG9ja2Rvd24iLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTY4NTR9.sZjgR07PMz1yXsre2p1IZ6eXkKBRXaQU9ryxfAZNTZg",
+    "session_payload": {
+      "puzzle": {
+        "kind": "binary",
+        "units": 1,
+        "threads": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "script": [
+          {
+            "t": "T3",
+            "op": "enter"
+          },
+          {
+            "t": "T1",
+            "op": "enter"
+          },
+          {
+            "t": "T3",
+            "op": "leave"
+          },
+          {
+            "t": "T1",
+            "op": "leave"
+          },
+          {
+            "t": "T1",
+            "op": "leave"
+          },
+          {
+            "t": "T4",
+            "op": "enter"
+          },
+          {
+            "t": "T4",
+            "op": "leave"
+          },
+          {
+            "t": "T3",
+            "op": "enter"
+          },
+          {
+            "t": "T3",
+            "op": "leave"
+          },
+          {
+            "t": "T4",
+            "op": "enter"
+          }
+        ]
+      },
+      "algorithm": "binary",
+      "level": 1,
+      "mode": "lockdown"
+    },
+    "actions": [
+      "acquire",
+      "block",
+      "release",
+      "reject",
+      "reject",
+      "acquire",
+      "release",
+      "block",
+      "reject",
+      "acquire"
+    ],
+    "elapsed": 38000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 345,
+      "correct": 7,
+      "total": 10,
+      "elapsed": 38000,
+      "at": 1797692856898,
+      "algorithm": "binary",
+      "level": 1,
+      "mode": "lockdown",
+      "expected": [
+        "acquire",
+        "block",
+        "release",
+        "release",
+        "reject",
+        "acquire",
+        "release",
+        "acquire",
+        "release",
+        "acquire"
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "lockdown",
+    "algorithm": "counting",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJwdXp6bGUiOnsia2luZCI6ImNvdW50aW5nIiwidW5pdHMiOjIsInRocmVhZHMiOlsiVDEiLCJUMiIsIlQzIiwiVDQiXSwic2NyaXB0IjpbeyJ0IjoiVDEiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDEiLCJvcCI6ImxlYXZlIn0seyJ0IjoiVDEiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDEiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDEiLCJvcCI6ImxlYXZlIn0seyJ0IjoiVDIiLCJvcCI6ImxlYXZlIn0seyJ0IjoiVDQiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDIiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDQiLCJvcCI6ImVudGVyIn0seyJ0IjoiVDQiLCJvcCI6ImVudGVyIn1dfSwiYWxnb3JpdGhtIjoiY291bnRpbmciLCJsZXZlbCI6MSwibW9kZSI6ImxvY2tkb3duIiwiY3JlYXRlZEF0IjoxNzk3NjkyODU2OTgwfQ.xq2qmVtn372QUyJqrJUv9KWIoOzMTq7B-SRC1jq_R5U",
+    "session_payload": {
+      "puzzle": {
+        "kind": "counting",
+        "units": 2,
+        "threads": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "script": [
+          {
+            "t": "T1",
+            "op": "enter"
+          },
+          {
+            "t": "T1",
+            "op": "leave"
+          },
+          {
+            "t": "T1",
+            "op": "enter"
+          },
+          {
+            "t": "T1",
+            "op": "enter"
+          },
+          {
+            "t": "T1",
+            "op": "leave"
+          },
+          {
+            "t": "T2",
+            "op": "leave"
+          },
+          {
+            "t": "T4",
+            "op": "enter"
+          },
+          {
+            "t": "T2",
+            "op": "enter"
+          },
+          {
+            "t": "T4",
+            "op": "enter"
+          },
+          {
+            "t": "T4",
+            "op": "enter"
+          }
+        ]
+      },
+      "algorithm": "counting",
+      "level": 1,
+      "mode": "lockdown"
+    },
+    "actions": [
+      "acquire",
+      "reject",
+      "acquire",
+      "acquire",
+      "release",
+      "reject",
+      "block",
+      "block",
+      "release",
+      "block"
+    ],
+    "elapsed": 47000,
+    "hints": 2,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 305,
+      "correct": 7,
+      "total": 10,
+      "elapsed": 47000,
+      "at": 1797692857037,
+      "algorithm": "counting",
+      "level": 1,
+      "mode": "lockdown",
+      "expected": [
+        "acquire",
+        "release",
+        "acquire",
+        "acquire",
+        "release",
+        "reject",
+        "acquire",
+        "block",
+        "block",
+        "block"
+      ],
+      "hintsUsed": 2,
+      "hintPenalty": 80
+    }
+  },
+  {
+    "mode": "vm",
+    "algorithm": "fifo",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJmcmFtZXMiOjMsIm1heFBhZ2UiOjgsInJlZnMiOlszLDAsMSw3LDIsOSwxLDEsMCw3LDAsNCwwLDQsNywxXSwiYWNjZXNzIjpbIlIiLCJSIiwiUiIsIlIiLCJSIiwiUiIsIlIiLCJSIiwiVyIsIlciLCJSIiwiVyIsIlciLCJXIiwiUiIsIlciXSwic2hhcmVkIjpbMV0sImFsZ29yaXRobSI6ImZpZm8iLCJsZXZlbCI6MSwibW9kZSI6InZtIiwiY3JlYXRlZEF0IjoxNzk3NjkyODU3MDcyfQ.ySyQHw-FON4Zmrvd5WI89sztUuclEI2n59t-XAG2zms",
+    "session_payload": {
+      "frames": 3,
+      "maxPage": 8,
+      "refs": [
+        3,
+        0,
+        1,
+        7,
+        2,
+        9,
+        1,
+        1,
+        0,
+        7,
+        0,
+        4,
+        0,
+        4,
+        7,
+        1
+      ],
+      "access": [
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "W",
+        "W",
+        "R",
+        "W",
+        "W",
+        "W",
+        "R",
+        "W"
+      ],
+      "shared": [
+        1
+      ],
+      "algorithm": "fifo",
+      "level": 1,
+      "mode": "vm"
+    },
+    "actions": [
+      {
+        "hit": false,
+        "fault": "PURE"
+      },
+      {
+        "hit": false,
+        "fault": "PURE"
+      },
+      {
+        "hit": false,
+        "fault": "PURE"
+      },
+      {
+        "hit": false,
+        "fault": "PURE"
+      },
+      {
+        "hit": true,
+        "fault": null
+      },
+      {
+        "hit": true,
+        "fault": null
+      },
+      {
+        "hit": true,
+        "fault": null
+      },
+      {
+        "hit": true,
+        "fault": null
+      },
+      {
+        "hit": false,
+        "fault": "PURE"
+      },
+      {
+        "hit": true,
+        "fault": null
+      },
+      {
+        "hit": true,
+        "fault": null
+      },
+      {
+        "hit": false,
+        "fault": "PURE"
+      },
+      {
+        "hit": false,
+        "fault": "PURE"
+      },
+      {
+        "hit": true,
+        "fault": null
+      },
+      {
+        "hit": true,
+        "fault": null
+      },
+      {
+        "hit": true,
+        "fault": null
+      }
+    ],
+    "elapsed": 38000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 440,
+      "correct": 11,
+      "total": 16,
+      "elapsed": 38000,
+      "at": 1797692857110,
+      "algorithm": "fifo",
+      "level": 1,
+      "mode": "vm",
+      "faults": 10,
+      "expected": [
+        {
+          "page": 3,
+          "access": "R",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            3
+          ]
+        },
+        {
+          "page": 0,
+          "access": "R",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            3,
+            0
+          ]
+        },
+        {
+          "page": 1,
+          "access": "R",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "page": 7,
+          "access": "R",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            7,
+            0,
+            1
+          ]
+        },
+        {
+          "page": 2,
+          "access": "R",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            7,
+            2,
+            1
+          ]
+        },
+        {
+          "page": 9,
+          "access": "R",
+          "hit": false,
+          "fault": "PROT",
+          "frames": [
+            7,
+            2,
+            1
+          ]
+        },
+        {
+          "page": 1,
+          "access": "R",
+          "hit": true,
+          "fault": null,
+          "frames": [
+            7,
+            2,
+            1
+          ]
+        },
+        {
+          "page": 1,
+          "access": "R",
+          "hit": true,
+          "fault": null,
+          "frames": [
+            7,
+            2,
+            1
+          ]
+        },
+        {
+          "page": 0,
+          "access": "W",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            7,
+            2,
+            0
+          ]
+        },
+        {
+          "page": 7,
+          "access": "W",
+          "hit": true,
+          "fault": null,
+          "frames": [
+            7,
+            2,
+            0
+          ]
+        },
+        {
+          "page": 0,
+          "access": "R",
+          "hit": true,
+          "fault": null,
+          "frames": [
+            7,
+            2,
+            0
+          ]
+        },
+        {
+          "page": 4,
+          "access": "W",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "page": 0,
+          "access": "W",
+          "hit": true,
+          "fault": null,
+          "frames": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "page": 4,
+          "access": "W",
+          "hit": true,
+          "fault": null,
+          "frames": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "page": 7,
+          "access": "R",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            4,
+            7,
+            0
+          ]
+        },
+        {
+          "page": 1,
+          "access": "W",
+          "hit": false,
+          "fault": "PURE",
+          "frames": [
+            4,
+            7,
+            1
+          ]
+        }
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  },
+  {
+    "mode": "deadlock",
+    "algorithm": "avoidance",
+    "token": "eyJwbGF5ZXIiOnsibmFtZSI6IkZpeHR1cmUiLCJ1c24iOiJGSVgwMSJ9LCJhbGxvY2F0aW9uIjpbWzAsNCw1XSxbMSwzLDVdLFswLDIsMF0sWzAsMiwxXV0sIm1heCI6W1s1LDUsNV0sWzMsMyw1XSxbMiwzLDFdLFszLDMsMV1dLCJhdmFpbGFibGUiOlsxLDUsNl0sImFsZ29yaXRobSI6ImF2b2lkYW5jZSIsImxldmVsIjoxLCJtb2RlIjoiZGVhZGxvY2siLCJjcmVhdGVkQXQiOjE3OTc2OTI4NTcxNjd9.SSmgm2fp_kDzloru3re_1Ui4waNghgn_NGsiVUX7CZ8",
+    "session_payload": {
+      "allocation": [
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "max": [
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "available": [
+        1,
+        5,
+        6
+      ],
+      "algorithm": "avoidance",
+      "level": 1,
+      "mode": "deadlock"
+    },
+    "actions": [
+      {
+        "pid": 0,
+        "req": [
+          1,
+          1,
+          0
+        ],
+        "grant": false
+      },
+      {
+        "pid": 1,
+        "req": [
+          1,
+          0,
+          0
+        ],
+        "grant": true
+      },
+      {
+        "pid": 2,
+        "req": [
+          1,
+          1,
+          1
+        ],
+        "grant": false
+      },
+      {
+        "pid": 3,
+        "req": [
+          1,
+          1,
+          0
+        ],
+        "grant": false
+      },
+      {
+        "pid": 0,
+        "req": [
+          1,
+          1,
+          0
+        ],
+        "grant": false
+      },
+      {
+        "pid": 1,
+        "req": [
+          1,
+          0,
+          0
+        ],
+        "grant": false
+      },
+      {
+        "pid": 2,
+        "req": [
+          1,
+          1,
+          1
+        ],
+        "grant": true
+      },
+      {
+        "pid": 3,
+        "req": [
+          1,
+          1,
+          0
+        ],
+        "grant": false
+      }
+    ],
+    "elapsed": 45000,
+    "hints": 1,
+    "node_result": {
+      "name": "Fixture",
+      "usn": "FIX01",
+      "score": 410,
+      "correct": 6,
+      "total": 8,
+      "elapsed": 45000,
+      "at": 1797692857508,
+      "algorithm": "avoidance",
+      "level": 1,
+      "mode": "deadlock",
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "hintsUsed": 1,
+      "hintPenalty": 40
+    }
+  }
+]

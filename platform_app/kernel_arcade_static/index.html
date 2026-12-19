@@ -1,0 +1,669 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KERNEL ARCADE — Game Floor</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ka-embed.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ka-theme")||"dark"}catch(e){}</script></head><body>
+<a href="#" id="home-btn" class="home-btn" title="Back to home">⌂ HOME</a>
+<main>
+<section id="welcome" class="panel welcome"><p class="eyebrow">OPERATING SYSTEMS // MISSION 01</p><h1>KERNEL <span>ARCADE</span></h1><p class="tagline">Become the Scheduler. Beat the Clock. Rule the CPU.</p>
+<div class="xp-wrap" id="xp-display">
+  <span class="xp-rank" id="xp-rank">🥚 INTERN</span>
+  <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+  <span class="xp-num" id="xp-num">0 XP</span>
+</div>
+<form id="player-form">
+  <label>Name<input required name="name" maxlength="30" placeholder="Your name"></label>
+  <label>USN<input required name="usn" maxlength="30" placeholder="e.g. 1DS23CS001"></label>
+  <div class="mission-select">
+    <label>Mode
+      <select name="mode" id="mode-select">
+        <option value="">— Select game type —</option>
+        <option value="scheduler">CPU Scheduling</option>
+        <option value="memory">Memory Management (Page Replacement)</option>
+        <option value="disk">Disk Scheduling</option>
+        <option value="alloc">Memory Allocation (Holes)</option>
+        <option value="deadlock">Deadlock Management (Banker's)</option>
+        <option value="vm">Virtual Memory / Demand Paging</option>
+        <option value="fs">File System Allocation</option>
+        <option value="sync">Synchronization (Critical Section → Semaphores)</option>
+        <option value="lockdown">Lockdown (Mutex &amp; Semaphores, hands-on)</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="algo-select-container" hidden>
+    <label>Algorithm
+      <select name="algorithm" id="algo-select">
+        <option value="fcfs">First-Come-First-Served (FCFS)</option>
+        <option value="sjf">Shortest Job First (SJF)</option>
+        <option value="rr">Round Robin (RR, q=3)</option>
+        <option value="priority">Priority Scheduling</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="memory-algo-container" hidden>
+    <label>Algorithm
+      <select name="mem-algo" id="memory-algo-select">
+        <option value="fifo">FIFO (First-In-First-Out)</option>
+        <option value="lru">LRU (Least Recently Used)</option>
+        <option value="optimal">Optimal (Belady's)</option>
+        <option value="clock">Clock (Second Chance)</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="disk-algo-container" hidden>
+    <label>Algorithm
+      <select name="disk-algo" id="disk-algo-select">
+        <option value="fcfs">FCFS (First-Come-First-Served)</option>
+        <option value="sstf">SSTF (Shortest Seek Time First)</option>
+        <option value="scan">SCAN (Elevator)</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="alloc-algo-container" hidden>
+    <label>Strategy
+      <select name="alloc-algo" id="alloc-algo-select">
+        <option value="first">First Fit</option>
+        <option value="best">Best Fit</option>
+        <option value="worst">Worst Fit</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="deadlock-algo-container" hidden>
+    <label>Approach
+      <select name="deadlock-algo" id="deadlock-algo-select">
+        <option value="avoidance">Deadlock Avoidance (Banker's)</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="vm-algo-container" hidden>
+    <label>Policy
+      <select name="vm-algo" id="vm-algo-select">
+        <option value="fifo">Demand Paging (FIFO)</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="fs-algo-container" hidden>
+    <label>Allocation Method
+      <select name="fs-algo" id="fs-algo-select">
+        <option value="contiguous">Contiguous Allocation</option>
+        <option value="linked">Linked Allocation</option>
+        <option value="indexed">Indexed Allocation</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="sync-algo-container" hidden>
+    <label>Topic
+      <select name="sync-algo" id="sync-algo-select">
+        <option value="critical">The Critical-Section Problem</option>
+        <option value="peterson">Peterson's Solution</option>
+        <option value="hardware">Hardware Support for Synchronization (TSL / Swap)</option>
+        <option value="mutex">Mutex Locks</option>
+        <option value="semaphore">Semaphores</option>
+      </select>
+    </label>
+  </div>
+  <div class="mission-select" id="lockdown-algo-container" hidden>
+    <label>Primitive
+      <select name="lockdown-algo" id="lockdown-algo-select">
+        <option value="mutex">Mutex Lock — one owner, non-recursive</option>
+        <option value="binary">Binary Semaphore — S is 0 or 1, no owner</option>
+        <option value="counting">Counting Semaphore — N permits, shared pool</option>
+      </select>
+    </label>
+  </div>
+  <button>START MISSION <b>→</b></button>
+</form>
+<button type="button" id="help-btn" class="help-open">📖 HOW TO PLAY — full rules for every game</button>
+<button type="button" id="about-btn" class="help-open about-open">👤 ABOUT — project &amp; author</button>
+<small class="algo-desc" id="algo-desc">Select a game mode to choose your algorithm.</small>
+<div class="kbd-hints" id="welcome-kbd"></div>
+</section>
+
+<section id="game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="mission-label">FIRST SHIFT · FCFS</small></div>
+  <div class="stat">SCORE <strong id="score">0</strong></div>
+  <div class="stat">COMBO <strong id="combo">×1</strong></div>
+  <div class="stat">TIME <strong id="timer">00:00</strong></div>
+  <button class="mute-btn" id="mute-toggle" title="Sound on/off">🔊</button>
+</header>
+<div class="notice" id="notice">Select the process that arrived first, then deploy it to the CPU.</div>
+<section class="core panel">
+  <div class="cpu-glow"></div>
+  <p>CPU CORE</p>
+  <div id="cpu" class="cpu" aria-label="CPU drop zone">IDLE <em>⚡</em></div>
+  <div class="stability"><span>SYSTEM STABILITY</span><div><b id="stability"></b></div><strong id="stability-text">100%</strong></div>
+</section>
+<div class="grid">
+  <section class="panel queue">
+    <div class="section-title">READY QUEUE <small id="clock">SYSTEM TIME 0</small></div>
+    <div id="cards" class="cards"></div>
+    <p class="kbd-hints">Keys: <span class="kbd">1</span>-<span class="kbd">9</span> pick · <span class="kbd">D</span> deploy · <span class="kbd">H</span> hint</p>
+  </section>
+  <aside class="panel status">
+    <div class="section-title">SYSTEM STATUS</div>
+    <p>CPU Usage <b id="usage">100%</b></p>
+    <p>Avg Wait <b id="wait">0.0</b></p>
+    <p>Context <b id="context">0</b></p>
+    <p>Accuracy <b id="accuracy">—</b></p>
+    <button class="hint" id="hint">🧠 HINT <small>−75 points</small></button>
+  </aside>
+</div>
+<section class="panel timeline">
+  <div class="section-title">GANTT TIMELINE</div>
+  <div id="gantt"></div>
+</section>
+</section>
+
+<!-- MEMORY MANAGEMENT GAME SECTION -->
+<section id="memory-game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="memory-mission-label">MEMORY SHIFT 1 · FIFO</small></div>
+  <div class="stat">SCORE <strong id="memory-score">0</strong></div>
+  <div class="stat">STREAK <strong id="memory-streak">0</strong></div>
+  <div class="stat">TIME <strong id="memory-timer">00:00</strong></div>
+  <button class="mute-btn" id="mute-toggle-mem" title="Sound on/off">🔊</button>
+</header>
+
+<div class="notice" id="memory-notice">Step 1: Page <strong id="current-ref">1</strong> is referenced. <span class="instruction">Choose your prediction when the controls appear.</span></div>
+<div class="kbd-hints memory-controls" id="memory-controls">Controls: <span class="kbd">H</span> HIT · <span class="kbd">M</span> MISS · <span class="kbd">←</span><span class="kbd">→</span> choose victim · <span class="kbd">1</span>-<span class="kbd">9</span> choose frame · <span class="kbd">Enter</span> submit · <span class="kbd">U</span> hint</div>
+
+<div class="grid compact">
+  <!-- LEFT COLUMN: prediction + frames -->
+  <div class="panel stack">
+    <div class="panel predictions compact">
+      <div class="section-title">PREDICTION</div>
+      <div id="predict-step1" class="predict-step active">
+        <div class="prediction-buttons">
+          <button class="pred-btn hit large" data-pred="hit"><span class="btn-icon">✓</span><span class="btn-label">HIT</span></button>
+          <button class="pred-btn miss large" data-pred="miss"><span class="btn-icon">✗</span><span class="btn-label">MISS</span></button>
+        </div>
+      </div>
+      <div id="predict-step2" class="predict-step" hidden>
+        <p class="step2-prompt">Frames FULL — which page gets <strong>EVICTED</strong>?</p>
+        <div class="victim-grid" id="victim-grid"></div>
+        <button id="submit-prediction" class="submit-btn" disabled>SUBMIT</button>
+      </div>
+      <div id="predict-result" class="predict-result" hidden></div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title">FRAMES <small id="memory-frames">4 FRAMES</small> · FAULTS <b id="memory-faults">0</b></div>
+      <div id="frames" class="frames"></div>
+      <button class="hint" id="memory-hint">💡 HINT <small>−50</small></button>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: ref string + page table + log -->
+  <div class="panel stack">
+    <div class="panel">
+      <div class="section-title">REFERENCE STRING <small id="memory-pos">STEP 1 / 20</small></div>
+      <div id="ref-string" class="ref-string"></div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title">PAGE TABLE</div>
+      <div id="page-table" class="page-table"></div>
+    </div>
+
+    <div class="panel timeline compact">
+      <div class="section-title">LOG</div>
+      <div id="memory-log" class="memory-log"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- DISK SCHEDULING GAME SECTION -->
+<section id="disk-game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="disk-mission-label">DISK SHIFT 1 · FCFS</small></div>
+  <div class="stat">SCORE <strong id="disk-score">0</strong></div>
+  <div class="stat">SEEK <strong id="disk-seek">0</strong></div>
+  <div class="stat">TIME <strong id="disk-timer">00:00</strong></div>
+  <button class="mute-btn" data-mute title="Sound on/off">🔊</button>
+</header>
+<div class="notice" id="disk-notice">Pick the next track the disk head services.</div>
+
+<div class="grid compact">
+  <section class="panel queue">
+    <div class="section-title">DISK TRACKS <small id="disk-progress">NEXT: 0/8</small></div>
+    <div id="disk-track-strip" class="track-strip"></div>
+    <p class="kbd-hints">Keys: <span class="kbd">←</span><span class="kbd">→</span> move · <span class="kbd">Enter</span> pick</p>
+  </section>
+  <aside class="panel status">
+    <div class="section-title">YOUR ORDER</div>
+    <div id="disk-my-order" class="my-order"></div>
+    <p>Head at: <b id="disk-head-pos">—</b></p>
+    <p>Seek so far: <b id="disk-seek-so-far">0</b></p>
+    <button class="hint" id="disk-hint">💡 HINT <small>−60 pts</small></button>
+    <button id="disk-reset" style="margin-top:8px">↺ RESET</button>
+  </aside>
+</div>
+<div class="panel predictions">
+  <button id="disk-submit" class="submit-btn">SUBMIT ORDER</button>
+  <div id="disk-result" class="predict-result" hidden></div>
+</div>
+<section class="panel timeline compact">
+  <div class="section-title">SERVICE PATH</div>
+  <div id="disk-path"></div>
+</section>
+</section>
+
+<!-- MEMORY ALLOCATION GAME SECTION -->
+<section id="alloc-game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="alloc-mission-label">ALLOC SHIFT 1 · FIRST FIT</small></div>
+  <div class="stat">SCORE <strong id="alloc-score">0</strong></div>
+  <div class="stat">STREAK <strong id="alloc-streak">0</strong></div>
+  <div class="stat">TIME <strong id="alloc-timer">00:00</strong></div>
+  <button class="mute-btn" data-mute title="Sound on/off">🔊</button>
+</header>
+<div class="notice" id="alloc-notice"></div>
+
+<div class="grid compact">
+  <section class="panel queue">
+    <div class="section-title">MEMORY HOLES <small>← → pick · Enter confirm</small></div>
+    <div id="alloc-holes" class="alloc-holes"></div>
+  </section>
+  <aside class="panel status">
+    <div class="section-title">REQUEST QUEUE</div>
+    <div id="alloc-reqs" class="alloc-reqs"></div>
+    <p>Current: <b id="alloc-cur">—</b> KB</p>
+    <button class="hint" id="alloc-hint">💡 HINT <small>−40 pts</small></button>
+    <button id="alloc-confirm" class="submit-btn" style="margin-top:8px">CONFIRM</button>
+    <button id="alloc-skip" style="margin-top:8px">⏭ SKIP</button>
+  </aside>
+</div>
+<div class="panel predictions">
+  <div id="alloc-feedback" class="predict-result" hidden></div>
+</div>
+<section class="panel timeline compact">
+  <div class="section-title">ALLOCATION MAP</div>
+  <div id="alloc-map"></div>
+</section>
+</section>
+
+<!-- DEADLOCK MANAGEMENT GAME -->
+<section id="deadlock-game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="dl-mission-label">DEADLOCK SHIFT 1 · BANKER'S</small></div>
+  <div class="stat">SCORE <strong id="dl-score">0</strong></div>
+  <div class="stat">STREAK <strong id="dl-streak">0</strong></div>
+  <div class="stat">TIME <strong id="dl-timer">00:00</strong></div>
+  <button class="mute-btn" data-mute title="Sound on/off">🔊</button>
+</header>
+<div class="notice" id="dl-notice">A process requests resources. Grant it only if the state stays SAFE.</div>
+
+<section class="panel dl-guide" aria-label="How Banker’s Algorithm works">
+  <div class="section-title">BANKER’S ALGORITHM · DECIDE IN THIS ORDER</div>
+  <div class="dl-steps">
+    <article><b><span>1</span> Check limits</b><p>Request must be ≤ this process’s <strong>Need</strong> and the system’s <strong>Available</strong> amount. If either check fails, deny.</p></article>
+    <article><b><span>2</span> Pretend to grant</b><p>Subtract the request from Available and add it to the process’s Allocation. Then check if the new state is safe.</p></article>
+    <article><b><span>3</span> Find a finish order</b><p>If every process could finish in some order and return its resources, grant. If not, deny: the state is unsafe (deadlock is possible, not already happening).</p></article>
+  </div>
+  <div class="dl-key"><span><b>Need</b> = Maximum − Allocation</span><span><b>Allocation</b> = held now</span><span><b>Available</b> = free now</span></div>
+</section>
+
+<div class="grid compact">
+  <section class="panel queue">
+    <div class="section-title">RESOURCE STATE</div>
+    <div id="dl-state" class="dl-state"></div>
+  </section>
+  <aside class="panel status">
+    <div class="section-title">INCOMING REQUEST</div>
+    <p class="dl-request-help">Should this request be granted while keeping the system safe?</p>
+    <div id="dl-request" class="dl-request"></div>
+    <div class="dl-actions">
+      <button id="dl-grant" class="submit-btn">✓ GRANT</button>
+      <button id="dl-deny" class="submit-btn deny">✗ DENY</button>
+    </div>
+    <button class="hint" id="dl-hint">💡 HINT <small>−40 pts</small></button>
+    <div id="dl-feedback" class="predict-result" hidden></div>
+  </aside>
+</div>
+<section class="panel timeline compact">
+  <div class="section-title">SAFE SEQUENCE LOG</div>
+  <p class="dl-log-help">A safe sequence is one possible order in which every process can finish and release its resources.</p>
+  <div id="dl-log"></div>
+</section>
+</section>
+
+<!-- VIRTUAL MEMORY / DEMAND PAGING GAME -->
+<section id="vm-game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="vm-mission-label">VM SHIFT 1 · DEMAND PAGING</small></div>
+  <div class="stat">SCORE <strong id="vm-score">0</strong></div>
+  <div class="stat">FAULTS <strong id="vm-faults">0</strong></div>
+  <div class="stat">TIME <strong id="vm-timer">00:00</strong></div>
+  <button class="mute-btn" data-mute title="Sound on/off">🔊</button>
+</header>
+<div class="notice" id="vm-notice">For each page reference, decide whether it is a hit or what kind of fault occurred.</div>
+
+<div class="grid compact">
+  <section class="panel queue">
+    <div class="section-title">PAGE FRAMES <small>pages currently in memory</small></div>
+    <div id="vm-frames" class="vm-frames"></div>
+    <div class="vm-key"><b>REFERENCE STREAM</b><span><strong>R</strong> = read</span><span><strong>W</strong> = write</span><span>Glowing tile = current page request</span></div>
+    <div id="vm-refs" class="vm-refs"></div>
+  </section>
+  <aside class="panel status">
+    <div class="section-title">CURRENT REFERENCE</div>
+    <div id="vm-current" class="vm-current"></div>
+    <p class="vm-question">Choose the result for this page and access type.</p>
+    <div class="vm-choices" id="vm-choices"></div>
+    <button class="hint" id="vm-hint">💡 HINT <small>−40 pts</small></button>
+    <div id="vm-feedback" class="predict-result" hidden></div>
+  </aside>
+</div>
+<section class="panel timeline compact">
+  <div class="section-title">PAGE FAULT LOG</div>
+  <p class="vm-log-help">Each row records the page, read/write access, and what happened.</p>
+  <div id="vm-log"></div>
+</section>
+</section>
+
+<!-- FILE SYSTEM ALLOCATION GAME -->
+<section id="fs-game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="fs-mission-label">FILE SHIFT 1 · CONTIGUOUS</small></div>
+  <div class="stat">SCORE <strong id="fs-score">0</strong></div>
+  <div class="stat">FILE <strong id="fs-progress">0/0</strong></div>
+  <div class="stat">TIME <strong id="fs-timer">00:00</strong></div>
+  <button class="mute-btn" data-mute title="Sound on/off">🔊</button>
+</header>
+<div class="notice" id="fs-notice">Click disk blocks to allocate this file, then confirm.</div>
+
+<div class="panel fs-howto"><div class="fs-howto-title">HOW TO PLAY</div><div class="fs-howto-steps"><span><b>1</b> Read the current file and method rule.</span><span><b>2</b> Select its required free block(s).</span><span><b>3</b> Check the block list and confirm.</span></div></div>
+
+<div class="grid compact">
+  <section class="panel queue">
+    <div class="section-title">FILE QUEUE <small>allocate in order — current file is highlighted</small></div>
+    <div id="fs-files" class="fs-files"></div>
+    <div class="section-title" style="margin:18px 0 16px">DISK BLOCKS <small id="fs-free-count">Select blocks for the current file</small></div>
+    <div id="fs-disk" class="fs-disk"></div>
+    <div class="fs-legend"><span><i class="free-key"></i> Free</span><span><i class="selected-key"></i> Selected</span><span><i class="used-key"></i> In use</span></div>
+  </section>
+  <aside class="panel status">
+    <div class="section-title">YOUR SELECTION <small>blocks chosen for the current file</small></div>
+    <div class="fs-selection"><span id="fs-selected-label">Selected blocks</span><b id="fs-selected">None</b></div>
+    <div class="fs-actions"><button id="fs-confirm" class="submit-btn">CONFIRM ALLOCATION</button>
+    <button id="fs-clear">↺ CLEAR SELECTION</button>
+    <button id="fs-skip" hidden>⤼ SKIP FILE (NO SPACE)</button></div>
+    <button class="hint" id="fs-hint">💡 HINT <small>−40 pts</small></button>
+    <div id="fs-feedback" class="predict-result" hidden></div>
+  </aside>
+</div>
+<section class="panel timeline compact">
+  <div class="section-title">ALLOCATION LOG</div>
+  <p class="fs-log-help">Completed files and the disk blocks used for each one.</p>
+  <div id="fs-log"></div>
+</section>
+</section>
+
+<section id="result" class="panel result" hidden></section>
+<section class="panel leaderboard" id="leaderboard-panel">
+  <div class="section-title">🏆 LIVE LEADERBOARD <button id="refresh">REFRESH</button></div>
+  <ol id="board"></ol>
+</section>
+<section class="panel ach-shelf">
+  <div class="section-title">🎖️ ACHIEVEMENTS</div>
+  <div class="ach-grid" id="ach-grid"></div>
+</section>
+<!-- SYNCHRONIZATION LAB -->
+<section id="sync-game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="sync-mission-label">SYNC LAB · CRITICAL SECTION</small></div>
+  <div class="stat">SCORE <strong id="sync-score">0</strong></div>
+  <div class="stat">STEP <strong id="sync-progress">0/0</strong></div>
+  <div class="stat">TIME <strong id="sync-timer">00:00</strong></div>
+  <button class="mute-btn" data-mute title="Sound on/off">🔊</button>
+</header>
+<div class="notice" id="sync-notice">Read the system state, then call what happens next.</div>
+
+<div class="grid compact">
+  <section class="panel queue">
+    <div class="section-title">SYSTEM STATE <small>the machine right now</small></div>
+    <div id="sync-viz" class="sync-viz"></div>
+    <div id="sync-state" class="sync-state"></div>
+    <div class="section-title" style="margin:18px 0 12px">EVENT TRACE <small>everything that has run so far</small></div>
+    <div id="sync-trace" class="sync-trace"></div>
+  </section>
+  <aside class="panel status">
+    <div class="section-title">YOUR CALL <small>for the current event</small></div>
+    <div id="sync-question" class="sync-question"></div>
+    <div class="sync-choices" id="sync-choices"></div>
+    <button class="hint" id="sync-hint">💡 HINT <small>−40 pts</small></button>
+    <div id="sync-feedback" class="predict-result" hidden></div>
+  </aside>
+</div>
+<section class="panel timeline compact">
+  <div class="section-title">ANSWER LOG</div>
+  <p class="sync-log-help">Every call you made, and what actually happens.</p>
+  <div id="sync-log"></div>
+</section>
+</section>
+
+<!-- LOCKDOWN: MUTEX & SEMAPHORE CONTROL ROOM -->
+<section id="lockdown-game" hidden>
+<header>
+  <div class="brand">KERNEL <i>ARCADE</i><small id="lockdown-mission-label">LOCKDOWN · MUTEX LOCK</small></div>
+  <div class="stat">SCORE <strong id="lockdown-score">0</strong></div>
+  <div class="stat">STEP <strong id="lockdown-progress">0/0</strong></div>
+  <div class="stat">TIME <strong id="lockdown-timer">00:00</strong></div>
+  <button class="mute-btn" data-mute title="Sound on/off">🔊</button>
+</header>
+<div class="notice" id="lockdown-notice">Read the resource state, then make the next call.</div>
+
+<div class="grid compact">
+  <section class="panel queue">
+    <div class="section-title">RESOURCE STATE <small>the primitive right now</small></div>
+    <div id="lockdown-viz" class="sync-viz"></div>
+    <div id="lockdown-state" class="sync-state"></div>
+    <div class="section-title" style="margin:18px 0 12px">CALL TRACE <small>what the controller has done</small></div>
+    <div id="lockdown-trace" class="sync-trace"></div>
+  </section>
+  <aside class="panel status">
+    <div class="section-title">YOUR CALL <small>for this request</small></div>
+    <div id="lockdown-question" class="sync-question"></div>
+    <div class="sync-choices" id="lockdown-choices"></div>
+    <button class="hint" id="lockdown-hint">💡 HINT <small>−40 pts</small></button>
+    <div id="lockdown-feedback" class="predict-result" hidden></div>
+  </aside>
+</div>
+<section class="panel timeline compact">
+  <div class="section-title">CALL LOG</div>
+  <p class="sync-log-help">Every call you made, and the rule it breaks or obeys.</p>
+  <div id="lockdown-log"></div>
+</section>
+</section>
+
+<!-- HELP / RULES -->
+<button type="button" id="help-fab" class="help-fab" title="How to play — full rules">?</button>
+<div id="help-overlay" hidden>
+<div class="help-panel">
+  <header class="help-head">
+    <h2>HOW TO PLAY</h2>
+    <button type="button" id="help-close" class="help-close">✕ CLOSE</button>
+  </header>
+  <p class="help-lede">Every game in KERNEL ARCADE is a sequence of decisions. You are shown the current state, you make one call, and you are told immediately whether it was right and why. This page has the full rules for each one — click a heading to open it.</p>
+  <nav class="help-toc" id="help-toc"></nav>
+
+  <div class="help-body">
+    <details class="help-sec"><summary>0 · The basics: scoring, hints, controls</summary>
+      <ul>
+        <li><b>Start a mission:</b> type your name and USN, choose a <b>Mode</b>, then an <b>Algorithm / Policy</b> for that mode, then press <b>START MISSION</b>. Your name and USN are remembered on this browser.</li>
+        <li><b>One decision at a time.</b> Each mission is a queue of decisions. You answer, you get instant feedback ("✓ Correct" or an explanation of what was wrong), and the next decision appears.</li>
+        <li><b>Scoring.</b> Points per correct answer differ per mode (50–100). A perfect run adds a large bonus (300–500). You also earn a time bonus that shrinks the longer you take, and lose points for wrong answers. Your final score goes to the shared leaderboard (top 20).</li>
+        <li><b>Streak.</b> Consecutive correct answers build a streak, shown in the results.</li>
+        <li><b>HINT</b> reveals the answer for the <i>current</i> decision and costs points (−40 to −75). Hints are recorded on your result.</li>
+        <li><b>Controls.</b> <span class="kbd">1</span>–<span class="kbd">9</span> pick an option or card, <span class="kbd">D</span> deploy (CPU scheduling), <span class="kbd">H</span> hint, <span class="kbd">Enter</span> confirm where a confirm button exists.</li>
+        <li><b>XP.</b> Score converts to XP and levels, shown at the top of the home screen. Winning a mode with every algorithm unlocks achievements.</li>
+      </ul>
+    </details>
+
+    <details class="help-sec"><summary>1 · CPU Scheduling</summary>
+      <p>You get a set of processes, each with an <b>arrival</b> time, a <b>burst</b> (how long it needs the CPU), and a <b>priority</b>. Repeatedly pick which process the CPU runs next, until every process has finished. You may only pick a process that has already arrived.</p>
+      <table class="help-table">
+        <tr><th>Algorithm</th><th>Pick next</th></tr>
+        <tr><td>FCFS</td><td>The process that arrived earliest. Ties → lower id first.</td></tr>
+        <tr><td>SJF</td><td>Among the arrived processes, the one with the shortest burst. Non-preemptive: the running process finishes its burst.</td></tr>
+        <tr><td>RR (q = 3)</td><td>The process at the head of the ready queue. It runs for 3 units, then goes to the back of the queue.</td></tr>
+        <tr><td>Priority</td><td>The arrived process with the highest priority — <b>lower number = higher priority</b>.</td></tr>
+      </table>
+    </details>
+
+    <details class="help-sec"><summary>2 · Memory Management — Page Replacement</summary>
+      <p>You get a <b>reference string</b> (a sequence of page numbers) and a fixed number of <b>frames</b>. For each reference decide <b>HIT</b> (the page is already loaded) or <b>MISS</b>, and if it is a miss, which page gets evicted — the <b>victim</b>.</p>
+      <table class="help-table">
+        <tr><th>Policy</th><th>Victim</th></tr>
+        <tr><td>FIFO</td><td>The page that has been in memory the longest (loaded earliest).</td></tr>
+        <tr><td>LRU</td><td>The page that was used least recently.</td></tr>
+        <tr><td>Optimal</td><td>The page that will not be used for the longest time in the future. Needs the whole string up front — a theoretical best case.</td></tr>
+        <tr><td>Clock</td><td>A hand sweeps the frames. If a frame's use bit is 1, clear it and move on; evict the first frame whose use bit is 0.</td></tr>
+      </table>
+      <p>If a frame is still empty, the page is loaded there with no eviction. A page already in a frame is a hit and changes nothing.</p>
+    </details>
+
+    <details class="help-sec"><summary>3 · Disk Scheduling</summary>
+      <p>The disk head sits on a track and there is a queue of pending track requests. Each turn, pick the next request to service.</p>
+      <table class="help-table">
+        <tr><th>Algorithm</th><th>Pick next</th></tr>
+        <tr><td>FCFS</td><td>In arrival order, no reordering at all.</td></tr>
+        <tr><td>SSTF</td><td>The request closest to the current head position — shortest seek first.</td></tr>
+        <tr><td>SCAN (elevator)</td><td>Keep moving in the current direction, serving every request on the way, then reverse at the end.</td></tr>
+      </table>
+    </details>
+
+    <details class="help-sec"><summary>4 · Memory Allocation — Holes</summary>
+      <p>Free memory is split into <b>holes</b> of different sizes. A request arrives; pick the hole the strategy would choose.</p>
+      <table class="help-table">
+        <tr><th>Strategy</th><th>Choose</th></tr>
+        <tr><td>First fit</td><td>The first hole (lowest address) that is big enough.</td></tr>
+        <tr><td>Best fit</td><td>The smallest hole that is big enough — leaves the least waste, but creates tiny leftovers.</td></tr>
+        <tr><td>Worst fit</td><td>The largest hole — leaves the biggest remainder.</td></tr>
+      </table>
+    </details>
+
+    <details class="help-sec"><summary>5 · Deadlock Management — Banker's Algorithm</summary>
+      <p>You get an <b>Allocation</b> table (what each process holds), a <b>Max</b> table (what it will ever need), and <b>Available</b> resources. Remaining <b>Need = Max − Allocation</b>. Each turn a process requests resources; decide <b>GRANT</b> or <b>DENY</b> so the system stays <b>SAFE</b>.</p>
+      <p>Deny if the request exceeds that process's remaining Need, or exceeds what is currently Available. Otherwise pretend to grant it and run the safety check: repeatedly find a process whose Need fits within Available, let it finish and release everything it holds. If every process can finish, the state is safe → GRANT. If some process can never finish → the state is unsafe → DENY, even though the resources are physically free.</p>
+    </details>
+
+    <details class="help-sec"><summary>6 · Virtual Memory — Demand Paging</summary>
+      <p>Each reference shows a page number and whether it is a <b>read (R)</b> or a <b>write (W)</b>. Choose the correct outcome.</p>
+      <table class="help-table">
+        <tr><th>Outcome</th><th>When</th></tr>
+        <tr><td>HIT</td><td>The page is already in a frame. Nothing changes.</td></tr>
+        <tr><td>PURE FAULT</td><td>The page is legal but not loaded — the OS must fetch it. If all frames are full, FIFO picks the victim.</td></tr>
+        <tr><td>COW FAULT</td><td>A <b>write</b> to a page marked shared. The OS makes a private copy first, so the other process keeps the original.</td></tr>
+        <tr><td>PROTECTION FAULT</td><td>The reference is outside the process's valid page range (beyond <b>maxPage</b>) — an illegal access. The process is killed, not paged in.</td></tr>
+      </table>
+    </details>
+
+    <details class="help-sec"><summary>7 · File System Allocation</summary>
+      <p>A disk of numbered blocks, some already in use. Files arrive one at a time and must be placed <b>in order</b>. Click the free blocks you want, then press <b>CONFIRM ALLOCATION</b>. Any placement that obeys the method's rule counts as correct — you do not have to guess one specific layout.</p>
+      <table class="help-table">
+        <tr><th>Method</th><th>Legal placement</th></tr>
+        <tr><td>Contiguous</td><td>One unbroken run of adjacent free blocks, exactly the file's size.</td></tr>
+        <tr><td>Linked</td><td>Exactly <i>size</i> free blocks, anywhere on the disk. The links follow block order.</td></tr>
+        <tr><td>Indexed</td><td>One index block plus one block per data block = <i>size</i> + 1 free blocks. The lowest-numbered block you pick is the index block.</td></tr>
+      </table>
+      <p>Clicking a block that is already in use tells you so. If your earlier choices fragment the disk until the current file has nowhere legal to go, a <b>SKIP FILE</b> button appears so the run can still finish — but a skipped file scores nothing.</p>
+    </details>
+
+    <details class="help-sec"><summary>8 · Synchronization — the five topics</summary>
+      <p>This mode walks a real execution, one step at a time, and asks you to call what happens. Each topic is a separate run.</p>
+
+      <h4>The Critical-Section Problem</h4>
+      <p>Two processes interleave: <b>ENTER</b> the critical section, <b>EXIT</b> it, or do <b>WORK</b> outside it. For each event say whether it is <b>LEGAL</b> or a <b>VIOLATION</b>. It is a violation when a process enters while another is already inside (mutual exclusion broken), or when a process exits without holding the critical section. Work outside is always legal. The three requirements a solution must meet: <b>mutual exclusion</b> (never two inside at once), <b>progress</b> (someone can always get in if the section is free), and <b>bounded waiting</b> (no process waits forever).</p>
+
+      <h4>Peterson's Solution</h4>
+      <p>Each process <i>i</i> runs: <code>flag[i] = true; turn = j; while (flag[j] &amp;&amp; turn == j) ;</code> then the critical section, then <code>flag[i] = false;</code>. You are shown <b>flag[0]</b>, <b>flag[1]</b> and <b>turn</b> at the moment a process reaches its while-loop, and must say whether it <b>ENTERS</b> (the condition is false) or <b>SPINS</b> (the condition is true). Because a process only sets <code>turn</code> to the <i>other</i> process, both can never pass at once — that is how it guarantees mutual exclusion without any hardware help.</p>
+
+      <h4>Hardware Support for Synchronization (TSL / Swap)</h4>
+      <p>An atomic <b>TSL</b> (test-and-set-lock) instruction reads the lock and writes 1 in one indivisible step. Predict whether a process <b>ACQUIRES</b> the lock (TSL returned 0 — the lock was free) or <b>SPINS</b> (returned 1 — someone else holds it), and whether a release is legal. Releasing a lock you do not hold is an error. Because TSL is atomic, two processes can never both observe 0 — the second necessarily sees 1. That is the whole point of hardware support.</p>
+
+      <h4>Mutex Locks</h4>
+      <p>A mutex has <code>acquire()</code> and <code>release()</code>. For each call predict one of three outcomes: <b>ACQUIRES</b> (the mutex was free), <b>BLOCKS</b> (another process holds it, so this call waits), or <b>ERROR</b> (this process already holds it — a plain mutex is not recursive, so a second acquire is a bug, not a wait). A <b>release()</b> by a process that does not hold the mutex is also an error.</p>
+
+      <h4>Semaphores</h4>
+      <p>A counting semaphore <b>S</b> with two atomic operations: <b>P(S)</b> (wait) and <b>V(S)</b> (signal). P decrements S if S &gt; 0 and continues; if S is 0 it blocks and joins the queue, leaving S at 0. V increments S — unless a process is blocked, in which case that process is woken and immediately consumes the unit, so S stays the same. For each operation predict the value of S afterwards. A binary semaphore (S limited to 0/1) behaves like a mutex.</p>
+    </details>
+
+    <details class="help-sec"><summary>9 · Lockdown — driving a mutex and semaphores yourself</summary>
+      <p>The sync lab asks you to <i>predict</i> what a primitive does. Lockdown puts you at the controls: a script of threads arrives one request at a time, and you choose the call the controller must make. There are always four candidates:</p>
+      <ul>
+        <li><b>Acquire</b> — <code>lock(m)</code> for a mutex, <code>P(S)</code> for a semaphore. Take a unit if one is free.</li>
+        <li><b>Block</b> — park the thread on the queue because no unit is free.</li>
+        <li><b>Release</b> — <code>unlock(m)</code> / <code>V(S)</code>. Give a unit back; if the queue is not empty it passes straight to the head waiter.</li>
+        <li><b>Refuse</b> — the call is illegal and the OS must raise an error.</li>
+      </ul>
+      <p>The rule you are graded on: <b>a free unit must never sit idle while a thread could take it</b>, and a thread must never be admitted when no unit is free (that is exactly how mutual exclusion breaks).</p>
+
+      <h4>Mutex lock — ownership</h4>
+      <p>Only the <b>owner</b> may unlock. A <code>lock(m)</code> by the thread that already owns it is <b>refused</b>: a plain mutex is not recursive, so it would wait for itself forever. A <code>unlock(m)</code> by a thread that does not own the mutex is also refused.</p>
+
+      <h4>Binary semaphore — no owner</h4>
+      <p>S is only ever 0 or 1, but there is <b>no ownership</b>: the thread that wakes a waiter need not be the one that slept. What still must hold is that a signal cannot invent a permit — you cannot <code>V(S)</code> a unit you never took, or the count drifts above 1.</p>
+
+      <h4>Counting semaphore — N permits</h4>
+      <p>S starts at N (2 or 3 here). Any thread may hold a permit; the pool admits up to N threads at once and queues the rest <b>FIFO</b>. Releasing a permit wakes the oldest waiter and hands the permit over immediately, so the free count does not actually grow while threads are queued.</p>
+
+      <p>Score: <b>70</b> per correct call, <b>+400</b> for a perfect run, <b>+time bonus</b>, <b>−35</b> per wrong call. The hint (−40) names the right call for the current request.</p>
+    </details>
+  </div>
+</div>
+</div>
+<!-- ABOUT / PROJECT + AUTHOR -->
+<div id="about-overlay" hidden>
+<div class="help-panel about-panel">
+  <header class="help-head">
+    <h2>ABOUT</h2>
+    <button type="button" id="about-close" class="help-close">✕ CLOSE</button>
+  </header>
+  <p class="help-lede"><b>KERNEL ARCADE</b> is a Socratic study game for <b>Operating Systems</b>. Instead of reading a worked example, you predict what the OS will do next — the server then runs the real algorithm and grades your call. It was built as a course project for the VTU <b>BCD305 Operating Systems</b> syllabus.</p>
+
+  <div class="about-profile">
+    <div class="about-avatar">MB</div>
+    <div class="about-who">
+      <h3>Mahesh Basavaraj</h3>
+      <p class="about-role">Designer &amp; developer — algorithms, game logic, and interface</p>
+      <div class="about-links">
+        <a href="https://github.com/maheshbasavaraj" target="_blank" rel="noopener">GitHub · @maheshbasavaraj ↗</a>
+        <a href="mailto:bmaheshbasavaraj@gmail.com">bmaheshbasavaraj@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h4>THE IDEA</h4>
+      <p>Learning an algorithm by watching it run feels like understanding it. It isn't. Every mode here hides the outcome until you commit, so the gap between your prediction and the real result is where the learning happens.</p>
+    </div>
+    <div class="about-card">
+      <h4>HOW IT GRADES</h4>
+      <p>The server generates each puzzle, keeps the answer key, and only computes the solution when you submit. The answer is never sent to the browser, so inspecting the page or editing the client cannot reveal it or inflate a score.</p>
+    </div>
+    <div class="about-card">
+      <h4>BUILT WITH</h4>
+      <p>Plain <b>Node.js</b> (built-in <code>http</code>, zero runtime dependencies), vanilla JavaScript and CSS, and the <b>Web Audio API</b> for sound — no asset files, no frameworks, no build step. Tests run on <code>node --test</code>.</p>
+    </div>
+    <div class="about-card">
+      <h4>THE MODES</h4>
+      <p><b>9</b> modes: CPU Scheduling, Page Replacement, Disk Scheduling, Memory Allocation, Deadlock Avoidance, Demand Paging, File System Allocation, Synchronization (critical sections, Peterson's, TSL, mutexes, semaphores), and Lockdown — where you drive a mutex, a binary semaphore or a counting semaphore yourself.</p>
+    </div>
+  </div>
+
+  <h4 class="about-h">Syllabus map</h4>
+  <table class="help-table">
+    <tr><th>Module</th><th>Topic</th><th>Mode</th></tr>
+    <tr><td>Process scheduling</td><td>FCFS, SJF, RR, Priority</td><td>CPU Scheduling</td></tr>
+    <tr><td>Memory management</td><td>Paging, page replacement</td><td>Page Replacement, Memory Allocation</td></tr>
+    <tr><td>Deadlocks</td><td>Characterization, Banker's algorithm</td><td>Deadlock Management</td></tr>
+    <tr><td>Virtual memory</td><td>Demand paging, faults, copy-on-write</td><td>Virtual Memory</td></tr>
+    <tr><td>File systems</td><td>Contiguous, linked, indexed allocation</td><td>File System</td></tr>
+    <tr><td>Process synchronization</td><td>Critical section, Peterson's, TSL, semaphores</td><td>Synchronization</td></tr>
+    <tr><td>Process synchronization</td><td>Mutex locks, binary &amp; counting semaphores</td><td>Lockdown</td></tr>
+  </table>
+
+  <p class="about-foot">Built for Operating Systems coursework. No accounts, no tracking — your name and USN stay in this browser, and only the leaderboard entry is stored on the class server.</p>
+</div>
+</div>
+</main><script src="audio.js"></script><script src="algos.js"></script><script>/* platform mount: game floor lives under /kernel-arcade/ */(function(){var f=window.fetch.bind(window);window.fetch=function(u,o){if(typeof u==="string"&&u.indexOf("/api/")===0)u="/kernel-arcade"+u;return f(u,o);};})();</script><script src="app.js"></script><script src="ka-embed.js"></script></body></html>

@@ -41,6 +41,7 @@ from dsds.web.app import app as dsds_app  # noqa: E402
 
 from platform_app.game_forge import app as game_forge_app  # noqa: E402
 from platform_app.game_forge import mcp_app as game_mcp_app  # noqa: E402
+from platform_app.kernel_arcade import app as kernel_arcade_app  # noqa: E402
 from platform_app.swe_quiz import app as swe_quiz_app  # noqa: E402
 
 configure_logging()
@@ -53,9 +54,10 @@ app = FastAPI(
     version="1.1.0",
     lifespan=game_mcp_app.lifespan,
     description=(
-        "One origin for the Super Learning World hub and its three modules: "
-        "Game Forge (`/game-forge/`), Data Structure Design Studio (`/dsds/`) "
-        "and SWE Quiz (`/swe-quiz/`). Each mounted module exposes its own "
+        "One origin for the Super Learning World hub and its four modules: "
+        "Game Forge (`/game-forge/`), Data Structure Design Studio (`/dsds/`), "
+        "SWE Quiz (`/swe-quiz/`) and Kernel Arcade (`/kernel-arcade/`). "
+        "Each mounted module exposes its own "
         "OpenAPI document and interactive docs under `<prefix>/docs`."
     ),
     openapi_tags=[
@@ -66,23 +68,26 @@ app = FastAPI(
     ],
 )
 
-MODULES = ["game-forge", "dsds", "swe-quiz"]
+MODULES = ["game-forge", "dsds", "swe-quiz", "kernel-arcade"]
 #: Monotonic timestamp captured at import time; drives ``uptime_seconds`` in /api/stats.
 _STARTED_AT = time.monotonic()
 MODULE_APPS: dict[str, FastAPI] = {
     "game-forge": game_forge_app,
     "dsds": dsds_app,
     "swe-quiz": swe_quiz_app,
+    "kernel-arcade": kernel_arcade_app,
 }
 MODULE_TITLES = {
     "game-forge": "Game Forge",
     "dsds": "Data Structure Design Studio",
     "swe-quiz": "SWE Quiz",
+    "kernel-arcade": "Kernel Arcade",
 }
 MODULE_URLS = {
     "game-forge": "/game-forge/",
     "dsds": "/dsds/",
     "swe-quiz": "/swe-quiz/",
+    "kernel-arcade": "/kernel-arcade/",
 }
 
 # ------------------------------------------------------------------ responses
@@ -296,10 +301,11 @@ def index() -> FileResponse:
 if STATIC.is_dir():
     app.mount("/static", StaticFiles(directory=str(STATIC)), name="platform-static")
 
-# One ASGI application, one browser origin, three mounted FastAPI modules.
+# One ASGI application, one browser origin, four mounted FastAPI modules.
 app.mount("/game-forge", game_forge_app)
 app.mount("/dsds", dsds_app)
 app.mount("/swe-quiz", swe_quiz_app)
+app.mount("/kernel-arcade", kernel_arcade_app)
 
 logger.info(
     "Learning Platform started (env=%s, auth=%s, rate_limit=%s, db=%s)",

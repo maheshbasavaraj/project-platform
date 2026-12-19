@@ -24,7 +24,7 @@ def test_stats_shape_and_types():
     assert isinstance(body["modules"], int)
     assert isinstance(body["uptime_seconds"], (int, float))
     assert body["uptime_seconds"] >= 0
-    assert body["modules"] == len(MODULES) == 3
+    assert body["modules"] == len(MODULES) == 4
     assert body["cases"] > 0
 
 

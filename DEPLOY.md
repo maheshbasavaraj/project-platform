@@ -1,6 +1,6 @@
 # Deploying the Learning Platform
 
-One FastAPI process, one origin, three modules. The same artifact runs on a teacher's
+One FastAPI process, one origin, four modules. The same artifact runs on a teacher's
 laptop (Docker Desktop) or on any Python/Docker host.
 
 ## Local or classroom deployment
@@ -68,7 +68,8 @@ Public routes:
 /game-forge/ Game Forge UI + API
 /dsds/       Data Structure Design Studio
 /swe-quiz/   SWE Quiz
-/api/health  /api/ready  /api/modules  /docs  /openapi.json
+/kernel-arcade/ Kernel Arcade (OS arcade)
+/api/health  /api/ready  /api/modules  /api/stats  /docs  /openapi.json
 ```
 
 Before exposing the platform to an untrusted network:

@@ -1,6 +1,6 @@
 # Learning Platform
 
-One FastAPI application, one browser origin, three learn-by-doing modules — wrapped in a
+One FastAPI application, one browser origin, four learn-by-doing modules — wrapped in a
 Mario-style level select called **Super Learning World**.
 
 | World | Module | What the student does | URL |
@@ -8,6 +8,16 @@ Mario-style level select called **Super Learning World**.
 | 1-1 | **Game Forge** | Writes a prompt, local Ollama generates a small browser game, saves it through MCP | `/game-forge/` |
 | 1-2 | **Data Structure Design Studio (DSDS)** | Works through 6 cases, choosing data structures under real constraints and getting scored | `/dsds/` |
 | 1-3 | **SWE Quiz** | Answers 151 architecture decisions across 35 scenarios and gets rated + explained | `/swe-quiz/` |
+| 1-4 | **Kernel Arcade** | Plays 9 server-graded OS games — CPU scheduling, page replacement, disk scheduling, allocation, Banker's deadlock, demand paging, file systems, sync, mutex lockdown | `/kernel-arcade/` |
+
+Kernel Arcade is a Python port of the [Kernel-Arcade](https://github.com/ShrustiBR/Kernel-Arcade)
+game floor (game engine derived from **CPU Rush** by Mahesh Basavaraj): the vanilla 8-bit game
+page is served as static files and every puzzle is generated, timed and graded server-side in
+`platform_app/kernel_arcade_core.py` (no Node, no Firebase). Grading parity with the original
+Node server is pinned by golden vectors captured from it (`scripts/ka_capture_vectors.py` →
+`tests/fixtures/kernel_arcade_vectors.json`, 27 mode/algorithm vectors). Scores persist to
+`data/kernel_arcade_scores.json` (top 20 leaderboard); override with `KA_SCORES_PATH`, and set
+`KA_SESSION_SECRET` in production (falls back to the platform secret, then a dev default).
 
 Everything is served from the same process and origin: no build step, no npm, no separate
 frontends. See [DEPLOY.md](DEPLOY.md) for hosting and every environment variable, and the
