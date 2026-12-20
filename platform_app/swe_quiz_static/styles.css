@@ -81,6 +81,7 @@ h1{margin:16px 0 0;font-family:"Press Start 2P",monospace;font-size:clamp(20px,3
 .filter.active{color:#17130D;background:linear-gradient(180deg,#E7BC7E,#D4A359);border-color:#0A0908;
   box-shadow:0 3px 0 #0A0908}
 .filter.active b{color:#17130D}
+.filter-scroll{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .resultline{font-family:"Press Start 2P",monospace;font-size:12px;line-height:1.6;color:#A69B8C;margin:0 0 20px}
 
 /* ---------- scenario grid ---------- */
@@ -284,6 +285,10 @@ main:focus,h1:focus{outline:none}
 @media (max-width:560px){
   .brand-name{display:none}
   .filter{font-size:12px}
+  .toolbar{gap:6px;margin:20px 0 6px}
+  /* difficulty pills stay on one swipeable row instead of stacking 5 rows tall */
+  .filter-scroll{flex:1 1 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 2px 9px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:#5C5346 transparent;-webkit-overflow-scrolling:touch}
+  .filter-scroll .filter{flex:0 0 auto;white-space:nowrap}
   .toolbar-label{flex-basis:100%;margin-bottom:2px}
   .sort{flex:1 1 100%}
   .shell{padding:0 14px 60px}

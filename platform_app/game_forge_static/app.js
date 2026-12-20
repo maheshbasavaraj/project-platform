@@ -37,6 +37,8 @@ function say(sel, message) {
   }
 }
 const status = msg => say('#srStatus', msg);
+// item 19 — shared toast for API errors, saves and deletes (the live region above stays as the SR log)
+const toast = (message, type = 'info') => (window.PlatformToast ? window.PlatformToast.show(message, { type }) : null);
 
 async function api(path, opts = {}) {
   const r = await fetch(API + path, opts);
@@ -55,7 +57,7 @@ const showResult = (data, { announceError = true } = {}) => {
     && 'error' in data && Object.keys(data).length === 1;
   result.classList.toggle('is-error', isError);
   result.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
-  if (isError && announceError) status(`Error: ${data.error}`);
+  if (isError && announceError) { status(`Error: ${data.error}`); toast(data.error, 'error'); }
   result.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
 };
 
@@ -128,6 +130,7 @@ const copyText = async (text, btn) => {
   }
   btn.textContent = ok ? 'Copied ✓' : 'Press Ctrl+C';
   status(ok ? 'Copied to clipboard.' : 'Copy failed — press Ctrl+C to copy the selected text.');
+  toast(ok ? 'Copied to clipboard.' : 'Copy failed — press Ctrl+C to copy the selected text.', ok ? 'success' : 'error');
   if (!ok && text === promptEdit.value) { promptEdit.focus(); promptEdit.select(); }
   setTimeout(() => { btn.textContent = label; }, 1400);
 };
@@ -547,9 +550,11 @@ games.addEventListener('click', async e => {
     state.total = Math.max(0, state.total - 1);
     await fetchGames();
     say('#gamesStatus', `Deleted “${name}”. ${state.total} saved game${state.total === 1 ? '' : 's'} left.`);
+    toast(`Deleted “${name}”.`, 'success');
     focusGamesHeading();
   } catch (err) {
     btn.disabled = false;
+    toast(err.message, 'error');
     showResult({ error: err.message });
   }
 });

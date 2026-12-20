@@ -16,6 +16,9 @@ const get = path => fetch(`${api}${path}`).then(async r => {
 
 const titleise = s => String(s || '').replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 
+// item 19 — shared toast for API errors and saves (no-op if toast.js is absent)
+const toast = (message, type = 'info') => (window.PlatformToast ? window.PlatformToast.show(message, { type }) : null);
+
 /* ---------------- local storage ---------------- */
 const LS_PROGRESS = 'sq:progress';
 const draftKey = key => `sq:draft:${key}`;
@@ -275,10 +278,12 @@ function list() {
       </div>
 
       <div class="toolbar">
-        <span class="toolbar-label">Difficulty</span>
-        <button class="filter" data-level="all">All <b>${list_.length}</b></button>
-        ${levels.map(([lv, n]) =>
-          `<button class="filter" data-level="${esc(lv)}">${esc(titleise(lv))} <b>${n}</b></button>`).join('')}
+        <span class="toolbar-label" id="difficultyLabel">Difficulty</span>
+        <div class="filter-scroll" role="group" aria-labelledby="difficultyLabel">
+          <button class="filter" data-level="all">All <b>${list_.length}</b></button>
+          ${levels.map(([lv, n]) =>
+            `<button class="filter" data-level="${esc(lv)}">${esc(titleise(lv))} <b>${n}</b></button>`).join('')}
+        </div>
       </div>
       <p class="resultline" id="resultLine" role="status" aria-live="polite"></p>
 
@@ -575,7 +580,7 @@ function renderQuiz(scenario, opts) {
     } catch (err) {
       btn.disabled = false; btn.textContent = 'Submit answers';
       status.textContent = `Submit failed: ${err.message}`;
-      alert(err.message);
+      toast(`Submit failed: ${err.message}`, 'error');
     }
   };
 
@@ -737,6 +742,7 @@ function result(id) {
 
     document.querySelector('#exportMd').onclick = () => {
       downloadText(`swe-quiz-${scenario.id}-${submission.id.slice(0, 8)}.md`, resultMarkdown(summary));
+      toast('Result downloaded as Markdown.', 'success');
     };
     document.querySelector('#printBtn').onclick = () => window.print();
     focusMainHeading();

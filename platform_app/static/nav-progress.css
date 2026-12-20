@@ -1,0 +1,62 @@
+/* ============================================================
+   Level-load transition (backlog item 15).
+   A thin ochre scan bar on top of the screen while a module loads,
+   plus a short fade-in of the page body when it arrives.
+   Pairs with /static/nav-progress.js. Nothing here runs when the
+   visitor asks for reduced motion.
+   ============================================================ */
+#np-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  background: linear-gradient(90deg, #D4A359 0%, #EBC68C 55%, #F3E2C2 100%);
+  box-shadow: 0 0 12px rgba(235, 198, 140, 0.55);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: transform 0.22s ease-out, opacity 0.28s ease-out;
+}
+
+#np-bar.is-on {
+  opacity: 1;
+}
+
+#np-bar.is-loading {
+  transform: scaleX(0.8);
+  transition: transform 2.4s cubic-bezier(0.1, 0.7, 0.2, 1), opacity 0.1s linear;
+}
+
+#np-bar.is-done {
+  transform: scaleX(1);
+  opacity: 1;
+  transition: transform 0.16s ease-out, opacity 0.28s ease-out 0.16s;
+}
+
+/* Exit state: the JS removes .is-done after the fade so the bar shrinks
+   back to zero unseen. */
+#np-bar.is-away {
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.np-enter {
+    animation: np-enter 0.24s ease-out both;
+  }
+
+  @keyframes np-enter {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #np-bar { display: none !important; }
+  body.np-enter { animation: none !important; }
+}
+
+@media print {
+  #np-bar { display: none !important; }
+}

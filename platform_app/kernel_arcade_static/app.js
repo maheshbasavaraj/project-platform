@@ -4,6 +4,9 @@ let memGame, memState, memInterval;
 let memPrediction = { hit: null, victim: null };
 let hintsUsedThisRun = 0;
 
+// item 19 — shared toast for mission errors (falls back to alert if toast.js is missing)
+const kaToast = m => (window.PlatformToast ? window.PlatformToast.show(m, { type: 'error' }) : alert(m));
+
 // ---- hint penalties: the score on screen drops the moment a hint is taken (and the server deducts it from the final score) ----
 function penalize(st,sel,cost){
   if(!st) return;
@@ -811,7 +814,7 @@ function startDeadlock(player){
       clearInterval(dlInterval);
       dlInterval=setInterval(()=>$('#dl-timer').textContent=fmt((Date.now()-dlState.started)/1000),1000);
     })
-    .catch(e=>{ console.error(e); alert('Could not start deadlock mission.'); });
+    .catch(e=>{ console.error(e); kaToast('Could not start deadlock mission.'); });
 }
 
 // Build a list of requests: a mix the player must grant or deny.
@@ -1009,7 +1012,7 @@ function startVM(player){
       clearInterval(vmInterval);
       vmInterval=setInterval(()=>$('#vm-timer').textContent=fmt((Date.now()-vmState.started)/1000),1000);
     })
-    .catch(e=>{ console.error(e); alert('Could not start virtual memory mission.'); });
+    .catch(e=>{ console.error(e); kaToast('Could not start virtual memory mission.'); });
 }
 
 // Local demand paging (mirrors algos.js demandPagingSim)
@@ -1167,7 +1170,7 @@ function startFS(player){
       clearInterval(fsInterval);
       fsInterval=setInterval(()=>$('#fs-timer').textContent=fmt((Date.now()-fsState.started)/1000),1000);
     })
-    .catch(e=>{ console.error(e); alert('Could not start file system mission.'); });
+    .catch(e=>{ console.error(e); kaToast('Could not start file system mission.'); });
 }
 
 function renderFS(){
@@ -1420,7 +1423,7 @@ async function startSync(player){
     renderSync();
     clearInterval(syncInterval);
     syncInterval=setInterval(()=>$('#sync-timer').textContent=fmt((Date.now()-syncState.started)/1000),1000);
-  }catch(e){ console.error(e); alert('Could not start the synchronization mission.'); }
+  }catch(e){ console.error(e); kaToast('Could not start the synchronization mission.'); }
 }
 
 // A small picture of the machine for each topic. The point of this mode is
@@ -1536,7 +1539,7 @@ async function finishSync(){
     const res=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({sessionId:syncGame.id,actions:syncState.answers,elapsed,hints:hintsUsedThisRun})});
     r=await res.json();
-  }catch(e){ console.error(e); alert('Could not submit the synchronization run.'); return; }
+  }catch(e){ console.error(e); kaToast('Could not submit the synchronization run.'); return; }
   const perfect=r.correct===r.total;
   addXP(r.score); refreshXpUI();
   if(typeof recordMission==='function') recordMission({mode:'sync',algo:syncGame.algorithm,perfect,bestStreak:syncState.bestStreak,elapsed,hintsUsed:hintsUsedThisRun});
@@ -1592,7 +1595,7 @@ async function startLockdown(player){
     renderLockdown();
     clearInterval(ldInterval);
     ldInterval=setInterval(()=>$('#lockdown-timer').textContent=fmt((Date.now()-ldState.started)/1000),1000);
-  }catch(e){ console.error(e); alert('Could not start the lockdown mission.'); }
+  }catch(e){ console.error(e); kaToast('Could not start the lockdown mission.'); }
 }
 
 // The machine, drawn: free permits as slots, who is inside, who is queued.
@@ -1682,7 +1685,7 @@ async function finishLockdown(){
     const res=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({sessionId:ldGame.id,actions:ldState.answers,elapsed,hints:hintsUsedThisRun})});
     r=await res.json();
-  }catch(e){ console.error(e); alert('Could not submit the lockdown run.'); return; }
+  }catch(e){ console.error(e); kaToast('Could not submit the lockdown run.'); return; }
   const perfect=r.correct===r.total;
   addXP(r.score); refreshXpUI();
   if(typeof recordMission==='function') recordMission({mode:'lockdown',algo:ldKind(),perfect,bestStreak:ldState.bestStreak,elapsed,hintsUsed:hintsUsedThisRun});

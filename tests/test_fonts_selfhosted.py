@@ -91,3 +91,21 @@ def test_csp_no_longer_whitelists_google_font_hosts() -> None:
     assert "fonts.googleapis.com" not in csp
     assert "fonts.gstatic.com" not in csp
     assert "font-src 'self' data:" in csp
+
+
+def test_module_stylesheets_do_not_import_google_fonts() -> None:
+    """The HTML check alone missed an @import inside a module stylesheet."""
+    css_files = [
+        STATIC / "styles.css",
+        STATIC / "arcade-ui.css",
+        STATIC / "arcade-front.css",
+        ROOT / "platform_app" / "game_forge_static" / "styles.css",
+        ROOT / "platform_app" / "swe_quiz_static" / "styles.css",
+        ROOT / "platform_app" / "kernel_arcade_static" / "style.css",
+        ROOT / "dsds" / "dsds" / "web" / "static" / "styles.css",
+        ROOT / "dsds" / "dsds" / "web" / "static" / "arcade-theme.css",
+    ]
+    for path in css_files:
+        css = path.read_text(encoding="utf-8")
+        assert "fonts.googleapis.com" not in css, path
+        assert "fonts.gstatic.com" not in css, path

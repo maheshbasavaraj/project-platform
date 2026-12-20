@@ -1,0 +1,94 @@
+/* ============================================================
+   Shared toast notifications (backlog item 19).
+   Loaded by every module page; driven by /static/toast.js
+   (window.PlatformToast.show(message, {type, timeout})).
+   Palette matches the arcade cabinet tokens (arcade-ui.css).
+   ============================================================ */
+
+.pt-toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(92vw, 440px);
+  pointer-events: none;
+}
+
+.pt-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 6px 8px 12px;
+  border: 2px solid var(--arc-line, #5C5346);
+  border-left: 6px solid var(--arc-ochre, #D4A359);
+  border-radius: 0;
+  background: var(--arc-panel, #1E1B18);
+  color: var(--arc-ink, #E6DFD3);
+  font-family: var(--arc-body, "VT323", "JetBrains Mono", monospace);
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  box-shadow: 0 4px 0 var(--arc-shadow, #0A0908);
+}
+
+.pt-toast[data-type="success"] { border-left-color: var(--arc-sage, #93B18E); }
+.pt-toast[data-type="error"] { border-left-color: var(--arc-terra, #CF7658); }
+.pt-toast[data-type="info"] { border-left-color: var(--arc-ochre, #D4A359); }
+
+.pt-toast-icon {
+  flex: none;
+  font-family: var(--arc-display, "Press Start 2P", monospace);
+  font-size: 10px;
+  line-height: 1.9;
+  color: var(--arc-ochre, #D4A359);
+}
+.pt-toast[data-type="success"] .pt-toast-icon { color: var(--arc-sage, #93B18E); }
+.pt-toast[data-type="error"] .pt-toast-icon { color: var(--arc-terra, #CF7658); }
+
+.pt-toast-msg {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.pt-toast-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--arc-dim, #A69B8C);
+  font: 20px/1 var(--arc-body, "VT323", monospace);
+  cursor: pointer;
+}
+.pt-toast-close:hover { color: var(--arc-ink, #E6DFD3); }
+.pt-toast-close:focus-visible {
+  outline: 3px solid var(--arc-ochre, #D4A359);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pt-toast { animation: pt-toast-in 0.16s ease-out; }
+}
+@keyframes pt-toast-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 480px) {
+  .pt-toast-region { bottom: 10px; width: calc(100vw - 20px); }
+}
+
+@media print {
+  .pt-toast-region { display: none !important; }
+}

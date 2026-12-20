@@ -37,11 +37,11 @@ Rules for agents:
 | 12 | Self-host fonts | Serve Press Start 2P + Outfit locally from `static/fonts/` with `font-display: swap`; no Google Fonts request; classroom works offline. | P0 | M | ☐ |
 | 13 | Favicon + manifest | `favicon.svg`, `manifest.webmanifest`, `theme-color`, apple-touch-icon on all four pages; 200 on `/favicon.ico`. | P1 | S | ☑ |
 | 14 | Loading skeletons | Quiz list, DSDS cases, Forge games show skeleton/placeholder cards while fetching, not blank space. | P1 | M | ☑ |
-| 15 | Page transition / progress bar | Thin top progress indicator or fade between hub → module so navigation feels like a level load. | P2 | S | ☐ |
-| 16 | Responsive audit | 320 / 360 / 768 / 1024 / 1440 px checked on all 4 pages; no horizontal overflow (`scrollWidth <= clientWidth`). | P0 | M | ☐ |
+| 15 | Page transition / progress bar | Thin top progress indicator or fade between hub → module so navigation feels like a level load. | P2 | S | ☑ |
+| 16 | Responsive audit | 320 / 360 / 768 / 1024 / 1440 px checked on all 4 pages; no horizontal overflow (`scrollWidth <= clientWidth`). | P0 | M | ☑ |
 | 17 | Night-level theme | Opt-in dark "underground" theme, persisted; switch in HUD/nav on every page. | P2 | L | ☐ |
-| 18 | Print stylesheet | `@media print` for quiz results and DSDS summary: no chrome, readable black-on-white. | P2 | S | ☐ |
-| 19 | Shared toast | One toast component (success/error/info) used for API errors, saves, deletes. | P1 | M | ☐ |
+| 18 | Print stylesheet | `@media print` for quiz results and DSDS summary: no chrome, readable black-on-white. | P2 | S | ☑ |
+| 19 | Shared toast | One toast component (success/error/info) used for API errors, saves, deletes. | P1 | M | ☑ |
 | 20 | Error & empty states | Every fetch has loading / empty / error+Retry states with a helpful sentence. | P1 | M | ☑ |
 
 ## C. Accessibility (21–30) · owner: per-module agents (each fixes its own page)
@@ -180,7 +180,7 @@ Rules for agents:
 - **Kernel Arcade (new, not a backlog number):** `docs/KERNEL_ARCADE_INTEGRATION.md`; 9 OS modes graded server-side in Python; mounted at `/kernel-arcade/`; 27 Node-captured golden vectors + 186 module tests.
 - **Partial / open:**
   - `11` design tokens, `12` self-host fonts, `17` night theme — done in Wave 5 (shared `--arc-*` tokens, self-hosted woff2 fonts, dark cabinet palette everywhere).
-  - `15` transitions, `16` full responsive audit, `18` print CSS, `19` shared toast — not started.
+  - `15` transitions, `16` full responsive audit, `18` print CSS, `19` shared toast — landed in Wave 6 (progress bar, quiz pill row + Kernel Arcade tap targets, DSDS/quiz print sheets, `window.PlatformToast`).
   - `63` explain-the-wrong path, `64` deep-dive expander, `65` class mode, `66` XP/streaks, `67` PWA offline, `68` i18n, `69` local analytics — not started.
   - `90` CSP nonce / move hub inline script to `hub.js` — not started.
   - `93` E2E smoke — script written, Playwright browsers not installed, never executed.
@@ -202,6 +202,13 @@ Rules for agents:
   - **DSDS theme layer** `dsds/dsds/web/static/arcade-theme.css` loaded after the original sheet; `viz.css` re-tuned from the light-blue palette to cabinet/ochre tokens; `theme-color #141210`; all shipped text ≥ 12px; contrast pairs checked in tests.
   - **DSDS demo speed + clarity**: visualizer timings shortened and demo runs at `speed 0.62` (inline 0.85); demo shows "You chose: …", a large live narration line synced to the visualizer, a plain-English closing sentence ("Done — the stack now holds 6 items."), "Key idea:" label, and a ↻ Watch again button.
   - **Tests**: suite at **557 passed**; a11y tests assert the new palettes (and a11y `_css()` now also scans the DSDS theme layer); `ruff` clean; `node --check` clean; live browser checks at 1280 and 360 show no horizontal overflow on any page.
+
+- **Wave 6 (landed)** — navigation feel, phone layout fixes, and shared feedback:
+  - **Level-load bar (15)** — `platform_app/static/nav-progress.{js,css}`: a 3px ochre scan bar on the top edge during hard module loads, a body fade-in on arrival, `prefers-reduced-motion` hides both, and print hides the bar. Soft SPA navigations (`pushState`/`popstate` in SWE Quiz) and cancelled clicks are skipped so the bar never sticks; an idle timer fades it if a load never lands.
+  - **Responsive audit fixes (16)** — every page re-checked at 320/360/768/1024/1440 with zero horizontal overflow; SWE Quiz difficulty filters now sit in one horizontally swipeable row on phones (`role="group"` + `aria-labelledby`), so cards are visible on the first screen; Kernel Arcade's `#refresh` and help buttons are 44px targets and the welcome screen reserves bottom spacing so the `?` FAB no longer sits over HOW TO PLAY / ABOUT.
+  - **Shared toast (19)** — `window.PlatformToast.show(message, {type})` in `/static/toast.{js,css}`, wired into Game Forge, SWE Quiz, Kernel Arcade mission errors (replacing `alert()`), and DSDS; region themes (`pt-toast-region`, `toast`) are hidden in print.
+  - **Print sheets (18)** — `@media print` in DSDS `arcade-theme.css` (chrome stripped, black-on-white; report auto-opens the debrief before printing) and the existing SWE Quiz result print rules kept.
+  - **Tests**: suite at **581 passed**, ruff clean; new `tests/test_shared_toast_print.py` and `tests/test_nav_progress_responsive.py`; Kernel Arcade digests refreshed with the deliberate edits documented.
 
 ## Verification commands
 

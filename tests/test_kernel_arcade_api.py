@@ -70,16 +70,18 @@ MODE_RESULT_EXTRA = {
 STATIC_DIR = Path(ka.__file__).resolve().parent / "kernel_arcade_static"
 STATIC_ASSETS = ("app.js", "algos.js", "audio.js", "style.css", "ka-embed.css", "ka-embed.js")
 
-#: Digests of the read-only game floor copied from F:/AI Projects/_refs/Kernel-Arcade-ref/
-#: web/public/game/. Only index.html is allowed to differ (it carries the fetch shim); if the
-#: floor is ever updated on purpose, refresh these digests.
+#: Digests of the game floor copied from F:/AI Projects/_refs/Kernel-Arcade-ref/
+#: web/public/game/. Deliberate local edits: index.html (fetch shim), style.css
+#: (self-hosted fonts; 44px refresh target, welcome padding for the help FAB),
+#: app.js (mission-error alert() calls routed through the shared PlatformToast).
+#: If the floor is ever updated on purpose, refresh these digests.
 GAME_FLOOR_SHA256 = {
     "algos.js": "2a63ce07e46689258ee1eacd7f175f66c2ac26eac3171bbf11e9092fabab139a",
-    "app.js": "bacfba068dafa5afe31c0b1eba1601a37954d5da3d19c855543229f91f4ef5aa",
+    "app.js": "704ca66d93d1dbaab088f5fa5b307df2e782b72aea09c0702f5fadb115dc866d",
     "audio.js": "379fa3f4508cb3cac74ebc840449a87191bdd3ef5a8c51f5f4cdbb7e7fa9f356",
     "ka-embed.css": "ba27b232983717f285965ec04ae993f9658164b4d2bb3f83c610c68fb2319e71",
     "ka-embed.js": "a539312df58b302310ad811306e07623abe8c76cc918a00b31aea1121822993e",
-    "style.css": "b21cf1bf7b423d372e29dae47e9d8cd51259c05b5fcb64e42c4c8d4fbb03564d",
+    "style.css": "5cb0e38a99d5fb1274eab4280a783965a71246c3d1f0568b80b4772cab75d163",
 }
 
 #: The inline shim from docs/KERNEL_ARCADE_INTEGRATION.md, verbatim, before app.js.
