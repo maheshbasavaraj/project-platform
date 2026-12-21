@@ -1,27 +1,9 @@
 /* ============================================================
    Super Learning World — pixel platformer hub
    ============================================================ */
+/* Palette + type tokens live in /static/tokens.css (item 11); the hub's
+   dark-cabinet aliases are further down this file. */
 :root{
-  --sky:#5c94fc;
-  --sky-2:#9fd4ff;
-  --ink:#1a1208;
-  --paper:#fffaf0;
-  --brick:#c84c0c;
-  --brick-hi:#e98a3c;
-  --brick-dk:#8a3208;
-  --q:#fbd000;
-  --q-dk:#b98700;
-  --q-edge:#7a4a00;
-  --pipe:#22a03a;
-  --pipe-hi:#7fe05a;
-  --pipe-dk:#12631f;
-  --ground:#e39b2a;
-  --ground-dk:#b8741a;
-  --grass:#48b83a;
-  --grass-dk:#2f8a26;
-  --coin:#ffd93b;
-  --coin-dk:#c98a00;
-  --shadow:0 6px 0 rgba(0,0,0,.22);
   --ease:cubic-bezier(.2,.9,.25,1);
 }
 *{box-sizing:border-box}
@@ -490,26 +472,9 @@ html.reduce-motion .flag::before{animation:none}
    Arcade. Palette: bg #141210 · panel #1E1B18 · panel2 #2A2520 ·
    line #5C5346 · ink #E6DFD3 · ochre #D4A359 · terra #B85D43 ·
    sage #6E8B6B. Zero radius, 1px cabinet borders, pixel corners.
-   (Tokens mirror /static/arcade-ui.css, loaded after this file.)
+   (Shared --arc-* tokens come from /static/tokens.css, loaded after this file.)
    ============================================================ */
 :root{
-  --arc-bg:#141210;
-  --arc-bg-2:#1B1815;
-  --arc-panel:#1E1B18;
-  --arc-panel-2:#2A2520;
-  --arc-line:#5C5346;
-  --arc-line-2:#3A332B;
-  --arc-ink:#E6DFD3;
-  --arc-dim:#A69B8C;
-  --arc-ochre:#D4A359;
-  --arc-ochre-hi:#EBC68C;
-  --arc-terra:#CF7658;
-  --arc-terra-hi:#CF7658;
-  --arc-sage:#93B18E;
-  --arc-rail:#5A6B53;
-  --arc-shadow:#0A0908;
-  --arc-display:"Press Start 2P",monospace;
-  --arc-body:"VT323","JetBrains Mono",monospace;
   --hub-dim:#CFC7B8;
   --hub-hill:#566B4E;
   --hub-hill-dk:#34432F;

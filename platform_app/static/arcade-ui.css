@@ -10,41 +10,8 @@
          Outfit (fallback), JetBrains Mono (code).
    ============================================================ */
 
-:root {
-  --arc-bg: #141210;
-  --arc-bg-2: #1b1815;
-  --arc-panel: #1E1B18;
-  --arc-panel-2: #2A2520;
-  --arc-panel-3: #221E1A;
-  --arc-line: #5C5346;
-  --arc-line-2: #3A332B;
-  --arc-ink: #E6DFD3;
-  --arc-dim: #A69B8C;
-  --arc-dim-2: #8F8371;
-  --arc-ochre: #D4A359;
-  --arc-ochre-hi: #EBC68C;
-  --arc-terra: #CF7658;
-  --arc-sage: #93B18E;
-  --arc-rail: #5A6B53;
-  --arc-shadow: #0A0908;
-
-  --arc-display: "Press Start 2P", monospace;
-  --arc-body: "VT323", "JetBrains Mono", monospace;
-  --arc-ui: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --arc-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  /* Map the legacy module tokens onto the arcade palette so any rule
-     that still reads var(--paper) / var(--ink) / var(--panel) lands
-     on the dark cabinet instead of the old sky/cream. */
-  --paper: var(--arc-bg);
-  --panel: var(--arc-panel);
-  --ink: var(--arc-ink);
-  --muted: var(--arc-dim);
-  --line: var(--arc-line-2);
-  --line-2: var(--arc-line);
-  --accent: var(--arc-ochre);
-  --accent-2: var(--arc-ochre-hi);
-}
+/* Tokens live in /static/tokens.css (item 11: single shared token sheet),
+   which every page that loads this layer links right before it. */
 
 html { background: #141210; }
 

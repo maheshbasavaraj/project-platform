@@ -1,12 +1,11 @@
 /* ============================================================
    Game Forge — Kernel-Arcade cabinet theme
    Dark warm CRT · ochre / cream · Press Start 2P + VT323
-   Tokens mirror the shared /static/arcade-ui.css layer.
+   Shared palette/type tokens come from /static/tokens.css (item 11);
+   this sheet only adds Forge-specific aliases.
    ============================================================ */
 :root{
-  --ink:#E6DFD3;--muted:#A69B8C;--paper:#141210;
-  --panel:#1E1B18;--line:#3A332B;--line-2:#5C5346;
-  --accent:#D4A359;--accent-2:#EBC68C;--green:#93B18E;
+  --green:#93B18E;
   --r:0px;--ease:cubic-bezier(.2,.9,.25,1);
   --shadow:0 4px 0 #0A0908;
 }

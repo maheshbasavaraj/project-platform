@@ -184,14 +184,17 @@ def test_focus_visible_rings_exist_for_every_control() -> None:
 def test_focus_ring_contrast_reaches_three_to_one() -> None:
     css = _css()
     ui = _get("/static/arcade-ui.css").text
-    # the shared theme layer maps the legacy --ink onto the cream cabinet ink and
-    # paints the global focus ring in ochre-hi, so the ring is checked on the dark
-    # night scene instead of the retired sky blue.
-    assert "--ink: var(--arc-ink);" in ui
-    assert "--arc-ink: #E6DFD3;" in ui
+    tokens = _get("/static/tokens.css").text
+    # the shared token sheet (item 11) declares the cabinet palette and maps the
+    # legacy --ink onto the cream cabinet ink; arcade-ui.css paints the global
+    # focus ring in ochre-hi, so the ring is checked on the dark night scene
+    # instead of the retired sky blue.
+    assert ":root" not in ui
+    assert "--ink: var(--arc-ink);" in tokens
+    assert "--arc-ink: #E6DFD3;" in tokens
     assert "outline: 3px solid var(--arc-ochre-hi) !important;" in ui
     ring = "#EBC68C"
-    assert "--arc-ochre-hi:#EBC68C" in css
+    assert "--arc-ochre-hi: #EBC68C;" in tokens
     for background in ("#141210", "#1B1815", "#2A2118", "#1E1B18", "#3F4F3A", "#273024"):
         assert _contrast(ring, background) >= 3.0, f"focus ring on {background}"
     # cream ring on the HUD rail as well
@@ -252,10 +255,14 @@ def test_type_size_floor_for_real_text() -> None:
 
 def test_text_contrast_on_real_backgrounds() -> None:
     css = _css()
+    tokens = _get("/static/tokens.css").text
     # Kernel Arcade palette: panel #1E1B18, bg #141210, ink #E6DFD3,
     # ochre #D4A359 / #EBC68C, dim #A69B8C, warm dim #CFC7B8
-    for token in ("--arc-bg:#141210", "--arc-panel:#1E1B18", "--arc-ink:#E6DFD3", "--arc-ochre:#D4A359"):
-        assert token in css, token
+    for token in ("--arc-bg: #141210;", "--arc-panel: #1E1B18;", "--arc-ink: #E6DFD3;", "--arc-ochre: #D4A359;"):
+        assert token in tokens, token
+    # hub keeps its own dark-cabinet aliases, not a second copy of the palette
+    assert "--sky:#141210" in css
+    assert "--arc-bg:" not in css
 
     # station label plaque: opaque cabinet panel, cream title + dim subtitle
     label = _theme_rule(css, ".st-label")
