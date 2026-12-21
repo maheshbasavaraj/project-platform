@@ -83,6 +83,7 @@ def _load_scenarios() -> dict[str, dict[str, Any]]:
             "difficulty": item.get("level", "unknown"),
             "description": {
                 "summary": item.get("summary", ""),
+                "objectives": item.get("objectives", []),
                 "key_priorities": item.get("key_priorities", []),
                 "user_stories": item.get("user_stories", []),
                 "scale_and_performance": item.get("scale_and_performance", {}),
@@ -137,6 +138,7 @@ class ScenarioDescriptionOut(BaseModel):
     """Background material for a scenario (no scores)."""
 
     summary: str
+    objectives: list[str] = []
     key_priorities: list[str]
     user_stories: list[str]
     scale_and_performance: dict[str, Any]

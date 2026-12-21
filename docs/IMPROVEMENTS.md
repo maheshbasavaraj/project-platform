@@ -34,7 +34,7 @@ Rules for agents:
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
 | 11 | Single design-token sheet | Shared `tokens.css` imported by all four pages; no duplicated `:root` blocks; visual diff is zero. | P1 | M | ☐ |
-| 12 | Self-host fonts | Serve Press Start 2P + Outfit locally from `static/fonts/` with `font-display: swap`; no Google Fonts request; classroom works offline. | P0 | M | ☐ |
+| 12 | Self-host fonts | Serve Press Start 2P + Outfit locally from `static/fonts/` with `font-display: swap`; no Google Fonts request; classroom works offline. | P0 | M | ☑ |
 | 13 | Favicon + manifest | `favicon.svg`, `manifest.webmanifest`, `theme-color`, apple-touch-icon on all four pages; 200 on `/favicon.ico`. | P1 | S | ☑ |
 | 14 | Loading skeletons | Quiz list, DSDS cases, Forge games show skeleton/placeholder cards while fetching, not blank space. | P1 | M | ☑ |
 | 15 | Page transition / progress bar | Thin top progress indicator or fade between hub → module so navigation feels like a level load. | P2 | S | ☑ |
@@ -108,7 +108,7 @@ Rules for agents:
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 61 | Objectives up front | Every scenario/case states 2–3 learning objectives before the first decision. | P1 | M | ☐ |
+| 61 | Objectives up front | Every scenario/case states 2–3 learning objectives before the first decision. | P1 | M | ☑ |
 | 62 | Review queue | Missed decisions resurface in a "Review" list across sessions (local + optional server). | P1 | L | ☑ |
 | 63 | Explain-the-wrong path | Per-option "why this is weaker" text shown on request for every quiz option. | P1 | M | ☐ |
 | 64 | Deep-dive expander | "Go deeper" collapsible per decision with a short real-world example. | P2 | M | ☐ |
@@ -179,7 +179,8 @@ Rules for agents:
   - `99` / `100` — `PLATFORM_LOG_JSON=1` JSON logs, `GET /api/stats`.
 - **Kernel Arcade (new, not a backlog number):** `docs/KERNEL_ARCADE_INTEGRATION.md`; 9 OS modes graded server-side in Python; mounted at `/kernel-arcade/`; 27 Node-captured golden vectors + 186 module tests.
 - **Partial / open:**
-  - `11` design tokens, `12` self-host fonts, `17` night theme — done in Wave 5 (shared `--arc-*` tokens, self-hosted woff2 fonts, dark cabinet palette everywhere).
+  - `12` self-host fonts — done in Wave 5 (`static/fonts/*.woff2` + `fonts.css` with `font-display: swap`, linked by all five pages; no Google Fonts request outside a demo/backup file).
+  - `11` design tokens, `17` night theme — done in Wave 5 (shared `--arc-*` tokens, dark cabinet palette everywhere).
   - `15` transitions, `16` full responsive audit, `18` print CSS, `19` shared toast — landed in Wave 6 (progress bar, quiz pill row + Kernel Arcade tap targets, DSDS/quiz print sheets, `window.PlatformToast`).
   - `63` explain-the-wrong path, `64` deep-dive expander, `65` class mode, `66` XP/streaks, `67` PWA offline, `68` i18n, `69` local analytics — not started.
   - `90` CSP nonce / move hub inline script to `hub.js` — not started.

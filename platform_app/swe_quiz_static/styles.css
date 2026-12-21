@@ -132,6 +132,12 @@ h1{margin:16px 0 0;font-family:"Press Start 2P",monospace;font-size:clamp(20px,3
 .description ul{margin:0;padding-left:18px;color:#C9C1B4;font-family:"VT323",monospace;font-size:20px;line-height:1.4}
 .description p{margin:0;color:#C9C1B4;font-family:"VT323",monospace;font-size:20px;line-height:1.4}
 .description b{color:#E6DFD3}
+/* learning objectives (item 61) — shown before the first decision */
+.objectives{margin-top:20px;padding:16px 18px;background:#1E1B18;border:1px solid #5C5346;
+  box-shadow:0 4px 0 #0A0908}
+.objectives h2{margin:0 0 10px;font-family:"Press Start 2P",monospace;font-size:12px;font-weight:400;
+  letter-spacing:.04em;text-transform:uppercase;color:#D4A359;line-height:1.6}
+.objectives ul{margin:0;padding-left:20px;color:#E6DFD3;font-family:"VT323",monospace;font-size:20px;line-height:1.4}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 
 /* ---------- quiz ---------- */

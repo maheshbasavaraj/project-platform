@@ -37,6 +37,8 @@ RATING_SCORES: dict[str, set[float]] = {
     "Poor": {0, -1},
 }
 MIN_OPTIONS = 2
+MIN_OBJECTIVES = 2
+MAX_OBJECTIVES = 3
 
 
 def _slug(value: str, index: int) -> str:
@@ -75,6 +77,16 @@ def audit(data: Any) -> list[str]:
             problems.append(f"{where}: empty title")
         if not str(scenario.get("level") or "").strip():
             problems.append(f"{where}: empty level")
+
+        objectives = scenario.get("objectives")
+        if not isinstance(objectives, list):
+            problems.append(f"{where}: objectives is not a list (need {MIN_OBJECTIVES}-{MAX_OBJECTIVES})")
+        else:
+            clean_objectives = [str(o).strip() for o in objectives if str(o or "").strip()]
+            if not (MIN_OBJECTIVES <= len(clean_objectives) <= MAX_OBJECTIVES):
+                problems.append(
+                    f"{where}: {len(clean_objectives)} objective(s), need {MIN_OBJECTIVES}-{MAX_OBJECTIVES}"
+                )
 
         questions = scenario.get("questions")
         if not isinstance(questions, list) or not questions:

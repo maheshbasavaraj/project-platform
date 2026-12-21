@@ -365,6 +365,17 @@ function list() {
 const obj = o => Object.entries(o || {})
   .map(([k, v]) => `<b>${esc(titleise(k))}:</b> ${esc(v)}`).join('<br>');
 
+/* item 61 — learning objectives shown before the first decision */
+function objectivesHtml(list) {
+  const items = (list || []).filter(Boolean);
+  if (!items.length) return '';
+  return `
+      <section class="objectives" aria-labelledby="objectivesTitle">
+        <h2 id="objectivesTitle">What you'll learn</h2>
+        <ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </section>`;
+}
+
 function detail(id) {
   detailSkeleton('Loading scenario…');
   get(`/scenarios/${id}`).then(s => {
@@ -379,6 +390,8 @@ function detail(id) {
         <p class="muted">${esc(d.summary || s.summary || '')}</p>
         ${progress ? `<p class="muted">${progressBadge(id)}</p>` : ''}
       </section>
+
+      ${objectivesHtml(d.objectives)}
 
       <div class="description">
         <section><h3>Key priorities</h3>
@@ -420,6 +433,8 @@ function renderQuiz(scenario, opts) {
         ? 'Only the decisions you rated Poor or Acceptable. Pick a stronger option this time and read why it wins.'
         : 'Choose one option for each decision, then submit. You get a rating and a justification for every call.'}</p>
     </section>
+
+    ${practiceIds ? '' : objectivesHtml((scenario.description || {}).objectives)}
 
     <div class="hint" id="resumeHint" hidden>
       <span id="resumeText"></span>
