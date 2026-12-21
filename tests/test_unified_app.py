@@ -92,7 +92,10 @@ def test_kernel_arcade_frontend_and_round_trip_are_served_by_fastapi(monkeypatch
     page = client.get("/kernel-arcade/")
     assert page.status_code == 200
     assert "app.js" in page.text
-    assert '"/kernel-arcade"+u' in page.text  # fetch-prefix shim for the game floor
+    mount = client.get("/kernel-arcade/mount.js")
+    assert mount.status_code == 200
+    assert '"/kernel-arcade"+u' in mount.text  # fetch-prefix shim, now an external file (item 90)
+    assert "mount.js" in page.text
 
     created = client.post(
         "/kernel-arcade/api/session",

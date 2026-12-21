@@ -84,11 +84,12 @@ GAME_FLOOR_SHA256 = {
     "style.css": "5cb0e38a99d5fb1274eab4280a783965a71246c3d1f0568b80b4772cab75d163",
 }
 
-#: The inline shim from docs/KERNEL_ARCADE_INTEGRATION.md, verbatim, before app.js.
-FETCH_SHIM = (
-    "<script>/* platform mount: game floor lives under /kernel-arcade/ */"
+#: The fetch shim from docs/KERNEL_ARCADE_INTEGRATION.md lives in mount.js (item 90
+#: moved it out of index.html so the CSP no longer needs 'unsafe-inline' for scripts).
+FETCH_SHIM_JS = (
+    "/* platform mount: game floor lives under /kernel-arcade/ */"
     "(function(){var f=window.fetch.bind(window);window.fetch=function(u,o){"
-    'if(typeof u==="string"&&u.indexOf("/api/")===0)u="/kernel-arcade"+u;return f(u,o);};})();</script>'
+    'if(typeof u==="string"&&u.indexOf("/api/")===0)u="/kernel-arcade"+u;return f(u,o);};})();'
 )
 
 BAD_SESSION_BODY = {"error": "Invalid game session."}
@@ -694,11 +695,15 @@ def test_static_index_is_served_with_the_fetch_shim_before_app_js():
     assert "KERNEL ARCADE" in html
     assert '<script src="audio.js"></script>' in html
     assert '<script src="algos.js"></script>' in html
-    assert html.count(FETCH_SHIM) == 1
-    shim_at = html.index(FETCH_SHIM)
+    assert '<script src="mount.js"></script>' in html
+    assert "<script>" not in html, "item 90: no inline scripts in the shipped page"
+    shim_at = html.index('<script src="mount.js"></script>')
     app_at = html.index('<script src="app.js"></script>')
     assert shim_at < app_at, "the fetch shim must run before app.js starts calling the API"
-    assert 'u="/kernel-arcade"+u' in html and 'u.indexOf("/api/")===0' in html
+    mount = client.get("/mount.js")
+    assert mount.status_code == 200
+    assert "".join(mount.text.split()) == "".join(FETCH_SHIM_JS.split())
+    assert "theme.js" in html and client.get("/theme.js").status_code == 200
 
 
 @pytest.mark.parametrize("name", STATIC_ASSETS)

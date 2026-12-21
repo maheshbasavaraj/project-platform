@@ -40,10 +40,12 @@ logger = logging.getLogger("learning-platform.security")
 CSP_POLICY = "; ".join(
     [
         "default-src 'self'",
-        # Inline scripts/styles are still used by the hub and generated pages
-        # (item 90 will move the hub script to a file and drop 'unsafe-inline').
+        # Scripts are all external files (hub.js, theme.js, mount.js, viz-demo.js):
+        # no inline <script> or event-handler attributes remain, so 'unsafe-inline'
+        # is not needed for scripts (item 90). Inline style attributes are still
+        # used by the visualisers, so style-src keeps 'unsafe-inline'.
         # cdn.jsdelivr.net is the FastAPI Swagger UI bundle used by /docs.
-        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+        "script-src 'self' https://cdn.jsdelivr.net",
         "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
         "font-src 'self' data:",
         "img-src 'self' data: https://fastapi.tiangolo.com",

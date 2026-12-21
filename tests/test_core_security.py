@@ -50,7 +50,8 @@ def test_security_headers_present_on_html(client):
     assert "default-src 'self'" in csp
     assert "object-src 'none'" in csp
     assert "frame-ancestors 'self'" in csp
-    assert "script-src 'self' 'unsafe-inline'" in csp
+    assert "script-src 'self' https://cdn.jsdelivr.net" in csp
+    assert "'unsafe-inline'" not in csp.split("script-src", 1)[1].split(";", 1)[0], "item 90: scripts must be external"
     assert "style-src 'self' 'unsafe-inline'" in csp
 
 

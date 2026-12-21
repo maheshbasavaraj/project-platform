@@ -147,7 +147,7 @@ Rules for agents:
 | 87 | Request size limits | Body-size cap middleware (e.g. 1 MB default, 2 MB generate); 413 JSON error. | P1 | S | ☑ |
 | 88 | Dependency audit | Pin versions in `requirements.txt`; add `pip-audit` job in CI. | P1 | S | ☑ |
 | 89 | Trim readiness leak | `/api/ready` stops advertising `auth_enabled`/`rate_limit_enabled` publicly (move behind debug or drop). | P1 | S | ☑ |
-| 90 | CSP for inline script | Hub inline script gets a nonce or is moved to `hub.js` so CSP can drop `unsafe-inline` for scripts. | P1 | M | ☐ |
+| 90 | CSP for inline script | Hub inline script gets a nonce or is moved to `hub.js` so CSP can drop `unsafe-inline` for scripts. | P1 | M | ☑ |
 
 ## J. Ops, testing, CI, docs (91–100) · owner: ops agent · files: `.github/**`, `Dockerfile`, `requirements.txt`, `scripts/**`, `README.md`, `DEPLOY.md`, `docs/**` (not IIMPROVEMENTS.md), `tests/test_ops_*.py`
 
@@ -184,7 +184,7 @@ Rules for agents:
   - `15` transitions, `16` full responsive audit, `18` print CSS, `19` shared toast — landed in Wave 6 (progress bar, quiz pill row + Kernel Arcade tap targets, DSDS/quiz print sheets, `window.PlatformToast`).
   - `61` learning objectives, `63` explain-the-wrong path, `66` XP/levels/streaks — landed in Wave 7 (objectives before the first decision on every scenario/case; per-option rating + reason in quiz feedback behind a "Why the other options are weaker" disclosure; a local-only XP/level/streak badge driven by coins, visited worlds, quiz and DSDS percentages).
   - `64` deep-dive expander, `65` class mode, `67` PWA offline, `68` i18n, `69` local analytics — not started.
-  - `90` CSP nonce / move hub inline script to `hub.js` — not started.
+  - `90` CSP — done in Wave 8: hub script moved to `platform_app/static/hub.js`, Kernel Arcade inline boot/theme code to `theme.js` + `mount.js` (the fetch shim), DSDS demo script to `dsds/web/static/viz-demo.js`; `script-src` no longer allows `'unsafe-inline'` (style attributes still use it).
   - `93` E2E smoke — script written, Playwright browsers not installed, never executed.
   - `97` `AGENTS.md` — protected-file block; conventions live in README.
 - **Wave 3 (done):** hub 4th station (Kernel Arcade, world 1-4) with its CRT-cabinet block; four stations share one baseline (two-line title slot + visited slot reserved) with no overlap or overflow at 320–1280; tap and walk/Enter navigation to `/kernel-arcade/` verified live.
@@ -215,9 +215,9 @@ Rules for agents:
 - **Wave 7 (landed)** — learning design (61/63/66) plus HUD fixes found in the browser:
   - **Objectives up front (61)** — every SWE Quiz scenario and DSDS case states 2–3 learning objectives before the first decision (`tests/test_learning_objectives.py`).
   - **Explain-the-wrong (63)** — quiz feedback now returns every option with rating, score and a plain-language justification (`platform_app/swe_quiz.py`, `OptionReasonOut`); the result page puts them behind a 44px `<details class="why-others">` "Why the other options are weaker" disclosure, marks the best and the chosen option, and prints open. 604 option justifications asserted in `tests/test_quiz_explain_wrong.py`.
-  - **XP, levels, streaks (66)** — `platform_app/static/xp.js` (`window.PlatformXP`) scores coins (40), bonus blocks (75), visited worlds (100), course clears (150), quiz best % (3/% ) and DSDS % (4/%), 500 XP per level across 7 ranks, with a local day streak (`slw.streak.v1`). The hub HUD shows one combined badge `LVL 2 CADET · 895 XP · 1 day streak` on wide screens (≥1181px) and falls back to the compact LVL / STREAK chips below that, hiding with the other HUD stats on phones — the badge sits in the HUD, not under the banner, so it never covers the bonus blocks on short screens.
+  - **XP, levels, streaks (66)** — `platform_app/static/xp.js` (`window.PlatformXP`) scores coins (40), bonus blocks (75), visited worlds (100), course clears (150), quiz best % (3/%) and DSDS % (4/%), 500 XP per level across 7 ranks, with a local day streak (`slw.streak.v1`). The hub HUD shows one combined badge `LVL 2 CADET · 895 XP · 1 day streak` on wide screens (≥1181px) and falls back to the compact LVL / STREAK chips below that, hiding with the other HUD stats on phones — the badge sits in the HUD, not under the banner, so it never covers the bonus blocks on short screens.
   - **Browser-found fixes** — hub `arcade-ui.css`/`styles.css`/quiz `styles.css`/`app.js` links now carry `?v=` cache-busters (the static layer is `max-age=3600`, which had been serving the old stylesheet); between 761–820px the extended HUD stats are hidden so the mute button stays on screen (it was 49px off the edge at 768).
-  - **Verification** — full suite **603 passed**, `node --check xp.js` OK (ruff not installed in `.venv`, so not run); live browser checks at 360/768/820/821/1024/1180/1181/1200/1280/1440: zero overflow, HUD never scrolls, quiz `why-others` disclosure opens with 4 rated options per question at 1280 and 360, hub badge reads correctly from seeded `sq:progress` + `dsds.progress.v1` + `slw.progress.v1`.
+  - **Verification** — full suite **603 passed**, `node --check xp.js` OK, ruff clean; live browser checks at 360/768/820/821/1024/1180/1181/1200/1280/1440: zero overflow, HUD never scrolls, quiz `why-others` disclosure opens with 4 rated options per question at 1280 and 360, hub badge reads correctly from seeded `sq:progress` + `dsds.progress.v1` + `slw.progress.v1`.
 
 ## Verification commands
 

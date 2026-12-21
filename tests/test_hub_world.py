@@ -7,7 +7,6 @@ runs `node --check` when node is available.
 
 from __future__ import annotations
 
-import re
 import shutil
 import subprocess
 import tempfile
@@ -56,9 +55,10 @@ def _arcade_js() -> str:
 
 
 def _script(html: str) -> str:
-    match = re.search(r"<script>(.*?)</script>", html, re.S)
-    assert match, "inline hub script not found"
-    return match.group(1)
+    """The hub's behaviour file (item 90 moved it out of an inline <script>)."""
+    response = _get("/static/hub.js")
+    assert response.status_code == 200
+    return response.text
 
 
 def test_persistence_and_hud_restore_hooks():

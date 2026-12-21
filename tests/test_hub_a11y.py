@@ -47,9 +47,10 @@ def _css() -> str:
 
 
 def _script(html: str) -> str:
-    match = re.search(r"<script>(.*?)</script>", html, re.S)
-    assert match, "inline hub script not found"
-    return match.group(1).replace("\r\n", "\n")
+    """The hub's behaviour file (item 90 moved it out of an inline <script>)."""
+    response = _get("/static/hub.js")
+    assert response.status_code == 200
+    return response.text.replace("\r\n", "\n")
 
 
 def _rules(css: str, selector: str) -> list[str]:

@@ -111,16 +111,17 @@ def test_render_paints_hud_chips_and_banner_badge():
 
 def test_hub_links_xp_script_and_shows_level_and_streak():
     html = _get("/").text
+    hub_js = _get("/static/hub.js").text
     assert _js()  # served
     assert '<script src="/static/xp.js"></script>' in html
     assert html.index("/static/xp.js") < html.index("/static/arcade-front.js")
     assert 'LVL <b id="xpLevel">1</b>' in html
     assert 'STREAK <b id="xpStreak">0</b>d' in html
     assert 'class="xp-badge" id="xpBadge"' in html
-    # hub script touches the streak once on load and refreshes on every coin
-    assert "renderXp(true)" in html
-    assert "renderXp(false);" in html
-    assert "XP.touchStreak(localStorage)" in html
+    # hub script (hub.js since item 90) touches the streak once on load and refreshes on every coin
+    assert "renderXp(true)" in hub_js
+    assert "renderXp(false);" in hub_js
+    assert "XP.touchStreak(localStorage)" in hub_js
 
 
 def test_xp_badge_is_styled_in_the_shared_cabinet_sheet():
@@ -132,18 +133,17 @@ def test_xp_badge_is_styled_in_the_shared_cabinet_sheet():
 
 
 def test_every_static_js_file_still_parses():
-    """xp.js and the edited hub inline script must be valid JavaScript."""
+    """xp.js and the hub behaviour file must be valid JavaScript."""
     node = shutil.which("node")
     if not node:
         return  # syntax gate is covered locally by `node --check`
     assert subprocess.run([node, "--check", str(STATIC / "xp.js")], capture_output=True).returncode == 0
-    html = _get("/").text
-    start = html.rindex("<script>") + len("<script>")
-    end = html.index("</script>", start)
+    hub_js = _get("/static/hub.js")  # item 90: hub script is served from a file
+    assert hub_js.status_code == 200
     with tempfile.TemporaryDirectory() as tmp:
-        inline = Path(tmp) / "hub_inline.js"
-        inline.write_text(html[start:end], encoding="utf-8")
-        assert subprocess.run([node, "--check", str(inline)], capture_output=True).returncode == 0
+        hub_file = Path(tmp) / "hub.js"
+        hub_file.write_text(hub_js.text, encoding="utf-8")
+        assert subprocess.run([node, "--check", str(hub_file)], capture_output=True).returncode == 0
 
 
 def _run_harness() -> dict:
