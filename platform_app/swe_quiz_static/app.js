@@ -721,6 +721,8 @@ function result(id) {
     const good = entries.filter(({ v }) => v.rating === 'Best' || v.rating === 'Good').length;
     const missed = entries.filter(({ v }) => v.rating === 'Poor' || v.rating === 'Acceptable');
     const progress = recordProgress(submission.scenario_id || scenario.id, { id: submission.id, percent });
+    // item 69 — local-only analytics: remember which decisions were missed.
+    if (window.PlatformAnalytics) window.PlatformAnalytics.recordQuiz(scenario, entries);
     const summary = { scenario, submission, entries, percent };
 
     app.innerHTML = `

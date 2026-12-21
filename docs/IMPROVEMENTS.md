@@ -33,7 +33,7 @@ Rules for agents:
 
 | # | Improvement | What / acceptance | P | Effort | Done |
 |---|---|---|---|---|---|
-| 11 | Single design-token sheet | Shared `tokens.css` imported by all four pages; no duplicated `:root` blocks; visual diff is zero. | P1 | M | ☐ |
+| 11 | Single design-token sheet | Shared `tokens.css` imported by all four pages; no duplicated `:root` blocks; visual diff is zero. | P1 | M | ☑ |
 | 12 | Self-host fonts | Serve Press Start 2P + Outfit locally from `static/fonts/` with `font-display: swap`; no Google Fonts request; classroom works offline. | P0 | M | ☑ |
 | 13 | Favicon + manifest | `favicon.svg`, `manifest.webmanifest`, `theme-color`, apple-touch-icon on all four pages; 200 on `/favicon.ico`. | P1 | S | ☑ |
 | 14 | Loading skeletons | Quiz list, DSDS cases, Forge games show skeleton/placeholder cards while fetching, not blank space. | P1 | M | ☑ |
@@ -116,7 +116,7 @@ Rules for agents:
 | 66 | XP, levels, streaks | Points from coins/quiz scores feed a simple level + day-streak badge, stored locally. | P1 | M | ☑ |
 | 67 | PWA offline | Service worker precaches hub + static assets; modules work offline read-only; installable. | P1 | L | ☐ |
 | 68 | i18n scaffolding | All UI strings move to a strings object; one alternate locale wired (e.g. `hi`), language switch in nav. | P2 | L | ☐ |
-| 69 | Local-only analytics | Record which decisions are hardest (localStorage) and show a teacher-facing "toughest decisions" panel. | P2 | M | ☐ |
+| 69 | Local-only analytics | Record which decisions are hardest (localStorage) and show a teacher-facing "toughest decisions" panel. | P2 | M | ☑ |
 | 70 | Content lint in CI | CI step runs `scripts/audit_quiz.py` + a DSDS case validator; content regressions fail the build. | P1 | S | ☑ |
 
 ## H. Backend & API (71–80) · owner: core agent · files: `platform_app/{app,config,store,observability,security}.py`, `tests/test_core_*.py`
@@ -180,10 +180,10 @@ Rules for agents:
 - **Kernel Arcade (new, not a backlog number):** `docs/KERNEL_ARCADE_INTEGRATION.md`; 9 OS modes graded server-side in Python; mounted at `/kernel-arcade/`; 27 Node-captured golden vectors + 186 module tests.
 - **Partial / open:**
   - `12` self-host fonts — done in Wave 5 (`static/fonts/*.woff2` + `fonts.css` with `font-display: swap`, linked by all five pages; no Google Fonts request outside a demo/backup file).
-  - `11` design tokens, `17` night theme — done in Wave 5 (shared `--arc-*` tokens, dark cabinet palette everywhere).
+  - `11` design tokens — **finished in Wave 9**: Wave 5 had only agreed the `--arc-*` names while each sheet still re-declared the same hex values; the palette now lives in `platform_app/static/tokens.css` linked by all four pages, and the module sheets alias onto it. `17` night theme — not started (the palette is cabinet-dark by default; an opt-in switch is open).
   - `15` transitions, `16` full responsive audit, `18` print CSS, `19` shared toast — landed in Wave 6 (progress bar, quiz pill row + Kernel Arcade tap targets, DSDS/quiz print sheets, `window.PlatformToast`).
   - `61` learning objectives, `63` explain-the-wrong path, `66` XP/levels/streaks — landed in Wave 7 (objectives before the first decision on every scenario/case; per-option rating + reason in quiz feedback behind a "Why the other options are weaker" disclosure; a local-only XP/level/streak badge driven by coins, visited worlds, quiz and DSDS percentages).
-  - `64` deep-dive expander, `65` class mode, `67` PWA offline, `68` i18n, `69` local analytics — not started.
+  - `64` deep-dive expander, `65` class mode, `67` PWA offline, `68` i18n — not started. `69` local analytics — done in Wave 9.
   - `90` CSP — done in Wave 8: hub script moved to `platform_app/static/hub.js`, Kernel Arcade inline boot/theme code to `theme.js` + `mount.js` (the fetch shim), DSDS demo script to `dsds/web/static/viz-demo.js`; `script-src` no longer allows `'unsafe-inline'` (style attributes still use it).
   - `93` E2E smoke — script written, Playwright browsers not installed, never executed.
   - `97` `AGENTS.md` — protected-file block; conventions live in README.
@@ -223,6 +223,11 @@ Rules for agents:
   - **CSP (90)** — hub script moved to `platform_app/static/hub.js`, Kernel Arcade inline boot/theme code to `theme.js` + `mount.js` (the fetch shim), DSDS demo script to `dsds/web/static/viz-demo.js`; `script-src 'self' https://cdn.jsdelivr.net` no longer allows `'unsafe-inline'` (style attributes still use it).
   - **Hub links everywhere** — DSDS's SPA click interceptor was rewriting every root-relative href onto `/dsds/`, so its "Home"/brand links never left the module; it now only intercepts routes under `DSDS_BASE` (`Home` → `/dsds/`, new `Hub` → `/`, brand → `/`). Kernel Arcade had no hub link at all (its `#home-btn` "HOME" only returns to the game's own welcome screen), so the welcome panel now carries a full-width **⬅ BACK TO HUB — all learning modules** link (`.hub-open`, 44px+ target); Game Forge and SWE Quiz already had header `Hub` + footer links and were re-verified (including from SWE Quiz scenario detail and the DSDS play screen, where the topnav hides but the brand still reaches the hub).
   - **Verification** — new `tests/test_module_hub_links.py` (6 tests, includes the DSDS router guard and the Kernel Arcade link/style); live browser pass: all four modules' hub links land on `/` with no attract screen replay once started in the tab, all four hub stations navigate to their modules, DSDS in-app play routing still works, zero console errors. Full suite **609 passed**, ruff clean.
+
+- **Wave 9 (landed)** — design-token dedupe (11) and local-only analytics (69):
+  - **Single token sheet (11)** — `platform_app/static/tokens.css` now holds the one canonical `:root` (the `--arc-*` palette/type tokens plus the legacy `--paper/--ink/--panel/...` aliases). Hub, Game Forge, SWE Quiz and DSDS link it; `arcade-ui.css` has no `:root`, the hub's second `:root` keeps only its hub-specific dark-cabinet aliases, Forge/Quiz keep only module-specific tokens (`--r/--ease/--shadow/--good/--bad/--green`), and DSDS `arcade-theme.css` aliases `--bg/--surface/--ink/--accent/...` onto `var(--arc-*)`. Kernel Arcade keeps its own themeable light/dark game palette. `tests/test_design_tokens.py` resolves each page's stylesheet cascade in link order (following `var()` chains) and asserts the final values are the cabinet palette, and that no module sheet re-declares a shared `--arc-*` token.
+  - **Local-only analytics (69)** — `platform_app/static/analytics.js` (`window.PlatformAnalytics`) records per-decision attempts/misses in `localStorage['platform.analytics.v1']` (capped at 500 entries, no network calls). SWE Quiz records each graded decision on the result screen (`recordQuiz`), DSDS records each answer in `submitAnswer` (missed = score < 3). The teacher-facing panel `/static/tough.html` (+ `tough.js`) lists the toughest decisions hardest-first with missed/tries, miss-rate bar, module filter, totals, an empty state and a reset button; the hub footer links it. `tests/test_local_analytics.py` runs the store in Node against a stub `localStorage` to prove aggregation/sorting/reset, and checks the page wiring.
+  - **Verification** — full suite **618 passed**; live browser: played `scn-001` (5 choices) → result wrote 5 quiz entries and `/static/tough.html` rendered 5 rows; answered one DSDS decision (`ds_arrays`) → a `dsds:` entry with 100% miss rate appeared in the same store; computed CSS tokens on hub and DSDS resolve to the cabinet palette with `tokens.css` in the link order.
 
 ## Verification commands
 

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toughest decisions · Learning Platform</title>
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/tokens.css?v=1">
+<link rel="stylesheet" href="/static/arcade-ui.css?v=4">
+<style>
+  .tough-shell{max-width:1060px;margin:0 auto;padding:28px 18px 64px}
+  .tough-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .tough-top a{color:var(--arc-ochre-hi);font-family:var(--arc-display);font-size:12px;text-decoration:none;padding:12px 10px}
+  .tough-card{background:var(--arc-panel);border:1px solid var(--arc-line);box-shadow:0 4px 0 var(--arc-shadow);padding:20px}
+  h1{font-family:var(--arc-display);font-size:16px;line-height:1.5;margin:0 0 8px;color:var(--arc-ochre-hi)}
+  .lead{font-family:var(--arc-ui);font-size:15px;color:var(--arc-dim);margin:0 0 16px;max-width:70ch}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+  label{font-family:var(--arc-display);font-size:11px;color:var(--arc-dim);letter-spacing:.04em}
+  select,button{font-family:var(--arc-body);font-size:20px;min-height:44px;background:var(--arc-panel-2);color:var(--arc-ink);border:1px solid var(--arc-line);padding:8px 12px}
+  button{cursor:pointer}
+  button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--arc-ochre-hi);outline-offset:2px}
+  table{width:100%;border-collapse:collapse;font-family:var(--arc-body);font-size:20px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--arc-line-2);vertical-align:top}
+  th{font-family:var(--arc-display);font-size:11px;color:var(--arc-dim);letter-spacing:.04em}
+  td.rate{white-space:nowrap}
+  .bar{display:inline-block;width:72px;height:10px;background:var(--arc-panel-2);border:1px solid var(--arc-line-2);vertical-align:middle;margin-right:8px}
+  .bar i{display:block;height:100%;background:var(--arc-ochre)}
+  .empty{font-family:var(--arc-ui);font-size:16px;color:var(--arc-dim);padding:18px 0}
+  .totals{font-family:var(--arc-mono);font-size:13px;color:var(--arc-dim);margin:0 0 12px}
+  .scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="tough-top">
+  <a href="/">⬅ Back to hub</a>
+  <a href="/swe-quiz/">SWE Quiz</a>
+</header>
+<main class="tough-shell">
+  <section class="tough-card" aria-labelledby="toughTitle">
+    <p class="kicker" style="font-family:var(--arc-display);font-size:11px;color:var(--arc-ochre);letter-spacing:.08em">TEACHER PANEL</p>
+    <h1 id="toughTitle">Toughest decisions</h1>
+    <p class="lead">Which decisions students miss most, counted on <strong>this browser only</strong> — nothing is uploaded. Have students play on a shared classroom device, or open this page on the machine where the quizzes were taken.</p>
+    <p class="totals" id="toughTotals" role="status" aria-live="polite"></p>
+    <div class="controls">
+      <label for="toughModule">Show</label>
+      <select id="toughModule">
+        <option value="">All modules</option>
+        <option value="quiz">SWE Quiz</option>
+        <option value="dsds">DSDS</option>
+      </select>
+      <button type="button" id="toughReset">Reset local analytics</button>
+    </div>
+    <div class="scroll">
+      <table id="toughTable">
+        <caption class="sr-only" style="position:absolute;left:-9999px">Decisions ordered by miss rate</caption>
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Module</th><th scope="col">Scenario</th><th scope="col">Decision</th><th scope="col">Missed</th><th scope="col">Miss rate</th><th scope="col">Last rating</th></tr>
+        </thead>
+        <tbody id="toughBody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="toughEmpty" hidden>No attempts recorded yet. Play a SWE Quiz scenario or a DSDS case in this browser, then come back.</p>
+  </section>
+</main>
+<script src="/static/analytics.js"></script>
+<script src="/static/tough.js"></script>
+</body>
+</html>
