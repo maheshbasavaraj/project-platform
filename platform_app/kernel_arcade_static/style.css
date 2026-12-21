@@ -287,6 +287,8 @@ body:has(#welcome:not([hidden])) .home-btn{display:none}
 
 /* ==================== HELP / RULES PAGE ==================== */
 .help-open{width:100%;margin:14px 0 0;padding:13px;background:var(--k20);color:var(--ochre);border:1px solid var(--k22);font-size:12px}
+.hub-open{display:block;text-align:center;text-decoration:none;box-sizing:border-box;font:700 12px "Press Start 2P",sans-serif;letter-spacing:1px;line-height:1.4;cursor:pointer}
+.hub-open:hover{background:var(--k52);color:var(--k0)}
 .help-fab{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--k20);color:var(--ochre);border:1px solid var(--k22);font:700 20px "Press Start 2P",sans-serif;box-shadow:0 0 18px color-mix(in srgb,var(--k4) 20%,transparent)}
 .help-fab:hover{border-color:var(--ochre)}
 /* responsive audit (item 16): 44px refresh target, and clear space at the bottom of

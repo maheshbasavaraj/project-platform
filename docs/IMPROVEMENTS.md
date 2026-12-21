@@ -219,6 +219,11 @@ Rules for agents:
   - **Browser-found fixes** — hub `arcade-ui.css`/`styles.css`/quiz `styles.css`/`app.js` links now carry `?v=` cache-busters (the static layer is `max-age=3600`, which had been serving the old stylesheet); between 761–820px the extended HUD stats are hidden so the mute button stays on screen (it was 49px off the edge at 768).
   - **Verification** — full suite **603 passed**, `node --check xp.js` OK, ruff clean; live browser checks at 360/768/820/821/1024/1180/1181/1200/1280/1440: zero overflow, HUD never scrolls, quiz `why-others` disclosure opens with 4 rated options per question at 1280 and 360, hub badge reads correctly from seeded `sq:progress` + `dsds.progress.v1` + `slw.progress.v1`.
 
+- **Wave 8 (landed)** — CSP tightening (90) and a navigation repair found in the browser:
+  - **CSP (90)** — hub script moved to `platform_app/static/hub.js`, Kernel Arcade inline boot/theme code to `theme.js` + `mount.js` (the fetch shim), DSDS demo script to `dsds/web/static/viz-demo.js`; `script-src 'self' https://cdn.jsdelivr.net` no longer allows `'unsafe-inline'` (style attributes still use it).
+  - **Hub links everywhere** — DSDS's SPA click interceptor was rewriting every root-relative href onto `/dsds/`, so its "Home"/brand links never left the module; it now only intercepts routes under `DSDS_BASE` (`Home` → `/dsds/`, new `Hub` → `/`, brand → `/`). Kernel Arcade had no hub link at all (its `#home-btn` "HOME" only returns to the game's own welcome screen), so the welcome panel now carries a full-width **⬅ BACK TO HUB — all learning modules** link (`.hub-open`, 44px+ target); Game Forge and SWE Quiz already had header `Hub` + footer links and were re-verified (including from SWE Quiz scenario detail and the DSDS play screen, where the topnav hides but the brand still reaches the hub).
+  - **Verification** — new `tests/test_module_hub_links.py` (6 tests, includes the DSDS router guard and the Kernel Arcade link/style); live browser pass: all four modules' hub links land on `/` with no attract screen replay once started in the tab, all four hub stations navigate to their modules, DSDS in-app play routing still works, zero console errors. Full suite **609 passed**, ruff clean.
+
 ## Verification commands
 
 ```bash
