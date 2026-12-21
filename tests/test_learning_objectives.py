@@ -18,12 +18,13 @@ import json
 import re
 from pathlib import Path
 
-from fastapi.testclient import TestClient
-
 from dsds.cases import all_cases
 from dsds.web.app import app as dsds_app
 from dsds.web.serialize import case_playable
-from platform_app.swe_quiz import DATA_PATH, app as quiz_app
+from fastapi.testclient import TestClient
+
+from platform_app.swe_quiz import DATA_PATH
+from platform_app.swe_quiz import app as quiz_app
 
 ROOT = Path(__file__).resolve().parents[1]
 quiz_client = TestClient(quiz_app)

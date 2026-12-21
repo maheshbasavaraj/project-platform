@@ -140,6 +140,20 @@ h1{margin:16px 0 0;font-family:"Press Start 2P",monospace;font-size:clamp(20px,3
 .objectives ul{margin:0;padding-left:20px;color:#E6DFD3;font-family:"VT323",monospace;font-size:20px;line-height:1.4}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 
+/* item 63 — per-decision "why the other options are weaker" disclosure */
+.why-others{margin-top:10px;border-top:1px dashed #3A332B;padding-top:8px}
+.why-others summary{cursor:pointer;color:#D4A359;font-family:"Press Start 2P",monospace;font-size:10px;
+  line-height:1.7;letter-spacing:.04em;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
+.why-others summary:hover{color:#EBC68C}
+.why-others ul{margin:4px 0 0;padding-left:18px;list-style:none}
+.why-others li{margin:0 0 10px;color:#C9C1B4;font-family:"VT323",monospace;font-size:19px;line-height:1.35}
+.why-others li b{color:#E6DFD3;display:block}
+.why-others li.is-selected b{color:#EBC68C}
+.why-others li.is-best b::after{content:" ★";color:#D4A359}
+.why-others .why-text{display:block;margin-top:2px}
+.why-others .rating{margin-left:6px}
+@media print{.why-others{border-top:1px solid #999}.why-others summary{color:#000;font-size:10px}}
+
 /* ---------- quiz ---------- */
 .quiz-form{margin-top:28px;display:grid;gap:18px}
 .question{padding:22px;border-radius:0;background:#1E1B18;border:1px solid #5C5346;box-shadow:0 4px 0 #0A0908;

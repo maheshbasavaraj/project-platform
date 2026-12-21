@@ -688,6 +688,25 @@ function downloadText(filename, text) {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
+/* item 63 — on-request "why the other options are weaker" for a graded decision */
+function whyOthersHtml(v) {
+  const opts = Array.isArray(v.options) ? v.options : [];
+  if (!opts.length) return '';
+  return `
+    <details class="why-others">
+      <summary>Why the other options are weaker</summary>
+      <ul>
+        ${opts.map(o => `
+          <li class="${o.is_best ? 'is-best' : ''}${o.is_selected ? ' is-selected' : ''}">
+            <b>${esc(o.label)}</b>
+            <span class="rating ${ratingClass(o.rating)}">${esc(o.rating)}</span>
+            ${o.is_selected ? '<span class="muted">(your pick)</span>' : ''}
+            <span class="why-text">${esc(o.justification)}</span>
+          </li>`).join('')}
+      </ul>
+    </details>`;
+}
+
 function result(id) {
   detailSkeleton('Loading result…');
   get(`/submissions/${id}`).then(({ submission, scenario }) => {
@@ -745,6 +764,7 @@ function result(id) {
               <p id="fby-${i}"><b>Why:</b> ${esc(v.justification)}</p>
               ${v.best_option_label && v.rating !== 'Best' ? `
                 <p class="best-answer"><b>Best answer: ${esc(v.best_option_label)}</b><br>${esc(v.best_justification || '')}</p>` : ''}
+              ${whyOthersHtml(v)}
             </div>`).join('')}
         </div>
       </div>`;

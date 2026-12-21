@@ -11,10 +11,11 @@
 <link rel="manifest" href="/static/manifest.webmanifest">
 <link rel="preload" href="/static/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/fonts.css">
-<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="/static/styles.css?v=2">
 <link rel="stylesheet" href="/static/arcade-front.css">
-<link rel="stylesheet" href="/static/arcade-ui.css">
+<link rel="stylesheet" href="/static/arcade-ui.css?v=3">
 <link rel="stylesheet" href="/static/toast.css">
+<script src="/static/xp.js"></script>
 <script src="/static/arcade-front.js"></script>
 <script src="/static/toast.js" defer></script>
 <link rel="stylesheet" href="/static/nav-progress.css?v=3">
@@ -107,6 +108,9 @@
     <span class="hud-item"><i class="hud-coin" aria-hidden="true"></i>×<b id="coinCount">0</b></span>
     <span class="hud-item hidem">WORLDS <b id="worldCount">4</b></span>
     <span class="hud-item hidem">SCORE <b id="score">000000</b></span>
+    <span class="hud-item hidem xp-chip">LVL <b id="xpLevel">1</b></span>
+    <span class="hud-item hidem xp-chip">STREAK <b id="xpStreak">0</b>d</span>
+    <span class="hidem"><span class="xp-badge" id="xpBadge">LVL 1 ROOKIE · 0 XP</span></span>
     <button class="hud-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute sound" title="Mute sound"><span id="muteIcon" aria-hidden="true">🔊</span></button>
   </div>
 </header>
@@ -300,6 +304,17 @@
   function renderHud(){
     coinCount.textContent = String(state.coins.length + state.bonus.length);
     scoreEl.textContent = scoreStr();
+    renderXp(false);
+  }
+
+  /* ---------- XP, level + day streak (#66) ---------- */
+  function renderXp(touch){
+    const XP = window.PlatformXP;
+    if(!XP) return;
+    try{
+      if(touch) XP.touchStreak(localStorage);
+      XP.render(document, localStorage);
+    }catch(e){ /* private mode — the HUD keeps its defaults */ }
   }
 
   /* ---------- sound (mute toggle persists) ---------- */
@@ -670,6 +685,7 @@
   renderHud();
   renderMute();
   renderVisited();
+  renderXp(true);
   coinEls.forEach(function(c, i){
     if(state.coins.indexOf(i) !== -1){ c.classList.add('taken'); c.style.display = 'none'; }
   });

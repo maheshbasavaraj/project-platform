@@ -98,6 +98,33 @@ html body.sq::after {
 ::-webkit-scrollbar-track { background: var(--arc-bg); }
 ::-webkit-scrollbar-thumb { background: var(--arc-line); border: 3px solid var(--arc-bg); border-radius: 0; }
 
+/* #66 — level + streak badge in the top HUD.
+   It lives in the HUD (not under the banner) so it never adds a line that
+   could cover the bonus blocks on short screens; hidden with the other
+   extended HUD stats below 1100px so the bar never crowds. */
+.xp-badge {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 10px;
+  font-family: var(--arc-body);
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  color: var(--arc-ochre-hi);
+  background: var(--arc-panel);
+  border: 1px solid var(--arc-line-2);
+  box-shadow: 0 2px 0 var(--arc-shadow);
+}
+/* Wide screens show the one combined badge; narrower ones fall back to the
+   two compact LVL / STREAK chips (which also hide with `.hidem` on phones). */
+@media (max-width: 1180px) {
+  .hud-stats .xp-badge { display: none; }
+}
+@media (min-width: 1181px) {
+  .hud-stats .xp-chip { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::after, html body.gf::after, html body.sq::after { opacity: .35; }
 }

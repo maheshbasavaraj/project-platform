@@ -110,10 +110,10 @@ Rules for agents:
 |---|---|---|---|---|---|
 | 61 | Objectives up front | Every scenario/case states 2–3 learning objectives before the first decision. | P1 | M | ☑ |
 | 62 | Review queue | Missed decisions resurface in a "Review" list across sessions (local + optional server). | P1 | L | ☑ |
-| 63 | Explain-the-wrong path | Per-option "why this is weaker" text shown on request for every quiz option. | P1 | M | ☐ |
+| 63 | Explain-the-wrong path | Per-option "why this is weaker" text shown on request for every quiz option. | P1 | M | ☑ |
 | 64 | Deep-dive expander | "Go deeper" collapsible per decision with a short real-world example. | P2 | M | ☐ |
 | 65 | Class mode (no accounts) | Teacher shows a 6-char class code; students' scores post to it; teacher view shows aggregate only (no names). | P2 | L | ☐ |
-| 66 | XP, levels, streaks | Points from coins/quiz scores feed a simple level + day-streak badge, stored locally. | P1 | M | ☐ |
+| 66 | XP, levels, streaks | Points from coins/quiz scores feed a simple level + day-streak badge, stored locally. | P1 | M | ☑ |
 | 67 | PWA offline | Service worker precaches hub + static assets; modules work offline read-only; installable. | P1 | L | ☐ |
 | 68 | i18n scaffolding | All UI strings move to a strings object; one alternate locale wired (e.g. `hi`), language switch in nav. | P2 | L | ☐ |
 | 69 | Local-only analytics | Record which decisions are hardest (localStorage) and show a teacher-facing "toughest decisions" panel. | P2 | M | ☐ |
@@ -182,7 +182,8 @@ Rules for agents:
   - `12` self-host fonts — done in Wave 5 (`static/fonts/*.woff2` + `fonts.css` with `font-display: swap`, linked by all five pages; no Google Fonts request outside a demo/backup file).
   - `11` design tokens, `17` night theme — done in Wave 5 (shared `--arc-*` tokens, dark cabinet palette everywhere).
   - `15` transitions, `16` full responsive audit, `18` print CSS, `19` shared toast — landed in Wave 6 (progress bar, quiz pill row + Kernel Arcade tap targets, DSDS/quiz print sheets, `window.PlatformToast`).
-  - `63` explain-the-wrong path, `64` deep-dive expander, `65` class mode, `66` XP/streaks, `67` PWA offline, `68` i18n, `69` local analytics — not started.
+  - `61` learning objectives, `63` explain-the-wrong path, `66` XP/levels/streaks — landed in Wave 7 (objectives before the first decision on every scenario/case; per-option rating + reason in quiz feedback behind a "Why the other options are weaker" disclosure; a local-only XP/level/streak badge driven by coins, visited worlds, quiz and DSDS percentages).
+  - `64` deep-dive expander, `65` class mode, `67` PWA offline, `68` i18n, `69` local analytics — not started.
   - `90` CSP nonce / move hub inline script to `hub.js` — not started.
   - `93` E2E smoke — script written, Playwright browsers not installed, never executed.
   - `97` `AGENTS.md` — protected-file block; conventions live in README.
@@ -210,6 +211,13 @@ Rules for agents:
   - **Shared toast (19)** — `window.PlatformToast.show(message, {type})` in `/static/toast.{js,css}`, wired into Game Forge, SWE Quiz, Kernel Arcade mission errors (replacing `alert()`), and DSDS; region themes (`pt-toast-region`, `toast`) are hidden in print.
   - **Print sheets (18)** — `@media print` in DSDS `arcade-theme.css` (chrome stripped, black-on-white; report auto-opens the debrief before printing) and the existing SWE Quiz result print rules kept.
   - **Tests**: suite at **581 passed**, ruff clean; new `tests/test_shared_toast_print.py` and `tests/test_nav_progress_responsive.py`; Kernel Arcade digests refreshed with the deliberate edits documented.
+
+- **Wave 7 (landed)** — learning design (61/63/66) plus HUD fixes found in the browser:
+  - **Objectives up front (61)** — every SWE Quiz scenario and DSDS case states 2–3 learning objectives before the first decision (`tests/test_learning_objectives.py`).
+  - **Explain-the-wrong (63)** — quiz feedback now returns every option with rating, score and a plain-language justification (`platform_app/swe_quiz.py`, `OptionReasonOut`); the result page puts them behind a 44px `<details class="why-others">` "Why the other options are weaker" disclosure, marks the best and the chosen option, and prints open. 604 option justifications asserted in `tests/test_quiz_explain_wrong.py`.
+  - **XP, levels, streaks (66)** — `platform_app/static/xp.js` (`window.PlatformXP`) scores coins (40), bonus blocks (75), visited worlds (100), course clears (150), quiz best % (3/% ) and DSDS % (4/%), 500 XP per level across 7 ranks, with a local day streak (`slw.streak.v1`). The hub HUD shows one combined badge `LVL 2 CADET · 895 XP · 1 day streak` on wide screens (≥1181px) and falls back to the compact LVL / STREAK chips below that, hiding with the other HUD stats on phones — the badge sits in the HUD, not under the banner, so it never covers the bonus blocks on short screens.
+  - **Browser-found fixes** — hub `arcade-ui.css`/`styles.css`/quiz `styles.css`/`app.js` links now carry `?v=` cache-busters (the static layer is `max-age=3600`, which had been serving the old stylesheet); between 761–820px the extended HUD stats are hidden so the mute button stays on screen (it was 49px off the edge at 768).
+  - **Verification** — full suite **603 passed**, `node --check xp.js` OK (ruff not installed in `.venv`, so not run); live browser checks at 360/768/820/821/1024/1180/1181/1200/1280/1440: zero overflow, HUD never scrolls, quiz `why-others` disclosure opens with 4 rated options per question at 1280 and 360, hub badge reads correctly from seeded `sq:progress` + `dsds.progress.v1` + `slw.progress.v1`.
 
 ## Verification commands
 

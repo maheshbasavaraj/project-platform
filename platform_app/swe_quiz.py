@@ -170,6 +170,18 @@ class ScenarioOut(BaseModel):
     questions: list[QuestionOut]
 
 
+class OptionReasonOut(BaseModel):
+    """One option of a graded question, with the reason it is weaker (or best)."""
+
+    id: str
+    label: str
+    rating: str
+    score: float
+    justification: str
+    is_best: bool = False
+    is_selected: bool = False
+
+
 class FeedbackEntryOut(BaseModel):
     """Per-question grading outcome, including the best answer for review."""
 
@@ -185,6 +197,7 @@ class FeedbackEntryOut(BaseModel):
     best_rating: str | None = None
     best_score: float | None = None
     best_justification: str | None = None
+    options: list[OptionReasonOut] = []
 
 
 class SubmissionResultOut(BaseModel):
@@ -258,6 +271,28 @@ def _best_option(question: dict[str, Any]) -> dict[str, Any] | None:
 
 def _public_option(option: dict[str, Any]) -> dict[str, str]:
     return {"id": option["id"], "label": option["label"]}
+
+
+def _option_reasons(
+    question: dict[str, Any], selected_id: str | None, best_id: str | None = None
+) -> list[dict[str, Any]]:
+    """Every option of a graded question with its rating and justification (#63).
+
+    Shown only after grading: it carries the scores, so it must never ride on the
+    pre-submission scenario payload.
+    """
+    return [
+        {
+            "id": option["id"],
+            "label": option["label"],
+            "rating": option["rating"],
+            "score": option["score"],
+            "justification": option["justification"],
+            "is_best": option["id"] == best_id,
+            "is_selected": option["id"] == selected_id,
+        }
+        for option in question.get("options") or []
+    ]
 
 
 def _public_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
@@ -399,6 +434,7 @@ def submit_scenario(scenario_id: str, body: SubmissionIn) -> dict[str, Any]:
                 "score": 0.0,
                 "is_best": False,
                 "justification": "Choose an option so the trade-off can be evaluated.",
+                "options": _option_reasons(question, None, best["id"] if best else None),
                 **best_fields,
             }
             continue
@@ -411,6 +447,7 @@ def submit_scenario(scenario_id: str, body: SubmissionIn) -> dict[str, Any]:
             "score": selected["score"],
             "is_best": selected["id"] == best["id"] if best is not None else False,
             "justification": selected["justification"],
+            "options": _option_reasons(question, selected["id"], best["id"] if best else None),
             **best_fields,
         }
 

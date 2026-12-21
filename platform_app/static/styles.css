@@ -790,3 +790,8 @@ html:not(.is-attract) body::after{opacity:.38}
   .st-label{padding:4px 2px}
   .st-label strong{font-size:10px}
 }
+/* tablet range (761–820px): the extended HUD stats no longer fit, which pushed
+   the mute button off-screen; hide them a little earlier than the phone rules. */
+@media (max-width:820px){
+  .hud .hidem{display:none}
+}
