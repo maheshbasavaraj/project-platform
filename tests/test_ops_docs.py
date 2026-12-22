@@ -25,7 +25,6 @@ def test_ci_workflow_runs_pytest_ruff_and_js_syntax_check():
     assert "node --check" in workflow
     for js in [
         "dsds/dsds/web/static/app.js",
-        "platform_app/game_forge_static/app.js",
         "platform_app/swe_quiz_static/app.js",
     ]:
         assert js in workflow
@@ -55,7 +54,7 @@ def test_compose_has_healthcheck_documented_env_and_data_volume():
     assert 'start_period:' in compose
     assert "platform_data:/app/data" in compose
     assert "platform_data:" in compose.split("\nvolumes:")[-1]
-    for name in ["PORT", "PLATFORM_ENV", "PLATFORM_DATA_DIR", "PLATFORM_RATE_LIMIT_ENABLED", "OLLAMA_URL"]:
+    for name in ["PORT", "PLATFORM_ENV", "PLATFORM_DATA_DIR", "PLATFORM_RATE_LIMIT_ENABLED"]:
         assert name in compose
 
 
@@ -63,11 +62,12 @@ def test_readme_covers_quickstart_modules_screenshots_and_troubleshooting():
     readme = read("README.md")
     for heading in ["## Quickstart", "## Architecture", "## Screenshots", "## Troubleshooting"]:
         assert heading in readme
-    for module in ["Game Forge", "Data Structure Design Studio", "SWE Quiz"]:
-        assert module in readme
+    assert "Data Structure Design Studio" in readme
+    assert "SWE Quiz" in readme
+    assert "Kernel Arcade" in readme
+    assert "| `/game-forge/` |" not in readme
     for rel in [
         "docs/screenshots/hub.png",
-        "docs/screenshots/game-forge.png",
         "docs/screenshots/dsds.png",
         "docs/screenshots/swe-quiz.png",
     ]:

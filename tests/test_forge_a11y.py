@@ -279,14 +279,11 @@ def test_unified_app_serves_the_accessible_forge_page():
     from platform_app.app import app
 
     client = TestClient(app)
-    page = client.get("/game-forge/")
-    assert page.status_code == 200
-    assert 'class="skip-link" href="#main"' in page.text
-    assert 'id="main" tabindex="-1"' in page.text
-    assert 'id="ollamaRetry"' in page.text
-    assert 'id="gamesStatus"' in page.text
-    assert 'href="/static/favicon.svg"' in page.text
-    css = client.get("/game-forge/static/styles.css")
-    assert css.status_code == 200 and ":focus-visible" in css.text
-    js = client.get("/game-forge/static/app.js")
-    assert js.status_code == 200 and "renderSkeletons" in js.text
+    # Game Forge is unwired: the page and its API are gone from the unified app.
+    assert client.get("/game-forge/").status_code == 404
+    assert client.get("/game-forge/api/games").status_code == 404
+    # The dormant source files stay on disk.
+    css = (ROOT / "platform_app" / "game_forge_static" / "styles.css").read_text(encoding="utf-8")
+    assert ":focus-visible" in css
+    js = (ROOT / "platform_app" / "game_forge_static" / "app.js").read_text(encoding="utf-8")
+    assert "renderSkeletons" in js

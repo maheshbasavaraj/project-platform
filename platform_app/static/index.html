@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Super Learning Arcade</title>
-<meta name="description" content="The Learning Platform presents Super Learning Arcade: pick one of four worlds and play — Game Forge, DSDS, SWE Quiz and Kernel Arcade. Forge a game, choose a data structure, design a system, run an OS arcade.">
+<meta name="description" content="The Learning Platform presents Super Learning Arcade: pick one of three worlds and play — DSDS, SWE Quiz and Kernel Arcade. Choose a data structure, design a system, run an OS arcade.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/favicon.svg">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <link rel="preload" href="/static/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/fonts.css">
-<link rel="stylesheet" href="/static/styles.css?v=2">
+<link rel="stylesheet" href="/static/styles.css?v=3">
 <link rel="stylesheet" href="/static/arcade-front.css">
 <link rel="stylesheet" href="/static/tokens.css?v=1">
 <link rel="stylesheet" href="/static/arcade-ui.css?v=4">
@@ -107,7 +107,7 @@
   <a class="hud-brand" href="/"><span class="hud-badge" aria-hidden="true">★</span>SUPER LEARNING</a>
   <div class="hud-stats">
     <span class="hud-item"><i class="hud-coin" aria-hidden="true"></i>×<b id="coinCount">0</b></span>
-    <span class="hud-item hidem">WORLDS <b id="worldCount">4</b></span>
+    <span class="hud-item hidem">WORLDS <b id="worldCount">3</b></span>
     <span class="hud-item hidem">SCORE <b id="score">000000</b></span>
     <span class="hud-item hidem xp-chip">LVL <b id="xpLevel">1</b></span>
     <span class="hud-item hidem xp-chip">STREAK <b id="xpStreak">0</b>d</span>
@@ -126,7 +126,7 @@
   <div class="banner">
     <h1>Choose your world</h1>
     <p>Walk with <kbd>←</kbd> <kbd>→</kbd> · jump with <kbd>Space</kbd> · press <kbd>Enter</kbd> — or tap a block.</p>
-    <p class="live-stats" id="liveStats" data-live="fallback" aria-live="polite">4 worlds · 35 scenarios · 6 cases</p>
+    <p class="live-stats" id="liveStats" data-live="fallback" aria-live="polite">3 worlds · 35 scenarios · 6 cases</p>
   </div>
 
   <div class="world" id="world">
@@ -144,26 +144,20 @@
 
     <!-- stations -->
     <nav class="worlds" id="worlds" aria-label="Worlds">
-      <a class="station" href="/game-forge/" data-world="1-1">
-        <span class="st-block forge" aria-hidden="true"><i>1-1</i><b>▶</b><span class="st-badge" aria-hidden="true">✓</span></span>
-        <span class="st-label"><strong>Game Forge</strong><em>Play a game</em><span class="st-done" hidden>Visited</span></span>
-        <span class="st-prompt" aria-hidden="true">PRESS ENTER</span>
-      </a>
-
-      <a class="station" href="/dsds/" data-world="1-2">
-        <span class="st-block dsds" aria-hidden="true"><i>1-2</i><b>◆</b><span class="st-badge" aria-hidden="true">✓</span></span>
+      <a class="station" href="/dsds/" data-world="1-1">
+        <span class="st-block dsds" aria-hidden="true"><i>1-1</i><b>◆</b><span class="st-badge" aria-hidden="true">✓</span></span>
         <span class="st-label"><strong>DSDS</strong><em>Choose a structure</em><span class="st-done" hidden>Visited</span></span>
         <span class="st-prompt" aria-hidden="true">PRESS ENTER</span>
       </a>
 
-      <a class="station" href="/swe-quiz/" data-world="1-3">
-        <span class="st-block quiz" aria-hidden="true"><i>1-3</i><b>?</b><span class="st-badge" aria-hidden="true">✓</span></span>
+      <a class="station" href="/swe-quiz/" data-world="1-2">
+        <span class="st-block quiz" aria-hidden="true"><i>1-2</i><b>?</b><span class="st-badge" aria-hidden="true">✓</span></span>
         <span class="st-label"><strong>SWE Quiz</strong><em>Design a system</em><span class="st-done" hidden>Visited</span></span>
         <span class="st-prompt" aria-hidden="true">PRESS ENTER</span>
       </a>
 
-      <a class="station" href="/kernel-arcade/" data-world="1-4">
-        <span class="st-block kernel" aria-hidden="true"><i>1-4</i><b>▣</b><span class="st-badge" aria-hidden="true">✓</span></span>
+      <a class="station" href="/kernel-arcade/" data-world="1-3">
+        <span class="st-block kernel" aria-hidden="true"><i>1-3</i><b>▣</b><span class="st-badge" aria-hidden="true">✓</span></span>
         <span class="st-label"><strong>Kernel Arcade</strong><em>Run an OS game</em><span class="st-done" hidden>Visited</span></span>
         <span class="st-prompt" aria-hidden="true">PRESS ENTER</span>
       </a>

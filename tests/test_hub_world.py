@@ -83,8 +83,8 @@ def test_hero_position_is_saved_and_clamped_on_restore():
 def test_visited_world_badges_persist():
     html = _html()
     css = _css()
-    assert html.count('class="st-badge"') == 4
-    assert html.count("st-block") >= 4
+    assert html.count('class="st-badge"') == 3
+    assert html.count("st-block") >= 3
     assert ".st-block.done .st-badge" in css
     script = _script(html)
     assert "function renderVisited()" in script
@@ -138,8 +138,8 @@ def test_live_hud_stats_with_graceful_fallback():
     script = _script(html)
     assert 'id="liveStats"' in html
     assert 'data-live="fallback"' in html
-    assert ">4 worlds · 35 scenarios · 6 cases<" in html
-    assert 'WORLDS <b id="worldCount">4</b>' in html
+    assert ">3 worlds · 35 scenarios · 6 cases<" in html
+    assert 'WORLDS <b id="worldCount">3</b>' in html
     for url in ("/api/modules", "/swe-quiz/api/scenarios", "/dsds/api/cases"):
         assert url in script
     assert "Promise.allSettled" in script
@@ -168,8 +168,8 @@ def test_skip_link_and_focusable_blocks():
     assert ".skip-link{" in css and ".worlds{display:contents}" in css
     assert "stations[0].focus()" in script
     # stations remain plain anchors, so they are keyboard-focusable
-    assert html.count('<a class="station" href=') == 4
-    assert html.count('<a class="station" href="/kernel-arcade/" data-world="1-4">') == 1
+    assert html.count('<a class="station" href=') == 3
+    assert html.count('<a class="station" href="/kernel-arcade/" data-world="1-3">') == 1
 
 
 def test_inline_script_is_valid_javascript():
@@ -352,8 +352,8 @@ def test_arcade_title_meta_fonts_and_theme_color():
     assert f"<title>{TITLE}</title>" in html
     assert html.count("<title>") == 1
     assert '<meta name="description" content="The Learning Platform presents ' in html
-    assert 'Super Learning Arcade: pick one of four worlds and play' in html
-    for world in ("Game Forge", "DSDS", "SWE Quiz", "Kernel Arcade"):
+    assert 'Super Learning Arcade: pick one of three worlds and play' in html
+    for world in ("DSDS", "SWE Quiz", "Kernel Arcade"):
         assert world in html.split('<meta name="description"', 1)[1].split(">", 1)[0]
     assert '<meta name="theme-color" content="#141210">' in html
     # fonts are self-hosted (item 12): one shared stylesheet, no Google Fonts request

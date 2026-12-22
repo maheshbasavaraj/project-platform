@@ -10,7 +10,7 @@ from platform_app.store import store
 
 client = TestClient(app)
 
-EXPECTED_KEYS = {"submissions", "games", "cases", "modules", "uptime_seconds"}
+EXPECTED_KEYS = {"submissions", "cases", "modules", "uptime_seconds"}
 
 
 def test_stats_shape_and_types():
@@ -19,19 +19,17 @@ def test_stats_shape_and_types():
     body = response.json()
     assert set(body) == EXPECTED_KEYS
     assert isinstance(body["submissions"], int)
-    assert isinstance(body["games"], int)
     assert isinstance(body["cases"], int)
     assert isinstance(body["modules"], int)
     assert isinstance(body["uptime_seconds"], (int, float))
     assert body["uptime_seconds"] >= 0
-    assert body["modules"] == len(MODULES) == 4
+    assert body["modules"] == len(MODULES) == 3
     assert body["cases"] > 0
 
 
 def test_stats_matches_store_and_mounted_modules():
     body = client.get("/api/stats").json()
     assert body["submissions"] == store.count_submissions()
-    assert body["games"] == store.count_games()
     assert body["cases"] == len(app_module.all_cases())
     assert body["modules"] == len(app_module.MODULE_APPS)
     # Uptime is process-relative, so it can never exceed a generous bound.
@@ -40,10 +38,8 @@ def test_stats_matches_store_and_mounted_modules():
 
 def test_stats_values_come_from_store(monkeypatch):
     monkeypatch.setattr(store, "count_submissions", lambda: 7)
-    monkeypatch.setattr(store, "count_games", lambda: 2)
     body = client.get("/api/stats").json()
     assert body["submissions"] == 7
-    assert body["games"] == 2
 
 
 def test_stats_reflects_new_submission():

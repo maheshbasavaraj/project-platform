@@ -5,8 +5,6 @@ from __future__ import annotations
 import mimetypes
 import sys
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -46,27 +44,25 @@ if str(DSDS_PACKAGE) not in sys.path:
 from dsds.cases import all_cases  # noqa: E402
 from dsds.web.app import app as dsds_app  # noqa: E402
 
-from platform_app.game_forge import app as game_forge_app  # noqa: E402
-from platform_app.game_forge import mcp_app as game_mcp_app  # noqa: E402
+from platform_app.game_forge import mcp_app as game_forge_mcp_app  # noqa: E402
 from platform_app.kernel_arcade import app as kernel_arcade_app  # noqa: E402
 from platform_app.swe_quiz import app as swe_quiz_app  # noqa: E402
 
 configure_logging()
 
 STATIC = ROOT / "platform_app" / "static"
-# FastMCP's Streamable HTTP session manager needs its lifespan driven by the
-# top-level ASGI application. Mounted-app lifespans are not enough.
 app = FastAPI(
     title="Learning Platform",
     version="1.1.0",
-    lifespan=game_mcp_app.lifespan,
     description=(
-        "One origin for the Super Learning World hub and its four modules: "
-        "Game Forge (`/game-forge/`), Data Structure Design Studio (`/dsds/`), "
+        "One origin for the Super Learning World hub and its three modules: "
+        "Data Structure Design Studio (`/dsds/`), "
         "SWE Quiz (`/swe-quiz/`) and Kernel Arcade (`/kernel-arcade/`). "
         "Each mounted module exposes its own "
-        "OpenAPI document and interactive docs under `<prefix>/docs`."
+        "OpenAPI document and interactive docs under `<prefix>/docs`. "
+        "The Game Forge MCP server is exposed at `/game-forge/mcp/`."
     ),
+    lifespan=game_forge_mcp_app.lifespan,
     openapi_tags=[
         {
             "name": "platform",
@@ -75,23 +71,20 @@ app = FastAPI(
     ],
 )
 
-MODULES = ["game-forge", "dsds", "swe-quiz", "kernel-arcade"]
+MODULES = ["dsds", "swe-quiz", "kernel-arcade"]
 #: Monotonic timestamp captured at import time; drives ``uptime_seconds`` in /api/stats.
 _STARTED_AT = time.monotonic()
 MODULE_APPS: dict[str, FastAPI] = {
-    "game-forge": game_forge_app,
     "dsds": dsds_app,
     "swe-quiz": swe_quiz_app,
     "kernel-arcade": kernel_arcade_app,
 }
 MODULE_TITLES = {
-    "game-forge": "Game Forge",
     "dsds": "Data Structure Design Studio",
     "swe-quiz": "SWE Quiz",
     "kernel-arcade": "Kernel Arcade",
 }
 MODULE_URLS = {
-    "game-forge": "/game-forge/",
     "dsds": "/dsds/",
     "swe-quiz": "/swe-quiz/",
     "kernel-arcade": "/kernel-arcade/",
@@ -130,7 +123,6 @@ class ReadyResponse(BaseModel):
     database: str
     modules: list[str]
     checks: dict[str, bool]
-    ollama: str | None = None
     # Only present when PLATFORM_DEBUG is on.
     auth_enabled: bool | None = None
     rate_limit_enabled: bool | None = None
@@ -140,7 +132,6 @@ class StatsResponse(BaseModel):
     """Lightweight aggregate counters for a teacher dashboard or health page."""
 
     submissions: int
-    games: int
     cases: int
     modules: int
     uptime_seconds: float
@@ -178,22 +169,11 @@ async def _access_log(request: Request, call_next):
 install_error_handlers(app)
 # Mounted subapps handle their own HTTPExceptions by default; install the same
 # unified error shape on each so every module returns consistent JSON errors.
-install_error_handlers(game_forge_app)
 install_error_handlers(swe_quiz_app)
 install_error_handlers(dsds_app)
 
 
 # ------------------------------------------------------------------- routes
-def _ollama_reachable() -> bool:
-    """Short, best-effort reachability probe for the local Ollama daemon."""
-    url = settings.ollama_url.rstrip("/") + "/api/tags"
-    try:
-        with urllib.request.urlopen(url, timeout=settings.ollama_probe_timeout):  # noqa: S310
-            return True
-    except (urllib.error.URLError, OSError, ValueError):
-        return False
-
-
 @app.get(
     "/api/health",
     tags=["platform"],
@@ -223,10 +203,7 @@ def health() -> HealthResponse:
     "/api/ready",
     tags=["platform"],
     summary="Readiness probe",
-    description=(
-        "Verifies the SQLite persistence layer. Set PLATFORM_READY_CHECK_OLLAMA=1 "
-        "to also probe Ollama reachability (short timeout)."
-    ),
+    description="Verifies the SQLite persistence layer.",
     response_model=ReadyResponse,
     response_model_exclude_none=True,
 )
@@ -239,10 +216,6 @@ def readiness() -> ReadyResponse:
         modules=MODULES,
         checks={"database": db_ok},
     )
-    if settings.ready_check_ollama:
-        ollama_ok = _ollama_reachable()
-        body.checks["ollama"] = ollama_ok
-        body.ollama = "ok" if ollama_ok else "unavailable"
     # Posture flags are only exposed to trusted operators, never publicly.
     if settings.debug:
         body.auth_enabled = settings.auth_enabled
@@ -272,7 +245,7 @@ def modules() -> ModulesResponse:
     summary="Aggregate platform statistics",
     description=(
         "Cheap aggregate counters for a teacher dashboard: stored SWE Quiz submissions, "
-        "registered Game Forge games, DSDS cases, mounted modules and process uptime. "
+        "DSDS cases, mounted modules and process uptime. "
         "Contains no personal data and needs no authentication."
     ),
     response_model=StatsResponse,
@@ -281,7 +254,6 @@ def stats() -> StatsResponse:
     """Counts from SQLite and the mounted modules; no PII, no heavy queries."""
     return StatsResponse(
         submissions=store.count_submissions(),
-        games=store.count_games(),
         cases=len(all_cases()),
         modules=len(MODULE_APPS),
         uptime_seconds=max(0.0, round(time.monotonic() - _STARTED_AT, 3)),
@@ -308,11 +280,12 @@ def index() -> FileResponse:
 if STATIC.is_dir():
     app.mount("/static", StaticFiles(directory=str(STATIC)), name="platform-static")
 
-# One ASGI application, one browser origin, four mounted FastAPI modules.
-app.mount("/game-forge", game_forge_app)
+# One ASGI application, one browser origin, three mounted FastAPI modules.
 app.mount("/dsds", dsds_app)
 app.mount("/swe-quiz", swe_quiz_app)
 app.mount("/kernel-arcade", kernel_arcade_app)
+# MCP-only surface from Game Forge: the Streamable HTTP endpoint at /game-forge/mcp/.
+app.mount("/game-forge/mcp", game_forge_mcp_app)
 
 logger.info(
     "Learning Platform started (env=%s, auth=%s, rate_limit=%s, db=%s)",

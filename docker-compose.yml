@@ -12,15 +12,10 @@ services:
       PLATFORM_DATA_DIR: /app/data
       # Auth + rate limiting (see DEPLOY.md "Environment variables") -----
       # PLATFORM_API_KEYS: ""            # comma-separated keys; non-empty enables auth
-      # PLATFORM_AUTH_ENABLED: "false"   # set "true" to require keys on MCP/generate
+      # PLATFORM_AUTH_ENABLED: "false"   # set "true" to require keys on protected prefixes
       PLATFORM_RATE_LIMIT_ENABLED: "true"
       PLATFORM_RATE_LIMIT_CAPACITY: "60"
       # PLATFORM_CORS_ORIGINS: ""        # comma-separated origins; empty = same-origin only
-      # Game Forge (Ollama runs on the host, not in this container) ------
-      # OLLAMA_URL: "http://host.docker.internal:11434"
-      # OLLAMA_MODEL: "gemma4:12b"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     volumes:
       - platform_data:/app/data
     healthcheck:
@@ -39,7 +34,7 @@ services:
       - learning-platform
 
 volumes:
-  # SQLite database + saved Game Forge games live here; survives rebuilds.
+  # SQLite database live here; survives rebuilds.
   platform_data:
 
 networks:

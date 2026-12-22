@@ -59,10 +59,8 @@ def warn(name: str, condition: bool, detail: str = "") -> None:
 def check_files() -> None:
     required = [
         "platform_app/app.py",
-        "platform_app/game_forge.py",
         "platform_app/swe_quiz.py",
         "platform_app/static/index.html",
-        "platform_app/game_forge_static/index.html",
         "platform_app/swe_quiz_static/index.html",
         "dsds/dsds/web/static/index.html",
         "docker-compose.yml",
@@ -120,7 +118,6 @@ def check_ops_assets() -> None:
 def check_compilation() -> None:
     for rel in [
         "platform_app/app.py",
-        "platform_app/game_forge.py",
         "platform_app/swe_quiz.py",
         "scripts/verify_platform.py",
         "scripts/verify_persistence.py",
@@ -133,11 +130,10 @@ def check_compilation() -> None:
 def check_routes(client: TestClient) -> None:
     health = client.get("/api/health")
     check("platform health", health.status_code == 200)
-    check("four modules", health.json()["modules"] == ["game-forge", "dsds", "swe-quiz", "kernel-arcade"])
+    check("three modules", health.json()["modules"] == ["dsds", "swe-quiz", "kernel-arcade"])
 
     for path, marker in [
         ("/", "Learning Platform"),
-        ("/game-forge/", "Game Forge"),
         ("/dsds/", "Data Structure Design Studio"),
         ("/swe-quiz/", "SWE Quiz"),
         ("/kernel-arcade/", "KERNEL"),
@@ -146,8 +142,22 @@ def check_routes(client: TestClient) -> None:
         check(f"page {path}", response.status_code == 200)
         check(f"page marker {path}", marker in response.text)
 
-    check("Game Forge health", client.get("/game-forge/health").json()["status"] == "ok")
-    check("Game Forge catalog", len(client.get("/game-forge/api/games").json()["games"]) >= 1)
+    check("Game Forge UI unwired", client.get("/game-forge/").status_code == 404)
+    mcp_probe = client.post(
+        "/game-forge/mcp/",
+        json={
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-03-26",
+                "capabilities": {},
+                "clientInfo": {"name": "verify", "version": "0"},
+            },
+        },
+        headers={"Accept": "application/json, text/event-stream"},
+    )
+    check("Game Forge MCP mounted", mcp_probe.status_code == 200 and "jsonrpc" in mcp_probe.text)
     check("DSDS health", client.get("/dsds/api/health").json()["service"] == "dsds")
     check("DSDS static mount", client.get("/dsds/static/app.js").status_code == 200)
     check("SWE Quiz health", client.get("/swe-quiz/api/health").json()["service"] == "swe-quiz")
@@ -160,7 +170,7 @@ def check_api_shapes(client: TestClient) -> None:
     modules = client.get("/api/modules").json()
     check(
         "modules API shape",
-        [m["id"] for m in modules["modules"]] == ["game-forge", "dsds", "swe-quiz", "kernel-arcade"],
+        [m["id"] for m in modules["modules"]] == ["dsds", "swe-quiz", "kernel-arcade"],
     )
     check("modules API urls", all(m["url"].startswith("/") for m in modules["modules"]))
 
@@ -215,7 +225,6 @@ def check_accessibility_basics() -> None:
     """A11y hooks are owned per module; report them without blocking this agent's items."""
     pages = {
         "platform_app/static/index.html": "platform_app/static/styles.css",
-        "platform_app/game_forge_static/index.html": "platform_app/game_forge_static/styles.css",
         "platform_app/swe_quiz_static/index.html": "platform_app/swe_quiz_static/styles.css",
         "dsds/dsds/web/static/index.html": "dsds/dsds/web/static/styles.css",
     }
@@ -245,10 +254,10 @@ def main() -> None:
     check_ops_assets()
     check_compilation()
 
-    client = TestClient(app)
-    check_routes(client)
-    check_api_shapes(client)
-    check_headers(client)
+    with TestClient(app) as client:
+        check_routes(client)
+        check_api_shapes(client)
+        check_headers(client)
     check_accessibility_basics()
 
     if WARNINGS:

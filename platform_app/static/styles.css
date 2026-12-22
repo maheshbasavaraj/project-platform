@@ -468,7 +468,7 @@ html.reduce-motion .flag::before{animation:none}
 
 /* ============================================================
    KERNEL ARCADE THEME — Super Learning World on the same cabinet
-   as the attract screen, Game Forge, SWE Quiz, DSDS and Kernel
+   as the attract screen, SWE Quiz, DSDS and Kernel
    Arcade. Palette: bg #141210 · panel #1E1B18 · panel2 #2A2520 ·
    line #5C5346 · ink #E6DFD3 · ochre #D4A359 · terra #B85D43 ·
    sage #6E8B6B. Zero radius, 1px cabinet borders, pixel corners.
@@ -654,34 +654,30 @@ html:not(.is-attract) body::after{opacity:.38}
 }
 .st-block b{color:var(--arc-ink);text-shadow:0 2px 0 rgba(0,0,0,.5)}
 
-/* 1-1 Game Forge — terra cabinet */
-.station:nth-of-type(1) .st-block{background:linear-gradient(160deg,#CF7658,#B85D43 48%,#7A3A28)}
-.station:nth-of-type(1) .st-block b{color:#F7F2E7;text-shadow:0 2px 0 #5A2A1C}
-/* 1-2 DSDS — sage / rail cabinet */
-.station:nth-of-type(2) .st-block{background:linear-gradient(160deg,#7E9C78,var(--arc-rail) 50%,#36422F)}
-.station:nth-of-type(2) .st-block b{color:#F7F2E7;text-shadow:0 2px 0 #2A3527}
-/* 1-3 SWE Quiz — ochre block, dark glyph */
-.station:nth-of-type(3) .st-block{background:linear-gradient(160deg,var(--arc-ochre-hi),var(--arc-ochre) 55%,#8A5E2A)}
-.station:nth-of-type(3) .st-block b{color:#141210;text-shadow:0 2px 0 rgba(255,243,214,.35)}
-/* 1-4 Kernel Arcade — CRT cabinet, ochre frame + scanlines */
-.station:nth-of-type(4) .st-block{
+/* 1-1 DSDS — sage / rail cabinet */
+.station:nth-of-type(1) .st-block{background:linear-gradient(160deg,#7E9C78,var(--arc-rail) 50%,#36422F)}
+.station:nth-of-type(1) .st-block b{color:#F7F2E7;text-shadow:0 2px 0 #2A3527}
+/* 1-2 SWE Quiz — ochre block, dark glyph */
+.station:nth-of-type(2) .st-block{background:linear-gradient(160deg,var(--arc-ochre-hi),var(--arc-ochre) 55%,#8A5E2A)}
+.station:nth-of-type(2) .st-block b{color:#141210;text-shadow:0 2px 0 rgba(255,243,214,.35)}
+/* 1-3 Kernel Arcade — CRT cabinet, ochre frame + scanlines */
+.station:nth-of-type(3) .st-block{
   border-color:var(--arc-ochre);
   background:
     repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 2px,rgba(0,0,0,0) 2px 6px),
     linear-gradient(160deg,#3E5149,#22302B 48%,#111815);
   box-shadow:0 6px 0 var(--arc-shadow), inset 0 0 0 4px rgba(212,163,89,.16), 0 0 24px rgba(212,163,89,.18);
 }
-.station:nth-of-type(4) .st-block b{color:var(--arc-ochre);text-shadow:0 0 10px rgba(212,163,89,.5)}
-.station:nth-of-type(4) .st-block i{border-color:var(--arc-ochre);color:var(--arc-ochre-hi)}
+.station:nth-of-type(3) .st-block b{color:var(--arc-ochre);text-shadow:0 0 10px rgba(212,163,89,.5)}
+.station:nth-of-type(3) .st-block i{border-color:var(--arc-ochre);color:var(--arc-ochre-hi)}
 
 .st-label{
   background:var(--arc-panel);border:1px solid var(--arc-line);border-radius:0;
   box-shadow:0 3px 0 var(--arc-shadow);
 }
-.station:nth-of-type(1) .st-label{border-top:2px solid var(--arc-terra)}
-.station:nth-of-type(2) .st-label{border-top:2px solid var(--arc-sage)}
-.station:nth-of-type(3) .st-label{border-top:2px solid var(--arc-ochre)}
-.station:nth-of-type(4) .st-label{border-top:2px solid var(--arc-rail)}
+.station:nth-of-type(1) .st-label{border-top:2px solid var(--arc-sage)}
+.station:nth-of-type(2) .st-label{border-top:2px solid var(--arc-ochre)}
+.station:nth-of-type(3) .st-label{border-top:2px solid var(--arc-rail)}
 .st-label strong{color:var(--arc-ink);text-shadow:0 2px 0 var(--arc-shadow)}
 .st-label em{color:var(--hub-dim);text-shadow:none;font-size:13px}
 .st-label .st-done{color:var(--arc-ochre-hi);text-shadow:none}

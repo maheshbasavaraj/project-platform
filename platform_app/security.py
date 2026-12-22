@@ -36,6 +36,11 @@ from platform_app.store import store
 # --------------------------------------------------------------------- logging
 logger = logging.getLogger("learning-platform.security")
 
+
+#: Path prefixes that require an API key when ``settings.auth_enabled`` is on.
+#: The Game Forge MCP endpoint is served at ``/game-forge/mcp/``.
+PROTECTED_PREFIXES: tuple[str, ...] = ("/game-forge/mcp",)
+
 # --------------------------------------------------------------------- headers
 CSP_POLICY = "; ".join(
     [
@@ -162,9 +167,7 @@ def _json_error(
 
 
 def body_limit_for(path: str) -> int:
-    """Byte cap for a request path (generation requests get a bigger budget)."""
-    if path == "/game-forge/api/generate":
-        return settings.max_generate_body_bytes
+    """Byte cap for a request path."""
     return settings.max_body_bytes
 
 
@@ -376,7 +379,7 @@ class _TokenBucket:
 
 
 class RateLimiter:
-    """Per-key rate limiting with a strict budget for the generate endpoint.
+    """Per-key rate limiting (one token bucket per client key).
 
     Buckets idle for longer than ``settings.rate_limit_idle_seconds`` are
     reset/swept and the dict never grows past ``settings.rate_limit_max_buckets``.
@@ -388,23 +391,10 @@ class RateLimiter:
         self._ops = 0
 
     # -- internals
-    def _limits(
-        self, strict: bool, capacity: float | None, refill: float | None
-    ) -> tuple[float, float]:
+    def _limits(self, capacity: float | None, refill: float | None) -> tuple[float, float]:
         if capacity is not None and refill is not None:
             return capacity, refill
-        if strict:
-            return (
-                settings.generate_rate_capacity,
-                settings.generate_rate_refill_per_second,
-            )
         return settings.rate_limit_capacity, settings.rate_limit_refill_per_second
-
-    @staticmethod
-    def _name(key: str, *, strict: bool, custom: bool) -> str:
-        if custom:
-            return key
-        return key + ":gen" if strict else key
 
     def _evict_locked(self, now: float, max_buckets: int) -> None:
         idle = settings.rate_limit_idle_seconds
@@ -435,30 +425,20 @@ class RateLimiter:
             return bucket
 
     # -- public API
-    def allow(
-        self,
-        key: str,
-        *,
-        strict: bool = False,
-        capacity: float | None = None,
-        refill: float | None = None,
-    ) -> bool:
-        cap, rate = self._limits(strict, capacity, refill)
-        name = self._name(key, strict=strict, custom=capacity is not None and refill is not None)
-        return self._bucket(name, cap, rate).take()
+    def allow(self, key: str, *, capacity: float | None = None, refill: float | None = None) -> bool:
+        cap, rate = self._limits(capacity, refill)
+        return self._bucket(key, cap, rate).take()
 
     def retry_after(
         self,
         key: str,
         *,
-        strict: bool = False,
         capacity: float | None = None,
         refill: float | None = None,
     ) -> float:
         """Seconds until ``key`` may retry (0.0 when it has budget)."""
-        cap, rate = self._limits(strict, capacity, refill)
-        name = self._name(key, strict=strict, custom=capacity is not None and refill is not None)
-        return self._bucket(name, cap, rate).retry_after()
+        cap, rate = self._limits(capacity, refill)
+        return self._bucket(key, cap, rate).retry_after()
 
     def sweep(self) -> int:
         """Drop buckets idle longer than the configured TTL; returns count removed."""
@@ -586,8 +566,8 @@ class SecurityMiddleware:
         request = Request(scope, receive)
         path = request.url.path
 
-        # Authentication-guard the MCP endpoint and the generation endpoint.
-        protected = path.startswith("/game-forge/mcp") or path == "/game-forge/api/generate"
+        # Authentication-guard the MCP endpoint.
+        protected = bool(PROTECTED_PREFIXES) and path.startswith(PROTECTED_PREFIXES)
         if protected and settings.auth_enabled:
             key = client_ip(request)
             wait = auth_failure_wait(key)
@@ -611,12 +591,11 @@ class SecurityMiddleware:
                 await send({"type": "http.response.body", "body": payload, "more_body": False})
                 return
 
-        # Rate-limit everything; use the strict budget for generation.
+        # Rate-limit everything.
         if settings.rate_limit_enabled:
             key = client_ip(request)
-            strict = path == "/game-forge/api/generate"
-            if not limiter.allow(key, strict=strict):
-                wait = limiter.retry_after(key, strict=strict)
+            if not limiter.allow(key):
+                wait = limiter.retry_after(key)
                 status, headers, payload = _json_error(
                     429,
                     "rate_limited",

@@ -1,6 +1,6 @@
 /* ============================================================
    Learning Platform — single shared design-token sheet (item 11).
-   Imported by the hub, Game Forge, SWE Quiz and DSDS pages.
+   Imported by the hub, SWE Quiz and DSDS pages.
    This is the ONLY place the shared Kernel Arcade palette and
    type stacks are declared; module sheets reference these tokens.
    (Kernel Arcade keeps its own themeable game palette because it

@@ -15,14 +15,14 @@ def test_platform_health_lists_fastapi_modules():
     body = response.json()
     assert body["status"] == "ok"
     assert body["service"] == "learning-platform"
-    assert body["modules"] == ["game-forge", "dsds", "swe-quiz", "kernel-arcade"]
+    assert body["modules"] == ["dsds", "swe-quiz", "kernel-arcade"]
 
 
 def test_homepage_is_single_platform_shell():
     response = client.get("/")
     assert response.status_code == 200
     assert "Learning Platform" in response.text
-    assert "/game-forge/" in response.text
+    assert "/game-forge/" not in response.text
     assert "/dsds/" in response.text
     assert "/swe-quiz/" in response.text
 
@@ -33,10 +33,9 @@ def test_dsds_is_mounted_under_same_origin():
     assert response.json()["service"] == "dsds"
 
 
-def test_game_forge_is_mounted_under_same_origin():
+def test_game_forge_is_not_mounted_under_same_origin():
     response = client.get("/game-forge/health")
-    assert response.status_code == 200
-    assert response.json()["status"] == "ok"
+    assert response.status_code == 404
 
 
 def test_swe_quiz_fastapi_api_is_mounted_under_same_origin():

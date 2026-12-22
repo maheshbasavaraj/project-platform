@@ -1,8 +1,8 @@
 """Every learning module must offer a working link back to the platform hub.
 
-The hub is served at ``/`` and each module is a sub-app (/game-forge/, /dsds/,
-/swe-quiz/, /kernel-arcade/). Clicking "Hub" inside a module has to leave the
-sub-app; two regressions this guards against:
+The hub is served at ``/`` and each module is a sub-app (/dsds/, /swe-quiz/,
+/kernel-arcade/). Clicking "Hub" inside a module has to leave the sub-app; two
+regressions this guards against:
   * Kernel Arcade had no hub link at all (its HOME button only went to its own
     welcome screen, href="#").
   * DSDS's SPA router intercepted every root-relative anchor, so its "/" link
@@ -22,10 +22,11 @@ def _has_anchor(page: str, href: str) -> bool:
     return f'href="{href}"' in page
 
 
-def test_game_forge_links_home() -> None:
-    html = _read("platform_app/game_forge_static/index.html")
-    assert html.count('href="/"') >= 2  # header nav + footer
-    assert ">Hub</a>" in html
+def test_game_forge_is_not_linked_anywhere_live() -> None:
+    hub = _read("platform_app/static/index.html")
+    quiz = _read("platform_app/swe_quiz_static/index.html")
+    assert "game-forge" not in hub
+    assert "game-forge" not in quiz
 
 
 def test_swe_quiz_links_home() -> None:

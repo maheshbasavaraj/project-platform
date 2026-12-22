@@ -25,7 +25,6 @@ STATIC = ROOT / "platform_app" / "static"
 PAGES = [
     ("/", STATIC / "index.html"),
     ("/swe-quiz/", ROOT / "platform_app" / "swe_quiz_static" / "index.html"),
-    ("/game-forge/", ROOT / "platform_app" / "game_forge_static" / "index.html"),
     ("/dsds/", ROOT / "dsds" / "dsds" / "web" / "static" / "index.html"),
     ("/kernel-arcade/", ROOT / "platform_app" / "kernel_arcade_static" / "index.html"),
 ]

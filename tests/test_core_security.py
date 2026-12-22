@@ -91,26 +91,17 @@ def test_gzip_compresses_text_responses(client):
 
 # ------------------------------------------------------------------ 83 auth
 def test_constant_time_auth_accepts_api_key_and_bearer(client, monkeypatch):
+    monkeypatch.setattr(security, "PROTECTED_PREFIXES", ("/api/health",))
     monkeypatch.setattr(security.settings, "auth_enabled", True)
     monkeypatch.setattr(security.settings, "api_keys", {"secret-123", "other-key"})
-    body = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}
-    headers = {"Accept": "application/json, text/event-stream"}
 
-    assert client.post("/game-forge/mcp/", json=body, headers=headers).status_code == 401
+    assert client.get("/api/health").status_code == 401
+    assert client.get("/api/health", headers={"X-API-Key": "secret-123"}).status_code == 200
     assert (
-        client.post("/game-forge/mcp/", json=body, headers={**headers, "X-API-Key": "secret-123"}).status_code
+        client.get("/api/health", headers={"Authorization": "Bearer other-key"}).status_code
         == 200
     )
-    assert (
-        client.post(
-            "/game-forge/mcp/", json=body, headers={**headers, "Authorization": "Bearer other-key"}
-        ).status_code
-        == 200
-    )
-    assert (
-        client.post("/game-forge/mcp/", json=body, headers={**headers, "X-API-Key": "wrong"}).status_code
-        == 401
-    )
+    assert client.get("/api/health", headers={"X-API-Key": "wrong"}).status_code == 401
 
 
 def test_authenticate_uses_compare_digest(monkeypatch):
@@ -133,9 +124,10 @@ def test_authenticate_uses_compare_digest(monkeypatch):
 
 
 def test_missing_key_401_shape_is_consistent(client, monkeypatch):
+    monkeypatch.setattr(security, "PROTECTED_PREFIXES", ("/api/health",))
     monkeypatch.setattr(security.settings, "auth_enabled", True)
     monkeypatch.setattr(security.settings, "api_keys", {"secret-123"})
-    response = client.post("/game-forge/mcp/", json={"jsonrpc": "2.0", "id": 1, "method": "initialize"})
+    response = client.get("/api/health")
     assert response.status_code == 401
     body = response.json()
     assert body["status"] == 401 and body["code"] == "auth_required"
@@ -164,6 +156,7 @@ def test_client_ip_uses_rightmost_untrusted_hop_from_trusted_proxy(monkeypatch):
 
 # ------------------------------------------------------------- 85 auth throttling
 def test_failed_auth_is_throttled_separately(client, monkeypatch):
+    monkeypatch.setattr(security, "PROTECTED_PREFIXES", ("/api/health",))
     monkeypatch.setattr(security.settings, "auth_enabled", True)
     monkeypatch.setattr(security.settings, "api_keys", {"secret-123"})
     monkeypatch.setattr(security.settings, "auth_failure_capacity", 3)
@@ -171,21 +164,16 @@ def test_failed_auth_is_throttled_separately(client, monkeypatch):
     monkeypatch.setattr(security, "failure_limiter", RateLimiter())
     monkeypatch.setattr(security.settings, "rate_limit_enabled", False)
 
-    body = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}
-    bad_headers = {"Accept": "application/json, text/event-stream", "X-API-Key": "wrong"}
+    bad_headers = {"X-API-Key": "wrong"}
     for _ in range(3):
-        assert client.post("/game-forge/mcp/", json=body, headers=bad_headers).status_code == 401
+        assert client.get("/api/health", headers=bad_headers).status_code == 401
 
-    throttled = client.post(
-        "/game-forge/mcp/",
-        json=body,
-        headers={"Accept": "application/json, text/event-stream", "X-API-Key": "secret-123"},
-    )
+    throttled = client.get("/api/health", headers={"X-API-Key": "secret-123"})
     assert throttled.status_code == 429
     assert throttled.json()["code"] == "auth_throttled"
     assert int(throttled.headers["Retry-After"]) >= 1
     # Unprotected routes are unaffected by the auth throttle.
-    assert client.get("/api/health").status_code == 200
+    assert client.get("/api/ready").status_code == 200
 
 
 # ---------------------------------------------------------------- 79 rate limiter
@@ -229,8 +217,7 @@ def test_rate_limited_response_carries_retry_after(client, monkeypatch):
 def test_body_limit_middleware_returns_413_json(client):
     limit = body_limit_for("/swe-quiz/api/scenarios/x/submit")
     assert limit == settings.max_body_bytes
-    assert body_limit_for("/game-forge/api/generate") == settings.max_generate_body_bytes
-    assert settings.max_generate_body_bytes > settings.max_body_bytes
+    assert body_limit_for("/game-forge/api/generate") == limit
 
     oversized = client.post(
         "/swe-quiz/api/scenarios/x/submit",

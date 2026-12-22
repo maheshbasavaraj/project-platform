@@ -1,15 +1,14 @@
 # Learning Platform
 
-One FastAPI application, one browser origin, four learn-by-doing modules — opened by a
+One FastAPI application, one browser origin, three learn-by-doing modules — opened by a
 Kernel-Arcade-style attract screen (**Super Learning Arcade**) that hands off to a
 Mario-style level select called **Super Learning World**.
 
 | World | Module | What the student does | URL |
 |---|---|---|---|
-| 1-1 | **Game Forge** | Writes a prompt, local Ollama generates a small browser game, saves it through MCP | `/game-forge/` |
-| 1-2 | **Data Structure Design Studio (DSDS)** | Works through 6 cases, choosing data structures under real constraints and getting scored | `/dsds/` |
-| 1-3 | **SWE Quiz** | Answers 151 architecture decisions across 35 scenarios and gets rated + explained | `/swe-quiz/` |
-| 1-4 | **Kernel Arcade** | Plays 9 server-graded OS games — CPU scheduling, page replacement, disk scheduling, allocation, Banker's deadlock, demand paging, file systems, sync, mutex lockdown | `/kernel-arcade/` |
+| 1-1 | **Data Structure Design Studio (DSDS)** | Works through 6 cases, choosing data structures under real constraints and getting scored | `/dsds/` |
+| 1-2 | **SWE Quiz** | Answers 151 architecture decisions across 35 scenarios and gets rated + explained | `/swe-quiz/` |
+| 1-3 | **Kernel Arcade** | Plays 9 server-graded OS games — CPU scheduling, page replacement, disk scheduling, allocation, Banker's deadlock, demand paging, file systems, sync, mutex lockdown | `/kernel-arcade/` |
 
 Kernel Arcade is a Python port of the [Kernel-Arcade](https://github.com/ShrustiBR/Kernel-Arcade)
 game floor (game engine derived from **CPU Rush** by Mahesh Basavaraj): the vanilla 8-bit game
@@ -38,11 +37,9 @@ The hub is a playable level: walk with `←`/`→`, jump with `Space`, press `En
 
 ![Super Learning World hub — arcade world select](docs/screenshots/hub.png)
 
-| Game Forge | Data Structure Design Studio |
+| Data Structure Design Studio | SWE Quiz |
 |---|---|
-| ![Game Forge](docs/screenshots/game-forge.png) | ![DSDS](docs/screenshots/dsds.png) |
-
-![SWE Quiz](docs/screenshots/swe-quiz.png)
+| ![DSDS](docs/screenshots/dsds.png) | ![SWE Quiz](docs/screenshots/swe-quiz.png) |
 
 Regenerate them any time with the Playwright smoke script:
 
@@ -60,7 +57,7 @@ Prerequisite: Docker Desktop.
 docker compose up --build
 ```
 
-Open <http://localhost:8080>. State (SQLite database + saved games) lives in the
+Open <http://localhost:8080>. State (SQLite database) lives in the
 `platform_data` volume, so rebuilds keep your data. Stop with `docker compose down`.
 
 ### Local Python
@@ -95,16 +92,17 @@ on a **Private** network.
         │  request logging + unified JSON error handlers │
         ├────────────────────────────────────────────────┤
         │  /              hub UI        platform_app/static/
-        │  /game-forge    module API    platform_app/game_forge.py
         │  /dsds          module API    dsds/dsds/web/app.py
         │  /swe-quiz      module API    platform_app/swe_quiz.py
+        │  /kernel-arcade module API    platform_app/kernel_arcade.py
         ├────────────────────────────────────────────────┤
         │  /api/health  /api/ready  /api/modules  /docs  │
+        │  /game-forge/mcp/   MCP server (Streamable HTTP)│
         └────────────────────────────────────────────────┘
-                  │                        │
-                  ▼                        ▼
-        SQLite (platform_app/store.py)   Ollama (Game Forge only)
-        data/platform.db                 OLLAMA_URL / OLLAMA_MODEL
+                  │
+                  ▼
+        SQLite (platform_app/store.py)
+        data/platform.db
 ```
 
 - **Shared core** — `platform_app/config.py` (all env vars), `security.py` (auth + rate
@@ -112,13 +110,14 @@ on a **Private** network.
   shape).
 - **Frontends** — plain HTML/CSS/JS with no build step; pixel theme (sky `#5c94fc`, cream
   panels, `Press Start 2P` headings, yellow Q-block buttons).
-- **Persistence** — SWE Quiz submissions and the Game Forge game registry live in SQLite;
-  the MCP server is mounted at `/game-forge/mcp/` inside the same app.
+- **Persistence** — SWE Quiz submissions and the Idempotency-Key replay cache live in SQLite.
+- **MCP** — the Game Forge MCP server (game-generation tools) is exposed at
+  `/game-forge/mcp/`; the Game Forge UI itself is not mounted on the hub.
 
 ## Project layout
 
 ```text
-platform_app/         unified app, shared core, hub + forge + quiz static assets
+platform_app/         unified app, shared core, hub + quiz static assets
 dsds/                 DSDS package (web app + static UI + tests)
 tests/                platform-level pytest suite
 scripts/              verify_platform.py, verify_persistence.py, e2e_smoke.py, check.sh
@@ -171,7 +170,6 @@ The frequently used ones:
 | `PLATFORM_DB_PATH` | `<data_dir>/platform.db` | Override the SQLite file |
 | `PLATFORM_RATE_LIMIT_ENABLED` | `true` | Per-IP token bucket |
 | `PLATFORM_API_KEYS` | empty | Comma-separated keys; non-empty turns auth on |
-| `OLLAMA_URL` / `OLLAMA_MODEL` | `http://127.0.0.1:11434` / `gemma4:12b` | Game Forge generation |
 
 Full table, including auth, CORS, rate limits and public-deployment hardening, is in
 [DEPLOY.md](DEPLOY.md#environment-variables).
@@ -182,10 +180,8 @@ Full table, including auth, CORS, rate limits and public-deployment hardening, i
 |---|---|---|
 | `ModuleNotFoundError: dsds` | `PYTHONPATH` not set | Run with `PYTHONPATH=dsds` (or use `make serve`) |
 | `/dsds/` or `/swe-quiz/` blank page | A JS error from a partial edit | `node --check` on the module's `app.js`; check browser console |
-| Game Forge "Generate" fails / 503 | Ollama not running or model not pulled | `ollama pull gemma4:12b`; check `OLLAMA_URL` from inside Docker (`http://host.docker.internal:11434`) |
 | Port 8080 already in use | A dev server is already running | Use it, or start with `--port 8081`; do not kill someone else's server |
 | `429 Too many requests` | Rate limiter (60 req burst, 1/s refill) | Wait a few seconds, or set `PLATFORM_RATE_LIMIT_ENABLED=false` locally |
-| `401 Missing or invalid API key` | Auth enabled but no key sent | Send `X-API-Key` / `Authorization: Bearer`; see DEPLOY.md |
 | Healthcheck failing in Docker | App slow to boot or crash-looping | `docker compose logs learning-platform`; the check allows 15s start period |
 | Edits not visible on a running server | Uvicorn started without `--reload` | Restart your own server |
 

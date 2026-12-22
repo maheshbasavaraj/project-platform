@@ -182,7 +182,6 @@ def test_focus_visible_rings_exist_for_every_control() -> None:
 
 
 def test_focus_ring_contrast_reaches_three_to_one() -> None:
-    css = _css()
     ui = _get("/static/arcade-ui.css").text
     tokens = _get("/static/tokens.css").text
     # the shared token sheet (item 11) declares the cabinet palette and maps the
@@ -295,12 +294,11 @@ def test_text_contrast_on_real_backgrounds() -> None:
     assert "background:#141210" in chip
     assert _contrast("#E6DFD3", "#141210") >= 4.5
 
-    # yellow / ochre station glyph is dark on ochre
-    glyph = _theme_rule(css, ".station:nth-of-type(3) .st-block b")
+    # yellow / ochre station glyph (SWE Quiz block) is dark on ochre
+    glyph = _theme_rule(css, ".station:nth-of-type(2) .st-block b")
     assert "color:#141210" in glyph
     assert _contrast("#141210", "#D4A359") >= 4.5
-    # 1-1 terra and 1-2 sage cabinets carry a large cream glyph (>= 3:1)
-    assert _contrast("#F7F2E7", "#B85D43") >= 3.0
+    # 1-1 DSDS (sage) cabinet carries a large cream glyph (>= 3:1)
     assert _contrast("#F7F2E7", "#5A6B53") >= 3.0
 
     # "PRESS ENTER" prompt: dark on ochre
@@ -373,12 +371,11 @@ def test_decorative_layers_are_aria_hidden() -> None:
         '<div class="touch" role="group" aria-label="Touch controls">',
     ):
         assert marker in html, marker
-    assert html.count('class="st-block') == 4
-    assert html.count('class="st-block forge" aria-hidden="true"') == 1
+    assert html.count('class="st-block') == 3
     assert html.count('class="st-block dsds" aria-hidden="true"') == 1
     assert html.count('class="st-block quiz" aria-hidden="true"') == 1
     assert html.count('class="st-block kernel" aria-hidden="true"') == 1
-    assert html.count('<span class="st-prompt" aria-hidden="true">') == 4
+    assert html.count('<span class="st-prompt" aria-hidden="true">') == 3
     coins = re.findall(r'<span class="coin"[^>]*>', html)
     assert len(coins) == 5 and all('aria-hidden="true"' in coin for coin in coins)
 

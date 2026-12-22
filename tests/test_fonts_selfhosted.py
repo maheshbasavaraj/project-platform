@@ -24,7 +24,6 @@ FONTS = STATIC / "fonts"
 PAGES = [
     ("/", STATIC / "index.html"),
     ("/swe-quiz/", ROOT / "platform_app" / "swe_quiz_static" / "index.html"),
-    ("/game-forge/", ROOT / "platform_app" / "game_forge_static" / "index.html"),
     ("/dsds/", ROOT / "dsds" / "dsds" / "web" / "static" / "index.html"),
     ("/kernel-arcade/", ROOT / "platform_app" / "kernel_arcade_static" / "index.html"),
 ]
@@ -79,7 +78,7 @@ def test_every_page_links_the_shared_stylesheet_and_no_google_fonts(url: str, pa
 
 
 def test_served_pages_do_not_reference_google_fonts() -> None:
-    for url in ("/", "/swe-quiz/", "/game-forge/", "/dsds/", "/kernel-arcade/"):
+    for url in ("/", "/swe-quiz/", "/dsds/", "/kernel-arcade/"):
         response = client.get(url)
         assert response.status_code == 200, url
         assert "fonts.googleapis.com" not in response.text, url

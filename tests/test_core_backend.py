@@ -126,10 +126,10 @@ def test_health_reports_each_module_status_and_version(client):
     body = response.json()
     assert body["status"] in {"ok", "degraded"}
     assert body["service"] == "learning-platform"
-    assert body["modules"] == ["game-forge", "dsds", "swe-quiz", "kernel-arcade"]
+    assert body["modules"] == ["dsds", "swe-quiz", "kernel-arcade"]
     assert body["version"]
     statuses = body["module_status"]
-    assert set(statuses) == {"game-forge", "dsds", "swe-quiz", "kernel-arcade"}
+    assert set(statuses) == {"dsds", "swe-quiz", "kernel-arcade"}
     for entry in statuses.values():
         assert entry["status"] in {"ok", "error"}
         assert entry["version"] and entry["version"] != "unknown"
@@ -144,12 +144,11 @@ def test_ready_does_not_leak_auth_or_rate_limit_posture(client):
     assert "ollama" not in body
 
 
-def test_ready_ollama_probe_is_optional_and_reported_when_enabled(client, monkeypatch):
-    monkeypatch.setattr("platform_app.app.settings.ready_check_ollama", True)
-    monkeypatch.setattr("platform_app.app._ollama_reachable", lambda: False)
+def test_ready_has_no_ollama_probe(client, monkeypatch):
+    monkeypatch.setattr("platform_app.app.settings.ready_check_ollama", True, raising=False)
     body = client.get("/api/ready").json()
-    assert body["ollama"] == "unavailable"
-    assert body["checks"]["ollama"] is False
+    assert "ollama" not in body
+    assert body["checks"] == {"database": True}
 
 
 def test_ready_exposes_posture_only_in_debug(client, monkeypatch):
